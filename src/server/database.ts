@@ -217,6 +217,8 @@ class SqliteBinding implements D1Database {
 
 export interface LocalDatabase {
   binding: D1Database;
+  /** Synchronous operator work under the same write lock as D1 batches. */
+  writeTransaction<T>(work: (connection: Database) => T): T;
   migrate(directory: string): Promise<string[]>;
   backup(destination: string): Promise<void>;
   close(): void;
@@ -236,6 +238,9 @@ export function openDatabase(path: string): LocalDatabase {
 
   return {
     binding,
+    writeTransaction(work) {
+      return sqlite.transaction(work).immediate(sqlite);
+    },
     async migrate(directory) {
       const names = (await readdir(directory))
         .filter((name) => /^\d{4,}_[\w-]+\.sql$/.test(name))

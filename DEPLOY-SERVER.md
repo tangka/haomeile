@@ -98,6 +98,14 @@ Caddy 自动申请和续期证书；只追加或替换带 `HAOMEILE MANAGED SITE
 
 改写已上线的摘要用 `update-community`，参数和用户同上。它同样先备份再校验，只改 `approved` 和 `hidden` 社区记录的标题与中英文摘要，按原帖链接匹配；不新增记录，不改状态、献花、日期和用户投稿，只输出更新/未变数量。
 
+更正原帖归属、事件日期或申诉进展时，从新版仓库清单取出需要更正的完整记录，组成 JSON 数组。每条补上 `previous_source_url`，填写库中旧链接；同帖更新填写原链接。在导入新版清单之前运行：
+
+```sh
+/opt/haomeile/current/haomeile-server correct-community-source /var/lib/haomeile/import/community-corrections.json
+```
+
+命令先备份，再按同一平台的新旧链接核对社区记录。整批成功才写入。原纪念碑编号、上线时间、献花和可见状态均保留。撤回记录只登记来源指纹，重导任一链接都会跳过。输出分别统计内容更正数 `updated`、仅补登指纹的记录数 `reserved` 和已处理数 `unchanged`。
+
 ### 重置雷达邮件提醒
 
 新订阅按已启用渠道的日余额、月余额及订阅人数分配发信商。首次验证码确定渠道，确认后的提醒和设置变更沿用该渠道。已有订阅归属 Resend。所有渠道使用发件人名称「号没了~重置雷达」。

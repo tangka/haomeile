@@ -2,6 +2,7 @@ import { afterEach, describe, expect, test } from 'bun:test';
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { correctCommunitySources } from '../../src/server/community-corrections';
 import { safeCommunitySource } from '../../src/shared/community';
 import {
   importCommunityCases,
@@ -470,5 +471,136 @@ describe('transactional editorial import', () => {
         .prepare("SELECT COUNT(*) n FROM tombstones WHERE origin='community'")
         .first('n'),
     ).toBe(1);
+  });
+});
+
+describe('offline source corrections', () => {
+  const previous = 'https://twitter.com/relay/status/123';
+  const original = 'https://x.com/writer/status/456';
+  const former = { ...fixture, source_platform: 'X', source_url: previous };
+  const correction = {
+    ...former,
+    previous_source_url: previous,
+    source_url: original,
+    source_published_at: '2026-11-17',
+    event_date: '2026-11-16',
+    appeal_status: 'restored',
+    codename: '申诉后恢复使用',
+  };
+  const later = new Date('2026-12-01T03:00:00Z');
+
+  test.each(['approved', 'hidden', 'withdrawn'])(
+    'keeps %s memorial identity and both source reservations across imports',
+    async (status) => {
+      const db = await database();
+      await importCommunityCases(db.binding, [former]);
+      await db.binding
+        .prepare('UPDATE tombstones SET flowers=11,status=?')
+        .bind(status)
+        .run();
+      const read = () =>
+        db.binding
+          .prepare(
+            'SELECT t.*,n.memorial_number FROM tombstones t JOIN memorial_numbers n ON n.tombstone_id=t.id',
+          )
+          .first<Record<string, unknown>>();
+      const before = (await read())!;
+      const result = await correctCommunitySources(db, [correction], later);
+      if (status === 'withdrawn') {
+        expect(result).toEqual({
+          updated: 0,
+          reserved: 1,
+          unchanged: 0,
+          updatedPaths: [],
+        });
+        expect(await read()).toEqual(before);
+      } else {
+        expect(result).toMatchObject({ updated: 1, reserved: 0, unchanged: 0 });
+        expect(result.updatedPaths.includes('/t/' + before.id)).toBe(
+          status === 'approved',
+        );
+        expect(await read()).toEqual({
+          ...before,
+          source_url: safeCommunitySource(original),
+          source_published_at: correction.source_published_at,
+          died_at: correction.event_date,
+          appeal_status: 'restored',
+          codename: correction.codename,
+          updated_at: later.toISOString(),
+        });
+      }
+      expect(await correctCommunitySources(db, [correction], later)).toEqual({
+        updated: 0,
+        reserved: 0,
+        unchanged: 1,
+        updatedPaths: [],
+      });
+      expect(
+        await importCommunityCases(db.binding, [former, correction]),
+      ).toEqual({ inserted: 0, skipped: 2 });
+      expect(
+        await db.binding
+          .prepare(
+            "SELECT COUNT(*) FROM audit_log WHERE action='community_correction'",
+          )
+          .first('COUNT(*)'),
+      ).toBe(1);
+    },
+  );
+  test('accepts same-source follow-ups and rolls back every row on a collision', async () => {
+    const db = await database();
+    const other = { ...former, source_url: 'https://x.com/writer/status/789' };
+    await importCommunityCases(db.binding, [former, other]);
+    const followup = {
+      ...correction,
+      source_url: 'https://x.com/somebody/status/123',
+    };
+    const conflict = {
+      ...correction,
+      previous_source_url: other.source_url,
+      source_url: 'https://x.com/other/status/654',
+    };
+    await db.binding
+      .prepare("UPDATE tombstones SET origin='submission' WHERE source_url=?")
+      .bind(safeCommunitySource(other.source_url))
+      .run();
+    await expect(
+      correctCommunitySources(db, [followup, conflict], later),
+    ).rejects.toThrow();
+    expect(
+      await db.binding
+        .prepare(
+          "SELECT COUNT(*) n FROM tombstones WHERE appeal_status='restored'",
+        )
+        .first('n'),
+    ).toBe(0);
+    await expect(
+      correctCommunitySources(
+        db,
+        [{ ...correction, source_url: other.source_url }],
+        later,
+      ),
+    ).rejects.toThrow();
+    for (const invalid of [
+      { vendor: 'codex' },
+      { source_url: fixture.source_url },
+      { previous_source_url: 'https://x.com/u/status/987' },
+    ]) {
+      await expect(
+        correctCommunitySources(db, [{ ...correction, ...invalid }], later),
+      ).rejects.toThrow();
+    }
+    await expect(
+      correctCommunitySources(db, [correction, followup], later),
+    ).rejects.toThrow();
+    expect(await correctCommunitySources(db, [followup], later)).toMatchObject({
+      updated: 1,
+      reserved: 0,
+    });
+    expect(await correctCommunitySources(db, [followup], later)).toMatchObject({
+      updated: 0,
+      reserved: 0,
+      unchanged: 1,
+    });
   });
 });

@@ -13,6 +13,7 @@ import {
   importCommunityCasesDetailed,
   updateCommunityCases,
 } from './community';
+import { correctCommunitySources } from './community-corrections';
 import { createRadarOverview } from './radar';
 import { createRadarEmail } from './radar-email';
 import {
@@ -138,6 +139,7 @@ async function main() {
       'backup',
       'import-community',
       'update-community',
+      'correct-community-source',
       'notify-search',
     ].includes(command)
   )
@@ -173,7 +175,13 @@ async function main() {
         console.log(JSON.stringify(summary));
         return;
       }
-      if (command === 'import-community' || command === 'update-community') {
+      if (
+        [
+          'import-community',
+          'update-community',
+          'correct-community-source',
+        ].includes(command)
+      ) {
         const source = process.argv[3];
         if (
           !source ||
@@ -191,14 +199,16 @@ async function main() {
               '.sqlite',
           ),
         );
-        if (command === 'update-community') {
-          const { updated, unchanged, updatedPaths } =
-            await updateCommunityCases(env.DB, input);
-          if (updated > 0)
+        if (command !== 'import-community') {
+          const { updatedPaths, ...counts } =
+            command === 'correct-community-source'
+              ? await correctCommunitySources(database, input)
+              : await updateCommunityCases(env.DB, input);
+          if (updatedPaths.length)
             await notifySearchEngines(updatedPaths, pushOptions).catch(
               () => {},
             );
-          console.log(JSON.stringify({ updated, unchanged }));
+          console.log(JSON.stringify(counts));
           return;
         }
         const { inserted, skipped, insertedPaths } =
