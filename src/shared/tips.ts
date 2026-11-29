@@ -28,6 +28,55 @@ interface TipArticle {
 
 export const TIP_ARTICLES: TipArticle[] = [
   {
+    slug: 'google-ai-pro-flow-1080p-upscale-credits',
+    heading: {
+      zh: 'Google AI Pro 的 Flow 视频升到 1080p，还要再扣多少点？',
+      en: 'How many extra Flow credits does a 1080p upscale cost on Google AI Pro?',
+    },
+    sourceTitle: '开了 Gemini Pro 别只聊天：10 项福利领取步骤和避坑',
+    summary: {
+      zh: '在 Flow 里，生成视频和提高现有视频的分辨率分别计费。用 Omni Flash 1.2 生成一条 8 秒的 720p 视频要 24 点，订阅 Pro 的用户把这条片升到 1080p 时额外扣 0 点。',
+      en: 'Flow prices video generation and upscaling separately. With Omni Flash 1.2, generating an eight-second 720p clip costs 24 credits. On Pro, upscaling that clip to 1080p costs zero extra credits.',
+    },
+    experience: {
+      zh: '原文作者 @Vector_Devru 用 Google AI Pro 测了 Flow 的扣点。生成一条 8 秒的 720p 视频扣了 24 点，下载时把视频升到 1080p，第二步扣了 0 点。',
+      en: '@Vector_Devru tested Flow credit charges on Google AI Pro. Generating an eight-second 720p video used 24 credits. Upscaling to 1080p at download used zero additional credits.',
+    },
+    steps: [
+      {
+        text: {
+          zh: '生成前，在 Flow 输入框的设置里选 Omni Flash 1.2、720p，查看本次扣点提示。这个模型在 720p 下生成 1 至 10 秒的视频，每秒扣 3 点。做一条 8 秒片就是 24 点。',
+          en: 'In the Flow prompt box settings, choose Omni Flash 1.2 and 720p and check the displayed cost. At this resolution, the model charges three credits per second for generations up to ten seconds. An eight-second clip costs 24 credits.',
+        },
+        link: {
+          href: 'https://support.google.com/flow/answer/16526234',
+          label: {
+            zh: '查看 Flow 各模型的积分价格',
+            en: 'Check Flow credit prices by model',
+          },
+        },
+      },
+      {
+        text: {
+          zh: '画面满意后，在原项目打开这条视频，从下载菜单选 1080p。按 Google 的计费表，Pro 用户把这个模型生成的 1 至 10 秒片段升到 1080p，额外扣 0 点。长度超过 10 秒时，先按表里的时长重新算。',
+          en: 'When you are happy with the clip, open it in the original project and select 1080p from the download menu. Google lists a zero-credit upscale to 1080p for Pro subscribers on clips from this model lasting up to ten seconds. Check the duration-based price for longer clips.',
+        },
+        link: {
+          href: 'https://support.google.com/flow/answer/16935308',
+          label: {
+            zh: '查看如何从 Flow 项目下载视频',
+            en: 'See how to download a video from a Flow project',
+          },
+        },
+      },
+    ],
+    source: 'https://x.com/i/article/2126199416063176704',
+    sourceAuthor: '@Vector_Devru',
+    sourcePublishedAt: '2026-11-27T12:24:44Z',
+    publishedAt: '2026-11-29T22:39:54Z',
+    modifiedAt: '2026-11-29T22:39:54Z',
+  },
+  {
     slug: 'google-ai-colab-compare-gpu-compute-units',
     heading: {
       zh: 'Google AI Pro 的 Colab 额度，选 T4 还是 L4 更省？',
@@ -1729,6 +1778,7 @@ export function tipLinkHref(
 }
 
 const TIP_VENDOR_MAP: Record<string, TipVendor[]> = {
+  'google-ai-pro-flow-1080p-upscale-credits': ['antigravity'],
   'google-ai-colab-compare-gpu-compute-units': ['antigravity'],
   'google-ai-takeout-mail-drive': ['antigravity'],
   'chatgpt-pro-link-api-credits': ['codex'],
@@ -1765,6 +1815,11 @@ export function tipVendors(slug: string): TipVendor[] {
 
 /** What a reader of each guide is likely to need next, most relevant first. */
 const TIP_NEXT: Record<string, string[]> = {
+  'google-ai-pro-flow-1080p-upscale-credits': [
+    'antigravity-ultra-check-credit-usage',
+    'google-ai-pro-gemini-antigravity-usage',
+    'google-ai-ultra-plan-evaluation',
+  ],
   'google-ai-colab-compare-gpu-compute-units': [
     'google-ai-colab-check-units-stop-session',
     'google-ai-colab-cli-invalid-grant',
