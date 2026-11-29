@@ -291,6 +291,12 @@ export const EN_STATIC: Record<string, string> = {
   操作: 'Action',
   操作人: 'Moderator',
 
+  'Antigravity 申诉表单（403/禁用）与 Claude、Codex 官方申诉入口 · 号没了':
+    'Submit an Antigravity Appeal (403 / Service Disabled) + Claude & Codex Official Forms · Haomeile',
+  'Google Antigravity 403 与「此账户已禁用该服务」官方申诉表单（48–72 小时自动处理、仅限提交一次），以及 Claude、Codex 封号申诉入口与填写要点。':
+    'Official appeal forms for Google Antigravity (“This service has been disabled for violation of Terms of Service” / 403, 48–72h review, submit once), plus Claude and Codex ban appeal links and what to write.',
+  '个人 Google 账号遇到 Antigravity 403 或「由于违反服务条款，此账户已禁用该服务」时，先断开第三方工具授权，再用受影响的账号提交一次官方申诉表单。':
+    'If a personal Google Account shows a 403 or “This service has been disabled in this account for violation of Terms of Service”, revoke third-party connections first, then submit the official appeal form once with the affected account.',
   'Antigravity、Claude、Codex 申诉：官方表单与等待时间 · 号没了':
     'Antigravity, Claude & Codex appeal forms and wait times · Haomeile',
   'Antigravity、Claude、Codex 账号停用或 403 时的官方申诉表单、用哪个账号提交、要等多久、能提交几次，以及申诉时写什么。':

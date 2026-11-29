@@ -134,6 +134,7 @@ export async function feedResponse(
     headers: {
       'Content-Type': 'application/atom+xml; charset=utf-8',
       'Cache-Control': 'public, max-age=300',
+      'X-Robots-Tag': 'noindex, follow',
     },
   });
 }

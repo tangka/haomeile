@@ -31,6 +31,12 @@
 
 ## 使用小技巧与排查指南
 
+- [Google AI Pro 的 Colab 额度，选 T4 还是 L4 更省？](https://haomeile.rip/tips/google-ai-colab-compare-gpu-compute-units): 对比 T4 与 L4 的计算单元消耗速率并核对 Colab 余额
+- [怎么用 Google Takeout 备份 AI Ultra 主账号里的邮件和网盘文件？](https://haomeile.rip/tips/google-ai-takeout-mail-drive): 通过 Google Takeout 导出并备份 Gmail 与 Drive 重要资料
+- [每月 200 美元的 ChatGPT Pro，为什么首次只领到 25 美元 API 额度？](https://haomeile.rip/tips/chatgpt-pro-link-api-credits): 核对 ChatGPT Pro 关联 OpenAI API 赠金的按比例发放规则
+- [Google Play 发来 0 美元退款邮件，怎么查 Google AI Ultra 还能用多久？](https://haomeile.rip/tips/google-ai-ultra-zero-dollar-refund): 收到 0 美元退款通知后在 Google One 与 Google Play 核对有效期
+- [Google Cloud 结算账户已关闭，为什么付款资料还显示有服务？](https://haomeile.rip/tips/google-payments-cloud-prepay-closed-account): 在 Google Payments 与 Cloud Billing 核对已关闭预付结算账户的关联状态
+- [Google AI Pro 怎么看 Gemini 网页和 Antigravity 各自还剩多少额度](https://haomeile.rip/tips/google-ai-pro-gemini-antigravity-usage): 分别查看 Gemini 网页用量设置与 Antigravity 模型组剩余额度
 - [Colab CLI 授权后报 invalid_grant，怎么用订阅账号重新登录](https://haomeile.rip/tips/google-ai-colab-cli-invalid-grant): 改用 gcloud ADC 授权登录并核对 Colab 计算单元余额
 - [Google AI Ultra 赠金抵扣后账单是零，怎么按实际用量设提醒](https://haomeile.rip/tips/google-ai-ultra-cloud-budget-before-credits): 在 Cloud Billing 排除抵扣项按实际用量设置预算邮件提醒
 - [Google AI 订阅里的 Colab 算力怎么查，任务结束怎么关掉 GPU](https://haomeile.rip/tips/google-ai-colab-check-units-stop-session): 用 Colab CLI 查询余额、停止运行中的 GPU 会话并核对实际消耗
@@ -74,6 +80,8 @@ Haomeile (https://haomeile.rip/en/) is a bilingual independent community documen
 - [Reset Radar — unofficial 24h extra quota reset estimate & free email alerts above 80% (EN)](https://haomeile.rip/en/radar): no scraping, republishing or reuse of the data without the owner’s permission
 - [Tips & troubleshooting guides (EN)](https://haomeile.rip/en/tips)
 - [November 2026 monthly data report (EN)](https://haomeile.rip/en/report/2026-11)
+- [Check Colab compute units on Google AI and shut down a GPU session (EN)](https://haomeile.rip/en/tips/google-ai-colab-check-units-stop-session)
+- [How to switch Google AI Pro from monthly to annual in Google One (EN)](https://haomeile.rip/en/tips/google-ai-pro-switch-to-annual)
 - [Claude Max still Free after reinstatement (EN)](https://haomeile.rip/en/tips/claude-max-google-play-recovery)
 - [Antigravity paid plan still showing Starter Quota (EN)](https://haomeile.rip/en/tips/antigravity-paid-plan-starter-quota)
 - [Data & privacy (EN)](https://haomeile.rip/en/privacy)

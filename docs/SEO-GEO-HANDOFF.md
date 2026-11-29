@@ -101,6 +101,15 @@ curl -fsS https://haomeile.rip/ads.txt | cmp - public/ads.txt
 - 待站长：Search Console 给改过的页面请求重抓，并确认网站纳入生成式 AI 功能；GA4 渠道组和时区；关于页的处理时限、复查周期、最近一次更正日期；是否不显示三篇技巧的原标题。
 - GA4 的浏览次数曾重复计数：Google 代码启动时自己发一条 page_view，`ga4.js` 又手动发了一条；写在 `config` 里的去参数地址也不生效。11 月 25 日改为在 `js` 之前 `set`，不再手动发。此前的 GA4 浏览量仍偏高，浏览量先看 Cloudflare。
 
+## 2026-11-29 实查数据快照（较 11-26 全面起量）
+
+- **Google Analytics 4**（`a417189443p565392568`，近 7/28 天截至 `2026-11-28`）：**314 活跃用户**（310 新用户）、**443 会话**（322 互动会话，72.69% 互动率，人均互动 36 秒）。搜索引擎合计 **60 次会话（占比 13.5%，较 11-26 翻 3 倍）**：`cn.bing.com / referral` 22 + `bing / organic` 15（**Bing 合计 37**）、**`google / organic` 21**、**`baidu / organic` 2（百度破零）**；另含 Direct 351、微信 21。自定义渠道组 **`含 AI 助手`** 已创建生效，当前直接引流会话为 **0**。
+- **Bing Webmaster Tools**（`https://haomeile.rip/`）：
+  - **Search Performance**（`11-24 ~ 11-27`）：**26 次点击 / 192 次展示 / 13.54% 平均 CTR**。核心词排名极佳：`antigravity申诉后多久`（排名 **1.0**，50% CTR）、`antigravity由于违反服务条款，此账户已禁用该服务。请提交申诉以继续使用本产品。`（排名 **1.0**，50% CTR）、`google colab怎么看额度`（排名 4.33，66.7% CTR）、`antigravity starter quota`（30 展示 / 排名 5.23）。Top 3 页面：`/v/antigravity`（64 展示 / 9 点击）、`/tips/google-ai-colab-check-units-stop-session`（55 / 10）、`/tips/antigravity-paid-plan-starter-quota`（38 / 6）。
+  - **AI Performance（Microsoft Copilots & Partners，`11-24 ~ 11-27`）**：**总引用数从 0 暴涨至 `88 次`**（Avg. Cited Pages `1`）：`/v/antigravity` **62 次**、`/tips/google-ai-colab-check-units-stop-session` **25 次**、`/` **1 次**。
+- **Google Search Console**（`https://haomeile.rip/`，`11-22 ~ 11-27`）：**10 次点击 / 159 次展示 / 6.3% CTR / 平均排名 9.2**（较 11-26 翻 3 倍+）。索引报告首次出数：**已编入索引 80 页 / 未编入索引 65 页**（54 页「已抓取 - 尚未编入索引」：32 个 `/en/*` + 22 个中文，主要为 `/t/*` 32 页、`/tips*` 18 页、`/en/v/antigravity` 1 页、`/en/about` 1 页、`/feed.xml` & `/en/feed.xml` 2 页；6 页主动 `noindex`；5 页 `/?cursor=` 正常规范备用页）。核心词 `antigravity 403 申诉` 排第 **4.5 名（50% CTR）**，`/v/antigravity` 拿到 3 点击 / 25% CTR；高展示 0 点击机会：`/en/tips/google-ai-pro-switch-to-annual`（28 展示、排名 7.9）、`/en/appeal`（22 展示、排名 7.2）、`/appeal`（17 展示、排名 13.2），以及英文精确报错词 `"this service has been disabled in this account for violation of terms of service"`（排名 10.0–13.0）。本轮已针对上述页面优化标题/描述与精确报错措辞，并为 Atom Feed 添加 `X-Robots-Tag: noindex, follow`。
+- **Google AdSense**（`pub-4201426094059275`）：仍为 **`正在准备`**，`Ads.txt` **`已授权`**（最近更新 `2026-11-23 14:09 CST`），线上继续零广告脚本。
+
 ## 2026-11-26 实查数据快照
 
 - **Google Analytics 4**（`a417189443p565392568`，近 7 天截至 `2026-11-25`）：**245 活跃用户**（242 新用户、46 回访）、**343 会话**、**83.67% 互动率**（注：11 月 25 日修复重复 `page_view` 前的 1,270 浏览量偏高，后续以修复后日数据为准）。会话来源：Direct 296（86.3%）、微信 `weixin110.qq.com` 19（5.54%）、**`google / organic` 17（4.96%）**、`(not set)` 10、**`cn.bing.com` 2**、`aimanhunt.online` 1、**`bing / organic` 1**（搜索引擎合计 **20 次会话**，较 11-23 的 3 次明显上升）。热门访问页：`/`、`/radar`、`/tips/antigravity-first-install-google-ai-pro`、`/tips`、`/tips/claude-max-google-play-recovery`、`/tips/google-ai-pro-change-credit-billing-account`、`/tips/google-ai-pro-switch-to-annual`、`/en/`、`/v/antigravity`。
@@ -111,9 +120,9 @@ curl -fsS https://haomeile.rip/ads.txt | cmp - public/ads.txt
 
 ## S9 · AI 访问与引用月度追踪
 
-### GA4「AI 助手」自定义渠道组配置（待站长在 GA4 后台添加）
+### GA4「AI 助手」自定义渠道组配置（已于 2026-11-26 在 GA4 后台创建生效）
 
-路径：GA4 管理 → 数据显示 → 渠道组 → 新建渠道组「AI 助手」，匹配规则设为 **来源包含** 以下任一域名（正则）：
+已在 GA4 管理 → 数据显示 → 渠道组创建 **`含 AI 助手`**（排在 `15 AI 助手`，位于 `Referral` 与内置 `AI Assistant` 之上；主渠道组保持 `默认渠道组`），匹配规则为 **来源部分匹配正则**：
 
 ```text
 chatgpt\.com|perplexity\.ai|copilot\.microsoft\.com|gemini\.google\.com|claude\.ai|kimi\.moonshot\.cn|kimi\.com|doubao\.com|deepseek\.com|yuanbao\.tencent\.com
@@ -123,7 +132,8 @@ chatgpt\.com|perplexity\.ai|copilot\.microsoft\.com|gemini\.google\.com|claude\.
 
 | 月份 | Total Citations | Avg. Cited Pages | 主要 Grounding Queries / 引用页 | 备注 |
 | --- | ---: | ---: | --- | --- |
-| 2026-11（11-26 核对） | 0 | 0 | 无数据 | 11-23 刚验证并提交 sitemap（110 URLs），观察次月变化 |
+| 2026-11（11-26 核对） | 0 | 0 | 无数据 | 11-23 刚验证并提交 sitemap（110 URLs） |
+| 2026-11（11-29 核对） | **88** | 1 | `/v/antigravity`（62）、`/tips/google-ai-colab-check-units-stop-session`（25）、`/`（1） | GEO 正式破零起量；Microsoft Copilots & Partners 来源 |
 
 ### 固定 10 题 AI 引用月度核对表
 

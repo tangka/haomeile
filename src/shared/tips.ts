@@ -722,13 +722,13 @@ export const TIP_ARTICLES: TipArticle[] = [
     slug: 'google-ai-pro-switch-to-annual',
     heading: {
       zh: 'Google AI Pro 月付切换年付及 Google Play 续费核对步骤',
-      en: 'Switch Google AI Pro from Monthly to Annual & Check Renewal',
+      en: 'How to Switch Google AI Pro from Monthly to Annual in Google One (and Cancel Auto-Renewal)',
     },
     sourceTitle:
       '黑五 5 折 99.99 刀正规上车 Google AI Pro：美区白号不等 27 号两步升级实测',
     summary: {
       zh: '已有 Google AI Pro 月付的账号，到 Google One 的方案管理找年付选项。付款前核对本次扣款和续费价格，付款后到 Google Play 查下一次扣款。',
-      en: 'With a monthly Google AI Pro plan, look for the annual option in Google One plan management. Check today’s charge and the renewal price before paying, then check the next charge in Google Play.',
+      en: 'Switch an active monthly Google AI Pro membership to annual billing in Google One, compare today’s charge with next year’s renewal price, and turn off auto-renewal in Google Play.',
     },
     experience: {
       zh: '原文作者 @heitieya 记录：11 月 22 日，月付开通后进入 Google One 的方案管理，看到了年付选项。收据上首年实付 99.99 美元，次年续费价是 199.99 美元。作者在 Google Play 取消续费后，又核对了一次已付费的到期日。',
@@ -772,7 +772,7 @@ export const TIP_ARTICLES: TipArticle[] = [
     sourceAuthor: '@heitieya',
     sourcePublishedAt: '2026-11-22T09:17:50Z',
     publishedAt: '2026-11-22T14:55:18Z',
-    modifiedAt: '2026-11-24T07:32:00Z',
+    modifiedAt: '2026-11-29T05:50:00Z',
   },
   {
     slug: 'antigravity-paid-plan-starter-quota',

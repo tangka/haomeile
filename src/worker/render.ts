@@ -329,12 +329,12 @@ const VENDOR_SEO: Record<string, VendorSeoConfig> = {
   },
   antigravity: {
     title: () => ({
-      zh: 'Antigravity 申诉：403、服务停用处理步骤与等待时间 · 号没了',
-      en: 'Antigravity appeal: 403 steps, official form & wait times · Haomeile',
+      zh: 'Antigravity 申诉：403 与「此账户已禁用该服务」处理步骤及 48–72 小时等待 · 号没了',
+      en: 'Antigravity “Service Has Been Disabled” Appeal: 403 Steps & 48–72h Wait · Haomeile',
     }),
     description: (total, date) => ({
-      zh: `Antigravity 提示 403 或服务停用怎么处理：先查第三方授权，再提交一次官方申诉。分清地区限制、429 与 Starter Quota，附 ${total} 条公开记录（截至 ${date}）。`,
-      en: `What to do when Antigravity returns a 403 or says the service is disabled: check third-party access, then appeal once. Covers region limits, 429, Starter Quota and ${total} public records as of ${date}.`,
+      zh: `Antigravity 提示 403 或「由于违反服务条款，此账户已禁用该服务」怎么办：先断开第三方授权，再提交一次官方申诉（自动处理约 48–72 小时）。附地区限制、429、Starter Quota 区分与 ${total} 条公开记录（截至 ${date}）。`,
+      en: `Fix “This service has been disabled in this account for violation of Terms of Service” (403) in Google Antigravity: revoke third-party access, submit the official appeal form once (48–72h automated review), and check ${total} public records as of ${date}.`,
     }),
     intro: {
       zh: '收录 Google Antigravity 服务停用、403 权限拒绝、地区支持与付费额度异常的公开经历。个人账号停用请用受影响的 Google 账号提交官方申诉表单。',
