@@ -256,8 +256,11 @@ export const EN_STATIC: Record<string, string> = {
     'Community summaries: if you wrote the original post or are the person concerned, open the entry’s detail page and choose Report to explain what should be corrected or removed. Reports are reviewed before anything is hidden.',
   '别人的投稿涉及你的隐私或有不当内容：同样在详情页点“举报”。':
     'Someone else’s submission that exposes your private information or contains inappropriate content: choose Report on its detail page.',
-  '使用小技巧有错，或者不方便用上面的方式，请写信并附上页面链接：':
-    'If a tip is wrong, or the options above do not work for you, send an email with the page link:',
+  联系我们: 'Contact us',
+  '站长邮箱：': 'Webmaster email:',
+  '这些事可以写信：': 'Write to us about:',
+  '使用小技巧有错，或者不方便用上面的方式更正、下架。请附上页面链接。': 'A mistake in a tip, or a correction or removal you cannot make with the options above. Please include the page link.',
+  '想使用重置雷达的数据。雷达数据未经站长许可不得使用，请先来信说明用途。': 'Using Reset Radar data. It may not be used without the owner’s permission, so write first and say how you plan to use it.',
   '与厂商的关系':
     'Relationship with AI companies',
   '本站不是 Anthropic、OpenAI 或 Google 的官方网站，不能处理账号申诉，也不能恢复账号。申诉请走厂商自己的渠道：':

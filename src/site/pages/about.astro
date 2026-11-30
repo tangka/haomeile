@@ -46,10 +46,18 @@ import { contactEmail } from '../contact';
           <li>别人的投稿涉及你的隐私或有不当内容：同样在详情页点“举报”。</li>
         </ul>
         {contactEmail && (
-          <p>
-            使用小技巧有错，或者不方便用上面的方式，请写信并附上页面链接：
-            <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
-          </p>
+          <>
+            <h2 id="contact">联系我们</h2>
+            <p>
+              站长邮箱：
+              <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+            </p>
+            <p>这些事可以写信：</p>
+            <ul>
+              <li>使用小技巧有错，或者不方便用上面的方式更正、下架。请附上页面链接。</li>
+              <li>想使用重置雷达的数据。雷达数据未经站长许可不得使用，请先来信说明用途。</li>
+            </ul>
+          </>
         )}
         <h2 id="independence">与厂商的关系</h2>
         <p>本站不是 Anthropic、OpenAI 或 Google 的官方网站，不能处理账号申诉，也不能恢复账号。申诉请走厂商自己的渠道：</p>
