@@ -22,7 +22,7 @@ import {
   shouldNotifyRadar,
 } from './search-push';
 import { radarCapacityReport } from '../shared/radar-email-report';
-import { TIP_PATHS } from '../shared/tips';
+import { createTipCatalogReader } from './tip-catalog';
 import { listReportMonths } from '../worker/report';
 
 export function serverConfig(
@@ -90,6 +90,7 @@ export async function openRuntime(
     values.RADAR_OVERVIEW_API_URL,
   );
   const assets = createAssets(config.assets);
+  const readTips = createTipCatalogReader(config.assets);
   await mkdir(config.data, { recursive: true, mode: 0o700 });
   const database = openDatabase(join(config.data, 'haomeile.sqlite'));
   try {
@@ -122,7 +123,18 @@ export async function openRuntime(
         basicChallenge: true,
       }),
     });
-    return { config, database, env, app, radar, radarEmail, pushOptions };
+    return {
+      config,
+      database,
+      app,
+      radar,
+      radarEmail,
+      pushOptions,
+      // Capture one immutable catalog generation for every handler in this request.
+      get env() {
+        return { ...env, TIPS: readTips() };
+      },
+    };
   } catch (error) {
     database.close();
     throw error;
@@ -169,7 +181,7 @@ async function main() {
               ...reportPaths,
               '/llms.txt',
               '/llms-full.txt',
-              ...TIP_PATHS,
+              ...env.TIPS.articles.map(({ slug }) => '/tips/' + slug),
             ];
         const summary = await notifySearchEngines(targetPaths, pushOptions);
         console.log(JSON.stringify(summary));
@@ -253,7 +265,7 @@ async function main() {
         config.origin,
       );
       if (!safe) return new Response('Forbidden', { status: 403 });
-      const response = await app.fetch(safe, env);
+      const response = await app.fetch(safe, runtime.env);
       // Rewritten HTML must not retain an asset byte length.
       if (response.headers.get('Content-Type')?.includes('text/html'))
         response.headers.delete('Content-Length');

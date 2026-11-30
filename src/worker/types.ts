@@ -1,5 +1,6 @@
 import type { D1Database } from '@cloudflare/workers-types/index.ts';
 import type { Locale } from '../shared/i18n';
+import type { TipCatalog } from '../shared/tip-catalog';
 export const VENDORS = ['claude', 'codex', 'antigravity'] as const;
 export const EVENTS = [
   'suspended',
@@ -97,6 +98,7 @@ export interface AssetBinding {
   fetch(request: Request): Promise<Response>;
 }
 export interface Bindings {
+  TIPS?: TipCatalog;
   CF_VERSION_METADATA?: { id: string; tag: string; timestamp: string };
   DB: D1Database;
   ASSETS: AssetBinding;

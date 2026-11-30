@@ -22,7 +22,7 @@ description: Release haomeile.rip (号没了) from the machine that holds the de
    node scripts/auto-release.mjs --deploy
    ```
 
-脚本读取 GitHub 上的 `origin/main`，发布时将本地 `main` 快进到该提交，再运行检查、测试和打包。上传前再次核对提交，然后备份数据库、部署并核对线上页面。应用不健康时，部署脚本会恢复上一版。
+脚本读取 GitHub 上的 `origin/main`，发布时将本地 `main` 快进到该提交。仅更新使用小技巧时，会校验并替换 `content/tips.json`，网站进程持续运行。单独发布或核验技巧可用 `node scripts/auto-release.mjs --publish-tips`。应用代码变动时才运行应用检查、测试和打包。上传前再次核对提交，然后备份数据库、部署并核对线上页面。应用不健康时，部署脚本会恢复上一版。
 
 ## 脚本停下时
 

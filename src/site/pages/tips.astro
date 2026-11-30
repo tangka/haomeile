@@ -1,99 +1,27 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { TIP_ARTICLES, tipPublishedTime, tipVendors } from '../../shared/tips';
-import { siteOrigin } from '../../shared/site';
-
-const vendorNames = {
-  claude: 'Claude',
-  codex: 'ChatGPT / Codex',
-  antigravity: 'Google AI / Antigravity',
-};
-
-const SITE = siteOrigin(import.meta.env.PUBLIC_SITE_ORIGIN);
-const tips = [...TIP_ARTICLES].sort((a, b) =>
-  b.sourcePublishedAt.localeCompare(a.sourcePublishedAt),
-);
-
-const description =
-  '面向中文读者的 Claude、ChatGPT 和 Google AI 开通与订阅指南，涵盖付款、续费和套餐异常排查。';
-
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: 'AI 账号开通、订阅与扣费排查',
-    description,
-    url: SITE + '/tips',
-    inLanguage: 'zh-CN',
-    mainEntity: {
-      '@type': 'ItemList',
-      itemListElement: tips.map((tip, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name: tip.heading.zh,
-        url: SITE + '/tips/' + tip.slug,
-      })),
-    },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: '纪念墙',
-        item: SITE + '/',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: '使用小技巧',
-      },
-    ],
-  },
-];
+import {
+  TIP_DIRECTORY_DESCRIPTION,
+  TIP_DIRECTORY_NAME,
+} from '../../shared/tips-page-copy';
 ---
 
 <SiteLayout
-  title="AI 账号开通、订阅与扣费排查 · 号没了"
-  description={description}
+  title={TIP_DIRECTORY_NAME + ' · 号没了'}
+  description={TIP_DIRECTORY_DESCRIPTION}
   path="/tips"
-  jsonLd={jsonLd}
 >
   <main class="page">
     <div class="wrap">
       <div class="page-head">
         <h1>使用小技巧</h1>
       </div>
-      <ul class="tips">
-        {tips.map((tip) => (
-          <li>
-            <a
-              class="tip-preview"
-              href={'/tips/' + tip.slug}
-              aria-labelledby={'tip-title-' + tip.slug}
-            >
-              <span id={'tip-title-' + tip.slug} class="tip-title">
-                {tip.heading.zh}
-              </span>
-              <span class="tip-vendor">
-                {tipVendors(tip.slug)
-                  .map((vendor) => vendorNames[vendor])
-                  .join(' · ')}
-              </span>
-              <time datetime={tip.sourcePublishedAt} title="UTC+8">
-                {tipPublishedTime(tip.sourcePublishedAt)}
-              </time>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <ul class="tips" data-ssr="tip-list"></ul>
     </div>
   </main>
 </SiteLayout>
 
-<style>
+<style is:global>
   .tips {
     margin: 0;
     padding: 0;

@@ -1,5 +1,3 @@
-import { TIP_TRANSLATIONS } from './tips';
-
 /** Static, first-party interface copy. User-written memorials are never translated. */
 export const EN_STATIC: Record<string, string> = {
   '条。': 'entries.',
@@ -177,7 +175,6 @@ export const EN_STATIC: Record<string, string> = {
     'AI account setup, subscriptions and billing · Haomeile',
   '面向中文读者的 Claude、ChatGPT 和 Google AI 开通与订阅指南，涵盖付款、续费和套餐异常排查。':
     'Guides for Chinese-speaking readers on Claude, ChatGPT and Google AI account setup, subscriptions, payments, renewals and plan issues.',
-  ...TIP_TRANSLATIONS,
   使用须知: 'Rules',
   提着灯笼的守墓小猫: 'A cemetery cat carrying a lantern',
   这里什么也没有: 'Nothing here',

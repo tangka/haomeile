@@ -111,6 +111,7 @@ export function createApp(options: AppOptions = {}) {
         new URL(c.req.url),
         c.env.CF_VERSION_METADATA?.timestamp,
         c.env.SITE_ORIGIN,
+        c.env.TIPS?.articles,
       ))!,
   );
   app.get(
@@ -121,16 +122,17 @@ export function createApp(options: AppOptions = {}) {
         new URL(c.req.url),
         c.env.CF_VERSION_METADATA?.timestamp,
         c.env.SITE_ORIGIN,
+        c.env.TIPS?.articles,
       )) ?? servePage(c),
   );
   app.get('/feed.xml', (c) =>
-    feedResponse(c.env.DB, 'zh', c.env.SITE_ORIGIN),
+    feedResponse(c.env.DB, 'zh', c.env.SITE_ORIGIN, c.env.TIPS?.articles),
   );
   app.get('/en/feed.xml', (c) =>
-    feedResponse(c.env.DB, 'en', c.env.SITE_ORIGIN),
+    feedResponse(c.env.DB, 'en', c.env.SITE_ORIGIN, c.env.TIPS?.articles),
   );
   app.get('/llms-full.txt', (c) =>
-    llmsFullResponse(c.env.DB, c.env.SITE_ORIGIN),
+    llmsFullResponse(c.env.DB, c.env.SITE_ORIGIN, c.env.TIPS?.articles),
   );
   app.all('/api/*', (c) =>
     c.json(

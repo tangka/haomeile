@@ -4,11 +4,14 @@ import { fileURLToPath } from 'node:url';
 
 // These files are consumed by editors, tests or the deployment machine. The
 // community manifest is applied separately by the offline database importer.
+export const TIP_CONTENT = 'content/tips.json';
 const externalToApp =
-  /^(?:docs\/|tests\/|design\/|\.agents\/skills\/deploy-haomeile\/|[^/]+\.md$|scripts\/(?:auto-release\.mjs|deploy-server\.py|release-changes\.mjs)$)/;
+  /^(?:docs\/|tests\/|design\/|\.agents\/skills\/deploy-haomeile\/|[^/]+\.md$|scripts\/(?:auto-release\.mjs|deploy-server\.py|release-changes\.mjs|publish_tips\.py)$)/;
 
 export function applicationFiles(files) {
-  return files.filter((file) => !externalToApp.test(file));
+  return files.filter(
+    (file) => file !== TIP_CONTENT && !externalToApp.test(file),
+  );
 }
 
 if (

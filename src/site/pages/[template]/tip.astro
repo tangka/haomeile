@@ -1,0 +1,78 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+export function getStaticPaths() {
+  return [{ params: { template: '_templates' } }];
+}
+---
+
+<SiteLayout
+  title="使用小技巧 · 号没了"
+  description=""
+  path="/tips"
+  ogType="article"
+>
+  <main class="page">
+    <div class="wrap">
+      <article class="doc tip-article" data-ssr="tip-detail"></article>
+    </div>
+  </main>
+</SiteLayout>
+
+<style is:global>
+  .tip-article {
+    margin-inline: auto;
+  }
+  .tip-source {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: baseline;
+  }
+  .tip-provenance {
+    font-size: var(--fs-s);
+  }
+  .tip-crumbs {
+    margin-block-end: 22px;
+    font-size: var(--fs-s);
+  }
+  .tip-article li + li {
+    margin-block-start: 12px;
+  }
+  .tip-article .tip-source {
+    margin-block-start: 28px;
+    border-block-start: 1px solid var(--stone-shade);
+    padding-block-start: 14px;
+    font-size: var(--fs-s);
+  }
+  .tip-next ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+  }
+  .tip-next li + li {
+    margin-block-start: 0;
+  }
+  .tip-next a {
+    display: block;
+    height: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--ink);
+    font-size: var(--fs-s);
+    text-decoration: none;
+  }
+  .tip-next a:hover,
+  .tip-next a:focus-visible {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .tip-related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin-block-start: 16px;
+    font-size: var(--fs-s);
+  }
+</style>

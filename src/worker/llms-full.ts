@@ -8,6 +8,7 @@ import { listReportMonths } from './report';
 export async function llmsFullResponse(
   db: D1Database,
   configuredOrigin = DEFAULT_SITE_ORIGIN,
+  articles = TIP_ARTICLES,
 ): Promise<Response> {
   const site = siteOrigin(configuredOrigin);
   const [recentPage, countRows, reportMonths] = await Promise.all([
@@ -83,7 +84,7 @@ export async function llmsFullResponse(
   }
 
   lines.push('## Practical Troubleshooting & Subscription Guides');
-  const sortedTips = [...TIP_ARTICLES].sort((a, b) =>
+  const sortedTips = [...articles].sort((a, b) =>
     b.sourcePublishedAt.localeCompare(a.sourcePublishedAt),
   );
   for (const tip of sortedTips) {

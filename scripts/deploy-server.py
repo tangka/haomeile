@@ -107,7 +107,26 @@ def healthy_release(client, release):
         return False
 
 
-def deploy_app(client, sftp, package, metadata):
+def notify_search(client, paths=()):
+    command = ('set -a && . /etc/haomeile/haomeile.env && set +a && runuser -u haomeile -m -- '
+               '/opt/haomeile/current/haomeile-server notify-search')
+    try:
+        result = execute(client, command + ''.join(' ' + shlex.quote(p) for p in paths)).strip()
+        return json.loads(result.splitlines()[-1]) if result else None
+    except Exception:
+        return {'skipped': True}
+
+
+def reconcile_tips(client, sftp, current, deployed, target, verify):
+    from publish_tips import publish
+    receipt = publish(ROOT, sftp, lambda cmd: execute(client, cmd), current, deployed, target, verify)
+    paths = receipt.pop('notifyPaths', [])
+    if paths:
+        receipt['searchPush'] = notify_search(client, paths)
+    return receipt
+
+
+def deploy_app(client, sftp, package, metadata, *, tips_only=False, verify_tips=False):
     with release_lock(client):
         target = require_published_revision(metadata['revision'])
         current = execute(client,
@@ -127,11 +146,17 @@ def deploy_app(client, sftp, package, metadata):
                 if not isinstance(files, list):
                     raise RuntimeError('Invalid application change list')
                 if files:
+                    if tips_only:
+                        raise RuntimeError('The tips publisher needs the application changes from main to be deployed first')
                     return install_app(client, sftp, package, metadata)
                 reason = 'no-application-changes'
             if not healthy_release(client, current):
                 raise RuntimeError('The current release is unhealthy or running a different binary; inspect the service')
-            return {'release': previous[1], 'targetRevision': target, 'healthy': True, 'skipped': True, 'reason': reason}
+            tips = reconcile_tips(client, sftp, current, deployed, target, verify_tips)
+            return {'release': previous[1], 'targetRevision': target, 'healthy': True,
+                    'skipped': True, 'reason': reason, 'tips': tips}
+        if tips_only:
+            raise RuntimeError('The tips publisher requires a running application release')
         return install_app(client, sftp, package, metadata)
 
 
@@ -189,17 +214,7 @@ def install_app(client, sftp, package, release_metadata):
         if previous and previous != '/opt/haomeile/current':
             execute(client, 'ln -s ' + shlex.quote(previous) + ' /opt/haomeile/current.rollback; mv -Tf /opt/haomeile/current.rollback /opt/haomeile/current; systemctl restart haomeile.service')
         raise RuntimeError('Application health check failed; previous release restored when available')
-    search_push = None
-    try:
-        push_out = execute(
-            client,
-            "set -a && . /etc/haomeile/haomeile.env && set +a && runuser -u haomeile -m -- /opt/haomeile/current/haomeile-server notify-search",
-        ).strip()
-        if push_out:
-            search_push = json.loads(push_out.splitlines()[-1])
-    except Exception:
-        search_push = {'skipped': True}
-    return {'release': version, 'archiveSha256': digest, 'previousRelease': previous, 'healthy': True, 'searchPush': search_push}
+    return {'release': version, 'archiveSha256': digest, 'previousRelease': previous, 'healthy': True, 'searchPush': notify_search(client)}
 
 
 def configure_caddy(client, sftp, phase):
@@ -256,9 +271,12 @@ def configure_caddy(client, sftp, phase):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('phase', choices=['app', 'http', 'https'])
+    parser.add_argument('phase', choices=['app', 'tips', 'http', 'https'])
     parser.add_argument('--archive', type=Path)
+    parser.add_argument('--verify-tips', action='store_true', help='exercise file publication and verify public pages')
     args = parser.parse_args()
+    if args.verify_tips and args.phase != 'tips':
+        parser.error('--verify-tips requires the tips phase')
     if args.phase == 'app' and (not args.archive or not args.archive.is_file()):
         parser.error('app phase requires a prepared release archive')
     with ExitStack() as resources:
@@ -270,7 +288,13 @@ def main():
         client.set_missing_host_key_policy(paramiko.RejectPolicy())
         client.connect(HOST, username='root', key_filename=str(KEY), look_for_keys=False, allow_agent=False, timeout=10)
         with client.open_sftp() as sftp:
-            receipt = deploy_app(client, sftp, package, metadata) if args.phase == 'app' else configure_caddy(client, sftp, args.phase)
+            if args.phase == 'tips':
+                receipt = deploy_app(client, sftp, None, {'revision': git('rev-parse', 'HEAD')},
+                                     tips_only=True, verify_tips=args.verify_tips)
+            elif args.phase == 'app':
+                receipt = deploy_app(client, sftp, package, metadata)
+            else:
+                receipt = configure_caddy(client, sftp, args.phase)
             receipt.update({'phase': args.phase, 'observedAt': datetime.now(timezone.utc).isoformat(), 'hostRegion': 'Singapore'})
             PRIVATE.mkdir(parents=True, exist_ok=True)
             file = PRIVATE / ('deployment-' + args.phase + '.json')

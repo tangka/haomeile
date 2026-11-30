@@ -8,7 +8,7 @@ import {
 import { createCredentials } from '../../src/worker/lib/crypto';
 import { publicRoutes } from '../../src/worker/routes/public';
 import type { Bindings, TombStatus } from '../../src/worker/types';
-import { TIP_PATHS } from '../../src/shared/tips';
+import { TIP_ARTICLES, TIP_PATHS } from '../../src/shared/tips';
 
 const deployedAt = '2026-11-19T12:34:56.000Z';
 const updatedAt = '2026-11-20T01:02:03.000Z';
@@ -113,11 +113,17 @@ describe('dynamic sitemap', () => {
           'g',
         ),
       ),
-    ).toHaveLength(staticUrls);
+    ).toHaveLength(12);
+    for (const tip of TIP_ARTICLES)
+      expect(xml).toContain(
+        `<loc>https://haomeile.rip/en/tips/${tip.slug}</loc><lastmod>${tip.modifiedAt}</lastmod>`,
+      );
     expect(xml).not.toMatch(
       /\/submit|\/rules|\/manage|\/admin|\/api\/|untrusted-request-host|priority|changefreq/,
     );
-    expect(await (await map())!.text()).not.toContain('<lastmod>');
+    expect(await (await map())!.text()).not.toContain(
+      '<loc>https://haomeile.rip/</loc><lastmod>',
+    );
     expect(await map('/not-a-sitemap')).toBeNull();
   });
   it('includes approved tombstones only, with vendor pages at five visible records', async () => {
@@ -200,7 +206,7 @@ describe('dynamic sitemap', () => {
     expect(escapeXml('a&<b>"\'')).toBe('a&amp;&lt;b&gt;&quot;&apos;');
     const xml = await (await map('/sitemap.xml', 'bad<timestamp>'))!.text();
     expect(xml).not.toContain('bad');
-    expect(xml).not.toContain('<lastmod>');
+    expect(xml).not.toContain('<loc>https://haomeile.rip/</loc><lastmod>');
   });
   it('splits after 22500 records to keep bilingual URL sets below 50000 entries', async () => {
     // Simulate the count boundary with sparse page samples, without a huge fixture.

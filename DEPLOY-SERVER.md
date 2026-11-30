@@ -58,9 +58,15 @@ Caddy 自动申请和续期证书；只追加或替换带 `HAOMEILE MANAGED SITE
 
 ## 更新、备份和回滚
 
-日常更新在持有部署密钥的机器上运行 `node scripts/auto-release.mjs`（只看计划）和 `node scripts/auto-release.mjs --deploy`（检查、打包、部署、核对线上）。停下时怎么处理见 [deploy-haomeile skill](.agents/skills/deploy-haomeile/SKILL.md)。
+日常更新在持有部署密钥的机器上运行 `node scripts/auto-release.mjs`（只看计划）和 `node scripts/auto-release.mjs --deploy`（按变更类型发布并核对线上）。停下时怎么处理见 [deploy-haomeile skill](.agents/skills/deploy-haomeile/SKILL.md)。
 
-纪念墙资料按下文的社区导入流程发布，网站进程直接读取更新后的数据库。只有社区清单、文档、测试或部署工具本身有变化时，应用发布命令会跳过构建和重启。使用小技巧的中英文、RSS 和站点地图使用编译进应用的数据，更新这类内容仍需发布应用。
+纪念墙案例走下文的社区导入流程，网站进程直接读取 SQLite。使用小技巧的中英文正文及关联项维护在 `content/tips.json`。将文章改动推送到 GitHub main 后，可从干净的 main 单独发布文章：
+
+```sh
+node scripts/auto-release.mjs --publish-tips
+```
+
+脚本校验仓库中的目录，原子替换当前发行目录下的 `tips.json`，然后核对线上中英文目录、详情、订阅源、站点地图和应用进程。验收失败会恢复此前的目录。撤稿或还原旧内容时，在 main 提交修订并再次运行同一命令。日常 `--deploy` 也会自动识别纯文章更新。新增、修改和撤回文章都无需构建或重启网站。应用代码或模板变更才走应用发布流程。
 
 两台机器同时发布时，新加坡服务器会串行处理。取得发布锁后，部署工具重新检查 GitHub main 和生产版本。同一版本经健康检查确认已经运行，就跳过安装。
 

@@ -78,6 +78,16 @@ test('community imports, docs and deployment tooling leave the running app alone
   });
 });
 
+test('classifies the tip catalog as a live content publication', () => {
+  const { root, deployed, publish } = repository();
+  publish('docs/research/community-cases.json', '[]');
+  publish('content/tips.json', 'changed article');
+  expect(planRelease(root, { deployed })).toMatchObject({
+    noApplicationChanges: true,
+    files: ['content/tips.json', 'docs/research/community-cases.json'],
+  });
+});
+
 test('a mixed change to the manifest and bilingual tips still deploys the application', () => {
   const { root, deployed, publish } = repository();
   publish('docs/research/community-cases.json', '[]');

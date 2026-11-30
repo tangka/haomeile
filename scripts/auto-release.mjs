@@ -15,7 +15,7 @@ import {
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { applicationFiles } from './release-changes.mjs';
+import { applicationFiles, TIP_CONTENT } from './release-changes.mjs';
 
 export const BASE = 'main';
 const SITE = 'https://haomeile.rip';
@@ -191,7 +191,9 @@ async function main() {
   const root = resolve(fileURLToPath(new URL('../', import.meta.url)));
   const flags = new Set(process.argv.slice(2));
   for (const flag of flags)
-    if (!['--deploy', '--reviewed', '--skip-e2e'].includes(flag))
+    if (
+      !['--deploy', '--publish-tips', '--reviewed', '--skip-e2e'].includes(flag)
+    )
       throw new Stop(`Unknown option ${flag}`);
   const run = (command, ...args) =>
     execFileSync(command, args, { cwd: root, stdio: 'inherit' });
@@ -200,10 +202,17 @@ async function main() {
     reviewed: flags.has('--reviewed'),
     deployed: deployedRevision(),
   });
-  if (plan.upToDate) return console.log('Nothing new to release.');
-  if (plan.noApplicationChanges) {
+  const appCurrent = plan.upToDate || plan.noApplicationChanges;
+  const forceTipCheck = flags.has('--publish-tips');
+  if (forceTipCheck && !appCurrent)
+    throw new Stop(
+      'Application changes must be deployed before publishing tips.',
+    );
+  if (appCurrent) {
     console.log(
-      `No application changes since ${plan.from.slice(0, 7)}. Skipped build and service restart. Community records use the offline importer.`,
+      plan.files.includes(TIP_CONTENT)
+        ? 'Tips changed. Publish the catalog without an application restart.'
+        : 'No application changes. Check the running tips catalog against main.',
     );
   } else {
     console.log(
@@ -211,10 +220,8 @@ async function main() {
     );
     console.log(git(root, 'log', '--oneline', `${plan.from}..${plan.target}`));
   }
-  if (!flags.has('--deploy')) {
-    if (!plan.noApplicationChanges) console.log('Run again with --deploy.');
-    return;
-  }
+  if (!flags.has('--deploy') && !forceTipCheck)
+    return console.log('Run again with --deploy.');
 
   const lock = join(root, 'artifacts/.release-lock');
   mkdirSync(join(root, 'artifacts'), { recursive: true });
@@ -225,7 +232,15 @@ async function main() {
   }
   try {
     run('git', 'merge', '--ff-only', plan.target);
-    if (plan.noApplicationChanges) return;
+    if (appCurrent) {
+      run(
+        'python3',
+        'scripts/deploy-server.py',
+        'tips',
+        ...(forceTipCheck ? ['--verify-tips'] : []),
+      );
+      return;
+    }
     run('pnpm', 'install', '--frozen-lockfile');
     for (const task of ['check', 'lint', 'test', 'build', 'test:server'])
       run('pnpm', task);

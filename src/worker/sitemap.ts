@@ -2,7 +2,7 @@ import { VENDORS } from './types';
 import { SUPPORTED_VENDOR_FILTER } from './lib/store';
 import { isThinCommunity } from '../shared/community';
 import { localePath } from '../shared/i18n';
-import { TIP_PATHS } from '../shared/tips';
+import { TIP_ARTICLES } from '../shared/tips';
 import { isValidReportMonth, REPORT_MIN_RECORDS } from './report';
 
 import { DEFAULT_SITE_ORIGIN, siteOrigin } from '../shared/site';
@@ -14,11 +14,9 @@ const STATIC_PATHS = [
   '/',
   '/epitaph',
   '/appeal',
-  '/tips',
   '/radar',
   '/privacy',
   '/about',
-  ...TIP_PATHS,
 ];
 interface SitemapEntry {
   path: string;
@@ -86,6 +84,7 @@ export async function sitemapResponse(
   url: URL,
   deployedAt?: string,
   configuredOrigin = DEFAULT_SITE_ORIGIN,
+  articles = TIP_ARTICLES,
 ): Promise<Response | null> {
   const site = siteOrigin(configuredOrigin);
   const path = url.pathname;
@@ -121,6 +120,11 @@ export async function sitemapResponse(
   );
   const staticEntries: SitemapEntry[] = [
     ...STATIC_PATHS.map((path) => ({ path, modified: deployedAt })),
+    { path: '/tips' },
+    ...articles.map((tip) => ({
+      path: '/tips/' + tip.slug,
+      modified: tip.modifiedAt,
+    })),
     ...VENDORS.filter((vendor) => vendors.has(vendor)).map((vendor) => ({
       path: '/v/' + vendor,
       modified: vendors.get(vendor),

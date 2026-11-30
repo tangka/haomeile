@@ -33,6 +33,7 @@ class DeploymentTest(unittest.TestCase):
         self.replace('git', self.git)
         self.health = self.replace('healthy_release', Mock(return_value=True))
         self.install = self.replace('install_app', Mock(side_effect=self.install_release))
+        self.tips = self.replace('reconcile_tips', Mock(return_value={'changed': False}))
         self.files = self.stack.enter_context(patch.object(subprocess, 'check_output', return_value='["src/server/index.ts"]'))
 
     def replace(self, name, value):
@@ -97,6 +98,18 @@ class DeploymentTest(unittest.TestCase):
         self.assertEqual(result['targetRevision'], NEW)
         self.files.assert_called_once_with(['node', 'scripts/release-changes.mjs', OLD, NEW],
                                           cwd=deploy.ROOT, text=True)
+        self.install.assert_not_called()
+
+    def test_tip_phase_never_installs_pending_application_code(self):
+        with self.assertRaisesRegex(RuntimeError, 'application changes'):
+            deploy.deploy_app(None, None, None, {'revision': NEW[:7]}, tips_only=True)
+        self.install.assert_not_called()
+        self.tips.assert_not_called()
+
+    def test_tip_phase_checks_overlay_even_when_git_revision_is_unchanged(self):
+        self.live = release(NEW)
+        deploy.deploy_app(None, None, None, {'revision': NEW[:7]}, tips_only=True, verify_tips=True)
+        self.tips.assert_called_once_with(None, None, self.live, NEW, NEW, True)
         self.install.assert_not_called()
 
     def test_unhealthy_instance_is_never_reported_as_current(self):

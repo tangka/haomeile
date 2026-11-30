@@ -21,7 +21,8 @@ import { DEFAULT_SITE_ORIGIN, siteOrigin } from '../shared/site';
 import { tombPresentation } from '../shared/tomb-presentation';
 import { VENDOR_ANSWERS } from '../shared/vendor-answers';
 import { isThinCommunity } from '../shared/community';
-import { TIP_ARTICLES } from '../shared/tips';
+import { DEFAULT_TIP_CATALOG } from '../shared/tips';
+import { renderTipDetail, renderTipsDirectory } from './tips-page';
 import { renderVendorAnswer } from './vendor-answer';
 import {
   buildMonthlyReport,
@@ -381,6 +382,7 @@ export async function servePage(
   const url = new URL(c.req.url);
   const site = siteOrigin(c.env.SITE_ORIGIN);
   const requestedPath = basePath(url.pathname);
+  const tips = c.env.TIPS ?? DEFAULT_TIP_CATALOG;
   // Normalize static HTML aliases internally; redirects would drop locale or edit queries.
   const radarPage = /^\/radar(?:\/index\.html|\.html)?\/?$/.test(requestedPath);
   const path = radarPage
@@ -420,11 +422,45 @@ export async function servePage(
       '/privacy',
       '/about',
       '/admin',
-    ].includes(path) ||
-    /^\/tips\/[a-z0-9-]+$/.test(path)
+    ].includes(path)
   )
     assetPath = path + '/';
-  if (path === '/radar') {
+  const isTipsPage = path === '/tips' || path.startsWith('/tips/');
+  if (isTipsPage) {
+    const tip =
+      path === '/tips'
+        ? undefined
+        : tips.articles.find((article) => '/tips/' + article.slug === path);
+    if (path !== '/tips' && !tip) return serveMissing(c, 404);
+    const page = tip
+      ? renderTipDetail(tips, tip, locale, site, escapeHtml)
+      : renderTipsDirectory(tips, locale, site, escapeHtml);
+    if (tip) {
+      assetPath = '/_templates/tip/';
+      rewriter.on('head', {
+        element: (el) => {
+          el.append(
+            `<meta property="article:published_time" content="${escapeHtml(tip.publishedAt)}"><meta property="article:modified_time" content="${escapeHtml(tip.modifiedAt)}">`,
+            { html: true },
+          );
+        },
+      });
+    }
+    rewriter.on(tip ? '[data-ssr="tip-detail"]' : '[data-ssr="tip-list"]', {
+      element: (el) => {
+        el.setInnerContent(page.html, { html: true });
+      },
+    });
+    metadata(
+      rewriter,
+      page.title,
+      page.description,
+      localePath(path, locale),
+      undefined,
+      page.jsonLd,
+      site,
+    );
+  } else if (path === '/radar') {
     c.header('Cache-Control', 'private, no-store');
     radarAccessible =
       c.env.RADAR_HUMAN_CHECK === 'false' || (await hasRadarPass(c));
@@ -788,7 +824,7 @@ export async function servePage(
             : '';
         const answer = VENDOR_ANSWERS[tomb.vendor as Vendor];
         const guides = (NEXT_GUIDES[tomb.vendor] ?? []).flatMap((slug) =>
-          TIP_ARTICLES.filter((tip) => tip.slug === slug),
+          tips.articles.filter((tip) => tip.slug === slug),
         );
         el.setInnerContent(
           list(text('这类问题怎么处理', 'What to do about this'), [
@@ -1033,7 +1069,11 @@ export async function servePage(
   } else if (path.startsWith('/_templates')) return serveMissing(c, 404);
   const assetUrl = new URL(url);
   assetUrl.pathname = assetPath;
-  const asset = await c.env.ASSETS.fetch(new Request(assetUrl, c.req.raw));
+  // A client validator for the rendered article cannot validate its shared shell.
+  const templateRequest = isTipsPage
+    ? new Request(assetUrl)
+    : new Request(assetUrl, c.req.raw);
+  const asset = await c.env.ASSETS.fetch(templateRequest);
   if (asset.status === 404) return serveMissing(c, 404);
   if (!asset.headers.get('Content-Type')?.includes('text/html')) return asset;
   const status = asset.status;
@@ -1112,6 +1152,11 @@ export async function servePage(
         ? 'no-store'
         : 'public, max-age=60, s-maxage=300',
   );
+  if (isTipsPage) {
+    response.headers.set('Cache-Control', 'public, no-cache');
+    response.headers.delete('ETag');
+    response.headers.delete('Last-Modified');
+  }
   if (path === '/radar') response.headers.append('Vary', 'Cookie');
   if (path === '/radar/email') {
     response.headers.set('Cache-Control', 'private, no-store');

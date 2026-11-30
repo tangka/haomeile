@@ -27,6 +27,7 @@ export async function feedResponse(
   db: D1Database,
   locale: Locale,
   configuredOrigin = DEFAULT_SITE_ORIGIN,
+  articles = TIP_ARTICLES,
 ): Promise<Response> {
   const site = siteOrigin(configuredOrigin);
   const labels = getLabels(locale);
@@ -61,7 +62,7 @@ export async function feedResponse(
     });
   }
 
-  for (const tip of TIP_ARTICLES) {
+  for (const tip of articles) {
     const url = site + localePath(`/tips/${tip.slug}`, locale);
     const published = isoDate(tip.publishedAt, fallbackTime);
     entries.push({
