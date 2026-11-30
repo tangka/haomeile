@@ -3246,8 +3246,8 @@
     "appeal_status": "pending",
     "codename": "用工具登录后收到停用提示，申诉三天仍无法使用",
     "codename_en": "Three days after filing an appeal, Antigravity still showed the suspension",
-    "story": "原帖作者说，为了方便管理账号，用 Antigravity Tools 完成了 OAuth 登录。不久后再打开 Antigravity，页面就提示这个账号因违反服务条款被停用。作者提交了申诉，三天后再试仍然进不去，于是在论坛询问大概还要等多久，以及是否需要补充材料。",
-    "story_en": "The original poster says they signed in through Antigravity Tools to manage their account. Shortly afterward, Antigravity showed a notice saying access had been disabled on that account for a terms-of-service violation. They filed an appeal and still could not use the service three days later. They asked how long the review might take and whether they could supply anything else.",
+    "story": "原帖作者说，为了方便管理账号，用 Antigravity Tools 完成了 OAuth 登录。不久后再打开 Antigravity，页面就提示这个账号因违反服务条款被停用。作者说期间没做什么特别操作，也没用过 API 反向代理或其他违规做法。作者提交了申诉，三天后再试仍然进不去，于是在论坛询问大概还要等多久，以及是否需要补充材料。截至收录时，帖子下还没有回复。",
+    "story_en": "The original poster says they signed in through Antigravity Tools to manage their account. Shortly afterward, Antigravity showed a notice saying access had been disabled on that account for a terms-of-service violation. They say they did nothing unusual in between and never used an API reverse proxy or any unauthorized method. They filed an appeal and still could not use the service three days later. They asked how long the review might take and whether they could supply anything else. The thread had no replies when this case was recorded.",
     "evidence": "Sole topic post at cutoff, 2026-11-28T20:57:48.865Z (Nov 29 Singapore). Quotes an account-level suspension notice and explicitly reports filing three days before posting. No exact incident date or formal decision is given. The login preceded the restriction according to the author; no enforcement cause was established."
   },
   {
@@ -3264,8 +3264,8 @@
     "appeal_status": "none",
     "codename": "停用后发现自家机器在用同一登录，先关掉了自动任务",
     "codename_en": "Stopped a local automation after discovering it used the suspended Antigravity login",
-    "story": "原帖作者说，11 月 25 日，Antigravity 提示其账号因违反服务条款被停用。事后才发现，自己机器上运行的自动任务一直在用 Antigravity 的登录身份。作者关掉了任务，发帖时还没提交申诉，想先弄清这项操作是否与停用有关。",
-    "story_en": "The original poster says their Antigravity access was suspended on November 25 for a terms-of-service violation. They then realized automation on their own machines had been using their Antigravity sign-in and shut it down. Before filing an appeal, they asked whether that activity was what had triggered the suspension.",
+    "story": "原帖作者说，11 月 25 日，Antigravity 提示其账号因违反服务条款被停用。事后才发现，自己机器上运行的自动任务一直在用 Antigravity 的登录身份。作者关掉了任务，发帖时还没提交申诉，想先弄清这项操作是否与停用有关。作者还说，以后只在官方桌面版里用 Antigravity，自动任务改用从 AI Studio 或 Vertex 单独申请的 Gemini API 密钥，并请人确认这样做是否合适。截至收录时，帖子下还没有回复。",
+    "story_en": "The original poster says their Antigravity access was suspended on November 25 for a terms-of-service violation. They then realized automation on their own machines had been using their Antigravity sign-in and shut it down. Before filing an appeal, they asked whether that activity was what had triggered the suspension. They plan to use Antigravity only in the official desktop app and to use a separate Gemini API key from AI Studio or Vertex for automation, and asked whether that approach is right. The thread had no replies when this case was recorded.",
     "evidence": "Sole topic post at cutoff, 2026-11-28T19:32:17.790Z (Nov 29 Singapore). Explicitly dates the suspension to Nov 25 and describes the author’s discovery and shutdown of their own automation. The author says they have not yet submitted the appeal and requests clarification on cause."
   },
   {
@@ -3337,8 +3337,8 @@
     "status_as_of": "2026-11-29",
     "codename": "Antigravity 提示停用，账号设置里却查不到",
     "codename_en": "Antigravity showed a suspension, but Google Account settings listed no restriction",
-    "story": "原帖作者说，打开 Antigravity 就看到停用提示，要求提交申诉。作者去 Google 账号设置里查，没看到限制，也没收到警告或停用邮件。提示里没有可用的申诉链接，作者便把报错截图贴到论坛，请人核查。",
-    "story_en": "The original poster says Antigravity displayed a suspension notice asking them to appeal. They checked their Google Account settings and found no restriction there. They had received no warning or suspension email and could find no working appeal link. They posted a screenshot and asked for the discrepancy to be investigated.",
+    "story": "原帖作者说，打开 Antigravity 就看到停用提示，要求提交申诉。作者去 Google 账号设置里查，没看到限制，也没收到警告或停用邮件。提示里没有可用的申诉链接，作者便把报错截图贴到论坛，请产品专家帮忙确认这是误判还是系统故障。截至收录时，帖子下还没有回复。",
+    "story_en": "The original poster says Antigravity displayed a suspension notice asking them to appeal. They checked their Google Account settings and found no restriction there. They had received no warning or suspension email and could find no working appeal link. They posted a screenshot and asked a Product Expert to check whether it was a false positive or a system bug. The thread had no replies when this case was recorded.",
     "evidence": "Sole post at cutoff, 2026-11-28T23:07:00.881Z (Nov 29 in Singapore). The published screenshot independently displays the disabled-service notice, terms-of-service language and an appeal instruction. The author reports finding no restriction in Google Account settings and no active appeal link. No separate appeal filing or decision disclosed."
   },
   {
@@ -3355,8 +3355,8 @@
     "status_as_of": "2026-11-28",
     "codename": "第一次填表申诉后恢复，后来又看到停用提示",
     "codename_en": "The first appeal restored Antigravity access before a second suspension appeared",
-    "story": "原帖作者说，第一次失去 Antigravity 访问权限时，填了申诉表，之后账号恢复了。到了发帖当天，打开服务又看到账号因违反条款被停用的提示。作者把这次的报错贴出来，请团队复核，想知道第二次停用是由哪项操作触发的。",
-    "story_en": "The original poster says they regained Antigravity access after submitting an appeal form for a previous suspension. On the day they posted, the service again said their account had been disabled for a terms-of-service violation. They shared the new error, requested a review and asked which activity had led to the second suspension.",
+    "story": "原帖作者说，第一次失去 Antigravity 访问权限时，填了申诉表，之后账号恢复了。到了发帖当天，打开服务又看到账号因违反条款被停用的提示。作者说一直正常使用，没有故意违反条款。作者把这次的报错贴出来，请团队复核，想知道第二次停用是由哪项操作触发的。截至收录时，帖子下还没有回复。",
+    "story_en": "The original poster says they regained Antigravity access after submitting an appeal form for a previous suspension. On the day they posted, the service again said their account had been disabled for a terms-of-service violation. They say they had only used the service normally and had not intentionally broken any terms. They shared the new error, requested a review and asked which activity had led to the second suspension.",
     "evidence": "Sole post 2026-11-28T04:44:32.602Z (Nov 28 in Singapore). Author reports that the first appeal restored access, then describes another suspension on the day of posting. No exact date for the initial suspension, first appeal or restoration. A second form submission or resolution was not reported; current status pertains to the second suspension."
   },
   {
@@ -3697,8 +3697,8 @@
     "status_as_of": "2026-11-30",
     "codename": "家庭组 Pro 两次交表，Google One 已转交个案",
     "codename_en": "Family-plan Pro subscriber filed twice and took the case to Google One support",
-    "story": "原帖作者说，自己的 Google AI Pro 订阅来自 Google One 家庭组，订阅还有效，平时使用的官方 Antigravity 客户端却提示账号因违反服务条款被停用。作者在 11 月 21 日填了申诉表，23 日又提交一次，还联系了 Google One 客服。客服已把个案转交处理，但发帖时距离首次申诉已超过一周，作者仍无法使用 Antigravity。",
-    "story_en": "The original poster says their Google AI Pro subscription through a Google One family group was still active when the official Antigravity client displayed an account suspension notice. They filed the appeal form on November 21 and again on November 23. Google One support escalated their case, according to the author. More than a week after the first appeal, they still could not use Antigravity.",
+    "story": "原帖作者说，自己的 Google AI Pro 订阅来自 Google One 家庭组，订阅还有效，平时使用的官方 Antigravity 客户端却提示账号因违反服务条款被停用。作者在 11 月 21 日填了申诉表，23 日又提交一次，还联系了 Google One 客服。作者说自己只用官方客户端，没有用未经授权的第三方工具。客服已把个案转交处理，但发帖时距离首次申诉已超过一周，作者仍无法使用 Antigravity，于是请版主或工程师人工复核。截至收录时，帖子下还没有回复。",
+    "story_en": "The original poster says their Google AI Pro subscription through a Google One family group was still active when the official Antigravity client displayed an account suspension notice. They filed the appeal form on November 21 and again on November 23. Google One support escalated their case, according to the author, who says they only used the official client and no unauthorized third-party tools. More than a week after the first appeal, they still could not use Antigravity and asked a moderator or engineer to review the case manually. The thread had no replies when this case was recorded.",
     "evidence": "Original post 2026-11-29T17:40:12.488Z (Nov 30 Singapore). The author identifies their family-group Pro plan, reproduces the product suspension message, gives both filing dates and describes a Google One escalation. One post visible at cutoff. The suspension date and any decision by the review team are unspecified."
   },
   {
