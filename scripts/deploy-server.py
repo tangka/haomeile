@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deploy only Haomeile to the existing Singapore host; never replace other sites."""
 import argparse
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -39,20 +39,24 @@ def upload(sftp, source, target, mode=0o644):
     sftp.posix_rename(temp, target)
 
 
-def release_from_main(archive, package):
-    match = re.fullmatch(r'(\d{14}-([a-f0-9]{7,40}))\.tar\.gz', archive.name)
-    if not match:
-        raise RuntimeError('Invalid release archive name')
-    version, revision = match.groups()
+def git(*args):
+    return subprocess.check_output(['git', *args], cwd=ROOT, text=True).strip()
 
-    def git(*args):
-        return subprocess.check_output(['git', *args], cwd=ROOT, text=True).strip()
 
+def require_published_revision(revision):
     if git('branch', '--show-current') != 'main' or git('status', '--porcelain'):
         raise RuntimeError('Deploy from a clean checkout of main')
     main = git('ls-remote', '--exit-code', 'origin', 'refs/heads/main').split()[0]
     if git('rev-parse', 'HEAD') != main or git('rev-parse', '--verify', revision + '^{commit}') != main:
         raise RuntimeError('The checkout and release must both match the current origin/main')
+    return main
+
+
+def read_release_metadata(archive, package):
+    match = re.fullmatch(r'(\d{14}-([a-f0-9]{7,40}))\.tar\.gz', archive.name)
+    if not match:
+        raise RuntimeError('Invalid release archive name')
+    version, revision = match.groups()
 
     metadata = None
     with tarfile.open(fileobj=package, mode='r|gz') as bundle:
@@ -68,6 +72,67 @@ def release_from_main(archive, package):
         raise RuntimeError('Archive metadata does not match the release')
     package.seek(0)
     return metadata
+
+
+@contextmanager
+def release_lock(client):
+    # Keep this SSH channel open while SFTP and the other command channels work.
+    # Closing stdin (including on disconnect) releases the host's advisory lock.
+    marker = b'locked\n'
+    stdin, stdout, _ = client.exec_command(
+        "umask 077; exec flock --exclusive --wait 240 /run/haomeile-release.lock "
+        "sh -c 'echo locked; exec cat >/dev/null'", timeout=250)
+    try:
+        if stdout.read(len(marker)) != marker:
+            raise RuntimeError('Could not acquire the production release lock; check the active deployment')
+        yield
+    finally:
+        stdin.close()
+        stdout.channel.close()
+
+
+def healthy_release(client, release):
+    # A responding socket alone cannot establish which binary is serving it.
+    _, stdout, _ = client.exec_command(
+        'systemctl is-active --quiet haomeile.service && '
+        'pid=$(systemctl show --property=MainPID --value haomeile.service) && '
+        'test "/proc/$pid/exe" -ef ' + shlex.quote(release + '/haomeile-server') +
+        ' && curl --fail --silent --max-time 3 http://127.0.0.1:8788/api/health', timeout=12)
+    body = stdout.read()
+    if stdout.channel.recv_exit_status() != 0:
+        return False
+    try:
+        return json.loads(body).get('ok') is True
+    except (ValueError, AttributeError):
+        return False
+
+
+def deploy_app(client, sftp, package, metadata):
+    with release_lock(client):
+        target = require_published_revision(metadata['revision'])
+        current = execute(client,
+            'if [ -e /opt/haomeile/current ] || [ -L /opt/haomeile/current ]; '
+            'then readlink -e /opt/haomeile/current; fi').strip()
+        if current:
+            previous = re.fullmatch(r'/opt/haomeile/releases/(\d{14}-([a-f0-9]{7,40}))', current)
+            if not previous:
+                raise RuntimeError('Unrecognized current release directory')
+            deployed = git('rev-parse', '--verify', previous[2] + '^{commit}')
+            if git('merge-base', deployed, target) != deployed:
+                raise RuntimeError('The production revision is not an ancestor of the target')
+            reason = 'already-running'
+            if deployed != target:
+                files = json.loads(subprocess.check_output(
+                    ['node', 'scripts/release-changes.mjs', deployed, target], cwd=ROOT, text=True))
+                if not isinstance(files, list):
+                    raise RuntimeError('Invalid application change list')
+                if files:
+                    return install_app(client, sftp, package, metadata)
+                reason = 'no-application-changes'
+            if not healthy_release(client, current):
+                raise RuntimeError('The current release is unhealthy or running a different binary; inspect the service')
+            return {'release': previous[1], 'targetRevision': target, 'healthy': True, 'skipped': True, 'reason': reason}
+        return install_app(client, sftp, package, metadata)
 
 
 def install_app(client, sftp, package, release_metadata):
@@ -111,15 +176,9 @@ def install_app(client, sftp, package, release_metadata):
     execute(client, 'ln -s ' + shlex.quote(release) + ' /opt/haomeile/current.next; mv -Tf /opt/haomeile/current.next /opt/haomeile/current; systemctl daemon-reload; systemctl enable haomeile.service haomeile-maintenance.timer; systemctl start haomeile-maintenance.timer; systemctl restart haomeile.service')
     healthy = False
     for _ in range(15):
-        _, out, _ = client.exec_command('curl --fail --silent --max-time 3 http://127.0.0.1:8788/api/health')
-        body = out.read().decode()
-        if out.channel.recv_exit_status() == 0:
-            try:
-                healthy = json.loads(body).get('ok') is True
-            except ValueError:
-                pass
-            if healthy:
-                break
+        if healthy_release(client, release):
+            healthy = True
+            break
         time.sleep(1)
     if not healthy:
         if initialized:
@@ -205,13 +264,13 @@ def main():
     with ExitStack() as resources:
         if args.phase == 'app':
             package = resources.enter_context(args.archive.open('rb'))
-            metadata = release_from_main(args.archive, package)
+            metadata = read_release_metadata(args.archive, package)
         client = resources.enter_context(paramiko.SSHClient())
         client.load_system_host_keys()
         client.set_missing_host_key_policy(paramiko.RejectPolicy())
         client.connect(HOST, username='root', key_filename=str(KEY), look_for_keys=False, allow_agent=False, timeout=10)
         with client.open_sftp() as sftp:
-            receipt = install_app(client, sftp, package, metadata) if args.phase == 'app' else configure_caddy(client, sftp, args.phase)
+            receipt = deploy_app(client, sftp, package, metadata) if args.phase == 'app' else configure_caddy(client, sftp, args.phase)
             receipt.update({'phase': args.phase, 'observedAt': datetime.now(timezone.utc).isoformat(), 'hostRegion': 'Singapore'})
             PRIVATE.mkdir(parents=True, exist_ok=True)
             file = PRIVATE / ('deployment-' + args.phase + '.json')

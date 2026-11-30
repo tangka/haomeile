@@ -66,6 +66,28 @@ test('plans an ordinary fast-forward without changing the checkout', () => {
   expect(git(root, 'rev-parse', 'HEAD')).toBe(deployed);
 });
 
+test('community imports, docs and deployment tooling leave the running app alone', () => {
+  const { root, deployed, publish } = repository();
+  publish('docs/research/community-cases.json', '[]');
+  publish('docs/使用说明.md', '说明');
+  publish('scripts/deploy-server.py', '# operator tooling');
+  const target = publish('tests/server/example.test.ts', '// test');
+  expect(planRelease(root, { deployed })).toMatchObject({
+    target,
+    noApplicationChanges: true,
+  });
+});
+
+test('a mixed change to the manifest and bilingual tips still deploys the application', () => {
+  const { root, deployed, publish } = repository();
+  publish('docs/research/community-cases.json', '[]');
+  publish('src/shared/tips.ts', 'article');
+  const plan = planRelease(root, { deployed });
+  expect(plan.upToDate).toBe(false);
+  expect(plan.noApplicationChanges).not.toBe(true);
+  expect(plan.files).toContain('src/shared/tips.ts');
+});
+
 test('waits for a feature commit to reach main before planning a release', () => {
   const { root, deployed, publish } = repository();
   const feature = publish(

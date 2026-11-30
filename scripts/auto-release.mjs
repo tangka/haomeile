@@ -15,6 +15,7 @@ import {
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { applicationFiles } from './release-changes.mjs';
 
 export const BASE = 'main';
 const SITE = 'https://haomeile.rip';
@@ -85,17 +86,19 @@ export function planRelease(root, { reviewed = false, deployed } = {}) {
   if (from === target) return { target, from, upToDate: true, files: [] };
   if (!contains(root, from, target))
     throw new Stop('The deployed revision is not part of the new history.');
-  const changes = git(
+  const entries = git(
     root,
     'diff',
     '--name-status',
     '--no-renames',
+    '-z',
     from,
     target,
-  )
-    .split('\n')
-    .filter(Boolean)
-    .map((line) => line.split('\t'));
+    '--',
+  ).split('\0');
+  const changes = [];
+  for (let index = 0; index < entries.length - 1; index += 2)
+    changes.push([entries[index], entries[index + 1]]);
   const rewritten = changes.filter(
     ([status, file]) => file.startsWith('migrations/') && status !== 'A',
   );
@@ -105,6 +108,8 @@ export function planRelease(root, { reviewed = false, deployed } = {}) {
         rewritten.map(([, file]) => file).join(', '),
     );
   const files = changes.map(([, file]) => file);
+  if (applicationFiles(files).length === 0)
+    return { target, from, upToDate: false, noApplicationChanges: true, files };
   const sensitive = files.filter((file) => SENSITIVE.test(file));
   if (sensitive.length && !reviewed)
     throw new Stop(
@@ -196,11 +201,20 @@ async function main() {
     deployed: deployedRevision(),
   });
   if (plan.upToDate) return console.log('Nothing new to release.');
-  console.log(
-    `Release ${plan.from.slice(0, 7)} -> ${plan.target.slice(0, 7)}, ${plan.files.length} files:`,
-  );
-  console.log(git(root, 'log', '--oneline', `${plan.from}..${plan.target}`));
-  if (!flags.has('--deploy')) return console.log('Run again with --deploy.');
+  if (plan.noApplicationChanges) {
+    console.log(
+      `No application changes since ${plan.from.slice(0, 7)}. Skipped build and service restart. Community records use the offline importer.`,
+    );
+  } else {
+    console.log(
+      `Release ${plan.from.slice(0, 7)} -> ${plan.target.slice(0, 7)}, ${plan.files.length} files:`,
+    );
+    console.log(git(root, 'log', '--oneline', `${plan.from}..${plan.target}`));
+  }
+  if (!flags.has('--deploy')) {
+    if (!plan.noApplicationChanges) console.log('Run again with --deploy.');
+    return;
+  }
 
   const lock = join(root, 'artifacts/.release-lock');
   mkdirSync(join(root, 'artifacts'), { recursive: true });
@@ -211,6 +225,7 @@ async function main() {
   }
   try {
     run('git', 'merge', '--ff-only', plan.target);
+    if (plan.noApplicationChanges) return;
     run('pnpm', 'install', '--frozen-lockfile');
     for (const task of ['check', 'lint', 'test', 'build', 'test:server'])
       run('pnpm', task);
@@ -240,13 +255,20 @@ async function main() {
     );
     verifyReleaseSource(root, plan.target);
     // Backs up the database first and restores the old release if unhealthy.
-    run('python3', 'scripts/deploy-server.py', 'app', '--archive', archive);
+    const receipt = JSON.parse(
+      execFileSync(
+        'python3',
+        ['scripts/deploy-server.py', 'app', '--archive', archive],
+        { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] },
+      ),
+    );
+    console.log(JSON.stringify(receipt));
     const problems = await verifyLive();
     if (problems.length)
       throw new Stop(
         'Deployed, but check the live site: ' + problems.join('; '),
       );
-    console.log(`Live and verified: ${plan.target.slice(0, 7)}`);
+    console.log(`Live and verified: ${parseRevision(receipt.release)}`);
   } finally {
     rmdirSync(lock);
   }
