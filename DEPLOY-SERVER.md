@@ -6,7 +6,7 @@
 
 服务器使用 Bun 1.4.5 编译的独立 Linux x64 baseline 程序，原生 HTMLRewriter 与 SQLite 保留现有 Hono 业务逻辑。Caddy 提供 HTTPS，应用仅监听 `127.0.0.1:8788`；全部 HTML 与 API 经应用鉴权后读取资源，不能由 Caddy 单独暴露 `dist/admin/` 或内部模板。
 
-- 发布目录：`/opt/haomeile/releases/版本/`，`current` 是原子切换的链接。
+- 发布目录：`/opt/haomeile/releases/版本/`，`current` 是原子切换的链接。解压时统一改为 root 所有、服务账号可读，不沿用打包机器上的权限。新版本通过健康检查后，只保留最近 10 个版本和正在用、可回滚的那两个，更早的目录和压缩包自动删除。
 - 私密配置：`/etc/haomeile/haomeile.env`，root 0600，由 systemd 载入。
 - 数据：`/var/lib/haomeile/haomeile.sqlite`，独立于发布目录；启用 WAL、外键、busy timeout 和 FULL 同步。
 - 备份：`/var/backups/haomeile/`，每日一致性快照保留 14 天；更新前另存升级前快照。

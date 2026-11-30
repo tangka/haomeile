@@ -125,6 +125,40 @@ class DeploymentTest(unittest.TestCase):
         self.install.assert_called_once()
 
 
+class ReleaseFilesTest(unittest.TestCase):
+    def test_extracted_release_is_readable_by_the_service(self):
+        command = deploy.extract_command('/opt/haomeile/releases/20261130100000-abcdef1', '/tmp/r.tar.gz')
+        self.assertIn('tar --no-same-owner --no-same-permissions -xzf', command)
+        self.assertIn('chown -R root:root /opt/haomeile/releases/20261130100000-abcdef1', command)
+        self.assertIn('chmod -R u=rwX,go=rX /opt/haomeile/releases/20261130100000-abcdef1', command)
+        self.assertTrue(command.endswith('chmod 0755 /opt/haomeile/releases/20261130100000-abcdef1/haomeile-server'))
+
+    def test_prune_keeps_newest_current_and_rollback(self):
+        versions = ['202611%02d000000-%07x' % (day, day) for day in range(1, 16)]
+        names = versions + [v + '.tar.gz' for v in versions] + ['notes.txt', 'tmp']
+        oldest = versions[0]
+        stale = deploy.stale_releases(names, ['/opt/haomeile/releases/' + oldest, ''], keep=10)
+        self.assertEqual(stale, versions[1:5])
+        self.assertEqual(deploy.stale_releases(versions[:3], [], keep=10), [])
+
+    def test_prune_failure_never_fails_a_deployment(self):
+        with patch.object(deploy, 'execute', side_effect=RuntimeError('ssh dropped')):
+            self.assertEqual(deploy.prune_releases(None, []), {'skipped': True})
+
+    def test_prune_removes_each_stale_directory_and_archive(self):
+        versions = ['202611%02d000000-%07x' % (day, day) for day in range(1, 13)]
+        commands = []
+
+        def remote(client, command):
+            commands.append(command)
+            return '\n'.join(versions) if command.startswith('ls ') else ''
+
+        with patch.object(deploy, 'execute', side_effect=remote):
+            self.assertEqual(deploy.prune_releases(None, ['/opt/haomeile/releases/' + versions[-1]]), 2)
+        self.assertEqual(commands[1:], [
+            'rm -rf -- /opt/haomeile/releases/%s /opt/haomeile/releases/%s.tar.gz' % (v, v) for v in versions[:2]])
+
+
 class LockTest(unittest.TestCase):
     def test_lock_failure_or_body_error_releases_ssh_channel(self):
         for marker, expected in [(b'', 'release lock'), (b'locked\n', 'during deployment')]:

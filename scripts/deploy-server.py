@@ -160,6 +160,41 @@ def deploy_app(client, sftp, package, metadata, *, tips_only=False, verify_tips=
         return install_app(client, sftp, package, metadata)
 
 
+RELEASES = '/opt/haomeile/releases'
+KEEP_RELEASES = 10
+RELEASE_NAME = re.compile(r'(\d{14}-[a-f0-9]{7,40})(?:\.tar\.gz)?')
+
+
+def extract_command(release, archive):
+    # The archive carries the build machine's owner and modes; a private (0700)
+    # top directory once left the service unable to enter the release. Unpack as
+    # root-owned files that the service account can read.
+    target = shlex.quote(release)
+    return ('install -d -m 0755 ' + target + '; tar --no-same-owner --no-same-permissions -xzf '
+            + shlex.quote(archive) + ' -C ' + target + ' && chown -R root:root ' + target
+            + ' && chmod -R u=rwX,go=rX ' + target + ' && chmod 0755 ' + shlex.quote(release + '/haomeile-server'))
+
+
+def stale_releases(names, protected, keep=KEEP_RELEASES):
+    # Release names sort by their UTC timestamp. Keep the newest ones and any
+    # release in use (current or the rollback target), whatever its age.
+    versions = sorted({m[1] for m in map(RELEASE_NAME.fullmatch, names) if m})
+    held = set(versions[-keep:]) | {Path(path).name for path in protected if path}
+    return [version for version in versions if version not in held]
+
+
+def prune_releases(client, protected):
+    try:
+        stale = stale_releases(execute(client, 'ls -1 ' + RELEASES).split(), protected)
+        for version in stale:
+            path = shlex.quote(RELEASES + '/' + version)
+            execute(client, 'rm -rf -- ' + path + ' ' + shlex.quote(RELEASES + '/' + version + '.tar.gz'))
+        return len(stale)
+    except Exception:
+        # Old releases only cost disk; never fail a healthy deployment over them.
+        return {'skipped': True}
+
+
 def install_app(client, sftp, package, release_metadata):
     version = release_metadata['version']
     base = '/opt/haomeile'
@@ -175,7 +210,7 @@ def install_app(client, sftp, package, release_metadata):
         raise RuntimeError('Uploaded release checksum mismatch')
     # Back up an existing database before switching code or running new migrations.
     execute(client, "python3 - <<'PY'\nimport sqlite3,pathlib,os,datetime\np=pathlib.Path('/var/lib/haomeile/haomeile.sqlite')\nif p.exists():\n out='/var/backups/haomeile/before-release-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d%H%M%S')+'.sqlite'\n with sqlite3.connect(str(p)) as source,sqlite3.connect(out) as target:source.backup(target)\n os.chmod(out,0o600)\nPY")
-    execute(client, 'install -d -m 0755 ' + shlex.quote(release) + '; tar -xzf ' + shlex.quote(remote_archive) + ' -C ' + shlex.quote(release) + '; chmod 0755 ' + shlex.quote(release + '/haomeile-server'))
+    execute(client, extract_command(release, remote_archive))
     env_path = '/etc/haomeile/haomeile.env'
     try:
         sftp.stat(env_path)
@@ -214,7 +249,8 @@ def install_app(client, sftp, package, release_metadata):
         if previous and previous != '/opt/haomeile/current':
             execute(client, 'ln -s ' + shlex.quote(previous) + ' /opt/haomeile/current.rollback; mv -Tf /opt/haomeile/current.rollback /opt/haomeile/current; systemctl restart haomeile.service')
         raise RuntimeError('Application health check failed; previous release restored when available')
-    return {'release': version, 'archiveSha256': digest, 'previousRelease': previous, 'healthy': True, 'searchPush': notify_search(client)}
+    return {'release': version, 'archiveSha256': digest, 'previousRelease': previous, 'healthy': True,
+            'pruned': prune_releases(client, [release, previous]), 'searchPush': notify_search(client)}
 
 
 def configure_caddy(client, sftp, phase):
