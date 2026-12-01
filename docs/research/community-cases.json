@@ -3066,7 +3066,7 @@
     "source_url": "https://discuss.ai.google.dev/t/206539",
     "codename": "Ultra 用户等了两周，按客服建议又发邮件申诉",
     "codename_en": "Ultra subscriber emailed an appeal with screenshots after waiting over two weeks",
-    "story": "原帖作者说，自己平时用 Antigravity 写固件、调试 Linux 程序。账号被停用后，从报错页面提交了申诉，等了两个多星期，连确认邮件都没收到。11 月 26 日，Google One 客服说他们查不了 Antigravity 的停用决定，给了作者一个反馈邮箱。作者当天把事情经过和截图发了过去。28 日发帖时，还在等回复。",
+    "story": "原帖作者说，自己是做嵌入式和 Linux 软件的工程师，平时用 Antigravity IDE 和 gemini-cli 写固件、调试程序，订的是 Google AI Ultra。账号被停用后，作者从报错页面提交了申诉，等了两个多星期，连垃圾箱都翻过，也没收到确认邮件。11 月 26 日，Google One 客服说他们查不了 Antigravity 的停用决定，给了作者一个反馈邮箱，作者当天把事情经过和截图发了过去。作者怀疑，工作电脑接了两个网络，本地代理开着 TUN 模式时 IP 来回切换，被系统当成了异常，之后已把路由固定下来。28 日作者在论坛发帖，请官方帮忙查申诉进度，当时还在等回复，帖子下面也没人回复。",
     "story_en": "The original poster says they use Antigravity to develop firmware and debug Linux software. After Antigravity suspended their account, they filed the appeal linked from its error page. Over two weeks passed without a confirmation email. On November 26, Google One support said it could not review the suspension and gave them an email address. They sent an account of what happened with screenshots that day and were still waiting when they posted on November 28.",
     "evidence": "Original post 2026-11-28T11:41:45.320Z. The author identifies Google AI Ultra, quotes the account-level suspension, dates the support and email escalation to November 26, and describes the original web appeal only as over 14 days earlier. No subsequent reply in the thread at the cutoff."
   },
@@ -3084,7 +3084,7 @@
     "source_url": "https://discuss.ai.google.dev/t/206566",
     "codename": "用桌面端写脚本、做分镜，发消息时收到停用提示",
     "codename_en": "A creator working on scripts and storyboards encountered a suspension in the desktop app",
-    "story": "原帖作者说，平时用 Antigravity 写脚本、做分镜图。从 11 月 27 日起，桌面端一发消息就返回 403，提示这个账号已因违反服务条款被停用。作者提到，本地工具会反复查询模型列表和服务状态，自己已经调低了查询频率。28 日，作者在论坛贴出报错，请求人工复核。",
+    "story": "原帖作者说，自己是个人创作者，平时用 Antigravity 写脚本、做分镜图，都在本地做，不拿来赚钱。从 11 月 27 日起，桌面端一发消息就返回 403，提示这个账号已因违反服务条款被停用。作者提到两件可能有关的事：一是本地代理的出口会换地区，24 日前后从美国换到了日本；二是自己写的本地工具会反复查询模型列表和服务状态，看起来可能像自动流量，现在已经调低了查询频率。作者认为这是自动风控误判，说自己没有发垃圾内容、共享账号或转卖。28 日，作者在论坛贴出报错，请求人工复核，帖子下面暂时没有回复。",
     "story_en": "The original poster says they use Antigravity for script drafts and storyboard images. Starting November 27, sending a message from the desktop app returned a 403 saying the service had been disabled on their account. Their local tool repeatedly checked the model list and service health, and they reduced how often it did so. On November 28, they posted the error and asked for a manual review.",
     "evidence": "Original post 2026-11-28T12:51:23.593Z. The author dates the first account-level 403 to November 27, quotes its TOS_VIOLATION reason, and personally requests review in the forum. A separate appeal submission or decision is not documented. Local polling is self-reported context, not a confirmed cause. Only the opening post at cutoff."
   },
@@ -3625,7 +3625,7 @@
     "source_url": "https://discuss.ai.google.dev/t/206829",
     "codename": "申诉后两次复测，满 72 小时仍未恢复",
     "codename_en": "Two checks after a single appeal, still suspended past the 72-hour mark",
-    "story": "原帖作者说，11 月 26 日下午，自己的 Google AI Pro 账号收到 Antigravity 停用提示。作者从之前用过的 Klaus 工具里移除了 Antigravity，撤销第三方授权，当天 18:03 左右提交了一次申诉。29 日早上 7:49 再试，报错编号变了，账号仍不能用。当天 18:05 过后，距离申诉已满 72 小时，作者又试了一次，结果还是一样。",
+    "story": "原帖作者说，11 月 26 日下午，自己的 Google AI Pro 账号收到 Antigravity 停用提示。作者先从之前接过 Antigravity 的第三方工具 Klaus 里把它移除，又在 Google 账号权限页撤销第三方授权，当天 18:03 左右用这个账号提交了一次官方申诉，之后没有重复提交。29 日早上 7:49 再试，报错编号变了，账号仍不能用。当天 18:05 过后，距离申诉已满 72 小时，作者又试了一次，结果还是一样。作者在帖子里说，从其他帖子了解到论坛版主没法人工处理这类停用，所以不求解封，只想问除了等申诉结果还能做什么，以及审核是不是因为积压超过了 72 小时。帖子下面暂时没有回复。",
     "story_en": "The original poster says their Google AI Pro account lost Antigravity access on the afternoon of November 26. They removed Antigravity from a tool called Klaus, revoked third-party access and filed a single appeal at about 6:03 p.m. At 7:49 a.m. on November 29, they tried again and saw a new error identifier but the same suspension. A second check after 6:05 p.m. that day, past the 72-hour mark, still showed the restriction. These are the local times given by the author.",
     "evidence": "Sole post at cutoff, 2026-11-29T10:38:58.915Z. All incident and test times are given as Asia/Shanghai, the same offset as Singapore. The author explicitly documents an account-level ToS suspension, a single formal appeal and two separate follow-up checks. No decision from the provider is reported."
   },
@@ -3643,7 +3643,7 @@
     "source_url": "https://discuss.ai.google.dev/t/206884",
     "codename": "年付 Pro 用户装好两个 MCP 服务后失去访问权限",
     "codename_en": "Annual Pro subscriber lost Antigravity access after installing two MCP servers",
-    "story": "原帖作者说，刚买了年付 Google AI Pro，在家里的两台电脑上登录过账号。停用前在 Antigravity 里只安装了 codegraph 和 netcatty-external 两个 MCP 服务。没过多久就用不了了。作者逐项检查 Google 账号设置，撤销全部第三方授权，再到论坛请求复核，想弄清是哪项操作触发了限制。",
+    "story": "原帖作者说，刚买了年付 Google AI Pro，只在家里的两台电脑上登录过账号，用的是官方的 Antigravity IDE 和命令行工具。停用前在 Antigravity 里只安装了 codegraph 和 netcatty-external 两个 MCP 服务，没过多久就用不了了。作者认为自己的用法没有违反规定，也不知道是哪一步触发了限制。作者逐项检查 Google 账号设置，撤销全部第三方授权，再到论坛请求人工复核，希望官方查一下停用前后的账号活动；如果确实有问题，也想知道是哪项操作、违反了哪条政策。帖子下面暂时没有回复。",
     "story_en": "The original poster says they had recently purchased an annual Google AI Pro subscription and signed in on two computers at home. Their only activity in Antigravity before losing access, they said, was installing the codegraph and netcatty-external MCP servers. They reviewed their Google Account settings, revoked all third-party authorizations and asked the forum team to check what had triggered the restriction.",
     "evidence": "Sole post at cutoff, 2026-11-29T13:42:01.525Z (21:42 Singapore). The author identifies their annual plan, two home computers, two named MCP servers, loss of Antigravity access and their forum request for review. No exact incident date, separate formal appeal filing, decision or confirmed connection to installing MCP servers is given."
   },
