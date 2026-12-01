@@ -1,6 +1,68 @@
 {
   "articles": [
     {
+      "slug": "google-ai-pro-student-youtube-bundle",
+      "heading": {
+        "zh": "Google AI Pro 学生套餐怎么开？已订 Ultra 的人何时切换？",
+        "en": "How to get the Google AI Pro student bundle and check when an Ultra plan switches"
+      },
+      "sourceTitle": "订了 Google AI Pro 别只停在网页聊天，本机官方 agy 才是回本入口",
+      "summary": {
+        "zh": "先按就读地查 Google AI Pro 与 YouTube Premium 的学生组合，再看自己现在的订阅。普通 Pro 和 Ultra 转学生档的生效日期不同。",
+        "en": "Check whether the student bundle is available where you study, then check your current membership. A switch from a regular Pro plan takes effect sooner than a switch from Ultra."
+      },
+      "experience": {
+        "zh": "原文作者 @leonfu2012 用过 Google AI Ultra，发帖时用的是每月 8.99 美元的学生套餐。作者在 Mac mini 上登录了自己的 Google 订阅账号，在 Antigravity 的模型列表里看到了 Carbon。",
+        "en": "@leonfu2012 had used Google AI Ultra and reported paying US$8.99 a month for a student plan when the article was published. On a Mac mini, the author signed in to Antigravity with that Google subscription account and saw Carbon in the model list."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "打开 Google One 的学生优惠说明，在「Google AI Pro 与 YouTube Premium 学生组合」下查学校所在的国家或地区。目前清单列有美国、新加坡和台湾，中国大陆未列入。如果学校所在地区在清单内，用个人 Google 账号打开优惠页面，查看自己的学校是否符合资格。",
+            "en": "In Google One’s student offer guide, look up the country or region of your university under the Google AI Pro and YouTube Premium student bundle. The current list includes the US, Singapore and Taiwan. Mainland China is absent. If your region is listed, open the offer with your personal Google Account and check whether your institution qualifies."
+          },
+          "link": {
+            "href": "https://support.google.com/googleone/answer/17422238",
+            "label": {
+              "zh": "查学生组合的适用地区",
+              "en": "Check eligible countries and regions"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "在学生优惠页选含 YouTube Premium 的组合，核对页面显示的月费。按提示通过 SheerID 验证学籍，再用刚才选套餐的同一个 Google 账号完成订阅。已经单独付费买 YouTube Premium 的，先在 YouTube 的「购买内容和会员资格」里核对旧订阅，以免继续扣两笔。",
+            "en": "On the student offer page, select the bundle that includes YouTube Premium and check the monthly price shown. Complete the SheerID student check, then finish subscribing with the same Google Account you used to select the offer. If you already pay separately for YouTube Premium, check Purchases and memberships in YouTube for a second recurring charge."
+          },
+          "link": {
+            "href": "https://one.google.com/ai-student",
+            "label": {
+              "zh": "打开 Google One 学生优惠页",
+              "en": "Open the Google One student offer"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "如果原来直接向 Google 订了普通 AI Plus 或 Pro，切到这款付费学生组合会立即生效，原周期剩余部分按比例退款。如果原来订的是 Ultra，Ultra 会用到当前计费周期结束。先看原账单上的到期日，再核对新套餐的生效日。",
+            "en": "If you pay Google directly for a regular AI Plus or Pro plan, switching to this paid student bundle takes effect immediately, with a prorated refund for the rest of the cycle. Ultra stays active through the end of its current billing cycle. Check the cycle end date on your existing bill before looking for the new plan."
+          },
+          "link": {
+            "href": "https://support.google.com/googleone/answer/17422238",
+            "label": {
+              "zh": "查看已有订阅的切换规则",
+              "en": "Check how an existing subscription switches"
+            }
+          }
+        }
+      ],
+      "source": "https://x.com/i/article/2125974916637872128",
+      "sourceAuthor": "@leonfu2012",
+      "sourcePublishedAt": "2026-11-26T15:31:11Z",
+      "publishedAt": "2026-12-01T08:31:06Z",
+      "modifiedAt": "2026-12-01T08:31:06Z"
+    },
+    {
       "slug": "google-ai-pro-flow-1080p-upscale-credits",
       "heading": {
         "zh": "Google AI Pro 的 Flow 视频升到 1080p，还要再扣多少点？",
@@ -1764,6 +1826,7 @@
     }
   ],
   "vendors": {
+    "google-ai-pro-student-youtube-bundle": ["antigravity"],
     "google-ai-pro-flow-1080p-upscale-credits": ["antigravity"],
     "google-ai-colab-compare-gpu-compute-units": ["antigravity"],
     "google-ai-takeout-mail-drive": ["antigravity"],
@@ -1795,6 +1858,11 @@
     "android-subscriptions-google-play": ["claude", "codex"]
   },
   "next": {
+    "google-ai-pro-student-youtube-bundle": [
+      "google-ai-ultra-plan-evaluation",
+      "antigravity-first-install-google-ai-pro",
+      "google-ai-pro-switch-to-annual"
+    ],
     "google-ai-pro-flow-1080p-upscale-credits": [
       "antigravity-ultra-check-credit-usage",
       "google-ai-pro-gemini-antigravity-usage",
