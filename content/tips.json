@@ -1,6 +1,68 @@
 {
   "articles": [
     {
+      "slug": "claude-duet-weekly-credit-balance",
+      "heading": {
+        "zh": "Claude Duet 每周 500 美元赠额，在哪看还剩多少、何时清零？",
+        "en": "Where to check your Claude Duet credit balance and weekly reset"
+      },
+      "sourceTitle": "每周 500 美元、用不完就清零：Claude Duet 赠额怎么花才不亏",
+      "summary": {
+        "zh": "打开 Claude 网页版的用量页，可以看到 Duet 本周的余额和重置时间。这笔赠额只发给活动开始前已符合条件的部分美国账户。",
+        "en": "The Usage page on Claude’s website shows the Duet credit left this week and when it resets. The offer covers selected US accounts that qualified before it began."
+      },
+      "experience": {
+        "zh": "原文作者 @nngnngzinin1 晒出了自己账户的用量截图。Claude Duet credit 一栏显示，本周 500 美元还剩 490.80 美元，周四晚 10 点重置。其他账户的重置时间要看各自页面。",
+        "en": "@nngnngzinin1 shared a screenshot of the account’s Usage page. The Claude Duet credit row showed $490.80 left out of $500, with a reset on Thursday at 10 p.m. Each account has its own reset time."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "用平时使用 Duet 的账号登录 Claude 网页版，打开 Settings → Usage，找到「Claude Duet credit」。如果同时有个人订阅和 Team，切到获得赠额的那一边，再看「This week」右边的余额和「Resets」后的时间。",
+            "en": "Sign in to Claude on the web and open Settings → Usage. Look for Claude Duet credit. If you use both a personal plan and a Team, switch to the one that received the credit. The amount next to This week is the remaining balance. Resets gives the next reset time."
+          },
+          "link": {
+            "href": "https://claude.ai/settings/usage",
+            "label": {
+              "zh": "打开 Claude 用量页",
+              "en": "Open Claude Usage"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "如果没有这一栏，先核对资格。名单在 2026 年 11 月 23 日太平洋时间零点前已截止，仅限此前已获 Duet 且符合美国计费条件的部分付费账户。现在新订阅无法加入。这笔赠额每周最多 500 美元，余额到重置时间清零，活动于 12 月 31 日太平洋时间 23:59 结束。",
+            "en": "If the row is missing, check the eligibility rules. Enrollment closed before midnight Pacific time on November 23, 2026, for selected accounts that already had Duet and met US billing and paid-plan requirements. A new subscription cannot enroll now. Up to $500 is available each week. Unused credit expires at the weekly reset, and the offer ends December 31 at 11:59 p.m. Pacific."
+          },
+          "link": {
+            "href": "https://support.claude.com/en/articles/18518702-claude-duet-promotional-credit",
+            "label": {
+              "zh": "查看赠额资格和截止时间",
+              "en": "Check eligibility and end date"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "判断下一项任务扣哪里，要看它在哪运行。直接在 Duet 任务中编程优先扣赠额。由 Duet 打开的 Claude Code 会话或 Cowork 会话按原套餐计量。赠额用完后，普通 Duet 任务会用套餐额度。如果还启用了 Usage credits，套餐用尽后才转为额外计费。",
+            "en": "Check where the task runs. Coding inside a Duet task draws from promotional credit first. A Claude Code session launched by Duet, or a Cowork session, counts against the regular plan. When the Duet balance runs out, covered tasks draw on plan limits. Extra charges apply after those limits only if usage credits were enabled."
+          },
+          "link": {
+            "href": "https://support.claude.com/en/articles/18518702-claude-duet-promotional-credit",
+            "label": {
+              "zh": "查看各类会话如何扣费",
+              "en": "Check which sessions use the credit"
+            }
+          }
+        }
+      ],
+      "source": "https://x.com/i/article/2125354586630131712",
+      "sourceAuthor": "@nngnngzinin1",
+      "sourcePublishedAt": "2026-11-24T22:53:25Z",
+      "publishedAt": "2026-12-02T08:31:36Z",
+      "modifiedAt": "2026-12-02T08:31:36Z"
+    },
+    {
       "slug": "google-ai-pro-student-youtube-bundle",
       "heading": {
         "zh": "Google AI Pro 学生套餐怎么开？已订 Ultra 的人何时切换？",
@@ -1826,6 +1888,7 @@
     }
   ],
   "vendors": {
+    "claude-duet-weekly-credit-balance": ["claude"],
     "google-ai-pro-student-youtube-bundle": ["antigravity"],
     "google-ai-pro-flow-1080p-upscale-credits": ["antigravity"],
     "google-ai-colab-compare-gpu-compute-units": ["antigravity"],
@@ -1858,6 +1921,11 @@
     "android-subscriptions-google-play": ["claude", "codex"]
   },
   "next": {
+    "claude-duet-weekly-credit-balance": [
+      "claude-pro-web-subscription",
+      "claude-max-google-play-recovery",
+      "chatgpt-pro-link-api-credits"
+    ],
     "google-ai-pro-student-youtube-bundle": [
       "google-ai-ultra-plan-evaluation",
       "antigravity-first-install-google-ai-pro",
