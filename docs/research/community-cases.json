@@ -4343,11 +4343,11 @@
     "source_published_at": "2026-12-02",
     "codename": "升级 Ultra 一周后 Google 主账号停用，两次申诉被拒",
     "codename_en": "Google account disabled a week into Ultra, with two recovery appeals denied",
-    "story": "原帖作者说，用了近两年的 Google 主账号在 11 月 30 日被停用，当时升级 Google AI Ultra 刚一周。除了 Google 服务，靠这个账号登录的其他网站也进不去。两次账号恢复申诉都被拒后，作者向 Antigravity 论坛求助。论坛回复说无法代为复核整个 Google 账号。作者当天回帖说会继续走账号恢复渠道。",
-    "story_en": "The original poster says Google disabled their main account on November 30, a week after they upgraded to Google AI Ultra. They had used the account for nearly two years and also lost access to outside services that depended on it for sign-in. After two recovery appeals were denied, they asked the Antigravity forum for help. A forum reply directed them to Google Account recovery, and they replied that day that they would follow up there.",
+    "story": "原帖作者说，用了近两年的 Google 主账号在 11 月 30 日被停用，当时升级 Google AI Ultra 刚一周。除了 Google 服务，靠这个账号登录的其他网站也进不去。作者说自己常年用代理访问 Google 服务，登录 IP 时常变化，名下还有几个自己注册的 Google 账号，猜测是这些让系统误判。两次账号恢复申诉都被拒后，作者到 Antigravity 论坛求人工复核，并说宁可放弃 Antigravity，也希望别停用整个账号。论坛回复说，论坛无法复核或恢复整个 Google 账号，只能走账号恢复渠道；还提到香港目前不在 Antigravity 的开放地区里，账号恢复后建议清理不用的第三方授权。作者当天回帖说会继续走账号恢复渠道。",
+    "story_en": "The original poster says Google disabled their main account on November 30, a week after they upgraded to Google AI Ultra. They had used the account for nearly two years and also lost access to outside services that depended on it for sign-in. They say they routinely reach Google through a proxy, so their sign-in IP changes, and that they own several Google accounts they registered themselves; they suspect this led to a false flag. After two recovery appeals were denied, they asked the Antigravity forum for a human review and said they would give up Antigravity if the rest of the account could be kept. A forum reply said the forum cannot review or restore Google Account suspensions and pointed them to Google Account recovery. It also noted that Hong Kong is not currently listed as an Antigravity region and suggested removing unused third-party access if the account is restored. The author replied that day that they would follow up through account recovery.",
     "reviewed_at": "2026-12-03",
     "status_as_of": "2026-12-02",
-    "evidence": "Original post 2026-12-02T03:43:36.820Z. Forum JSON and original post include the explicit incident date and two denied Google Account appeals. Author follow-up https://discuss.ai.google.dev/t/208177/3 at 2026-12-02T11:21:57.544Z. The suspension affected the entire Google account. The author only speculates about the cause."
+    "evidence": "Original post 2026-12-02T03:43:36.820Z. Forum JSON and original post include the explicit incident date and two denied Google Account appeals. Author follow-up https://discuss.ai.google.dev/t/208177/3 at 2026-12-02T11:21:57.544Z. The suspension affected the entire Google account. The author only speculates about the cause. Story filled out from the full opening post and forum replies on 2026-12-03."
   },
   {
     "key": "antigravity-google-208738",
@@ -4361,11 +4361,11 @@
     "source_published_at": "2026-12-03",
     "codename": "Ultra 用户申诉八天后追问重审进度",
     "codename_en": "An Ultra subscriber followed up on an Antigravity appeal filed November 25",
-    "story": "原帖作者说，第一次订阅 Ultra 时，把 Antigravity 账号连到第三方网关，在自己的程序里调用 Gemini。看到有人说额度第二天可能重置，就逐渐加大了程序的并发请求。Antigravity 停用后，作者于 11 月 25 日提交申诉。到 12 月 3 日，作者仍在等复核，请求恢复访问，并说今后只会使用官方客户端。",
-    "story_en": "The original poster says they connected their first Ultra subscription to a third-party gateway so their own program could use Gemini. After reading a post suggesting their quota might reset the next day, they gradually increased the number of simultaneous requests. Antigravity access was suspended, and they appealed on November 25. On December 3 they asked for the existing appeal to be reviewed and said they would use official clients going forward.",
+    "story": "原帖作者说，第一次订阅 Ultra 时没仔细读服务条款，把 Antigravity 账号连到第三方网关，在自己的程序里调用 Gemini。看到有人说额度第二天可能重置，手里额度还剩很多，就让程序逐渐加大并发请求，想把额度用完。作者强调这些都是自用，没有转售额度，也没有从中获利。Antigravity 停用后，作者于 11 月 25 日提交申诉。到 12 月 3 日，作者仍在等复核，到论坛请求复核已有申诉、恢复访问，并说今后不再接第三方网关或工具，只用官方客户端。截至 12 月 3 日，帖子下还没有回复。",
+    "story_en": "The original poster says that on their first Ultra subscription they had not read the terms closely and connected their Antigravity account to a third-party gateway so their own program could use Gemini. After reading a post suggesting the quota might reset the next day, and with plenty of quota left, they had the program gradually increase simultaneous requests to use it up. They stress it was all personal use, with no quota resale or profit. Antigravity access was suspended, and they appealed on November 25. On December 3 they were still waiting and asked the forum for the existing appeal to be reviewed, saying they would no longer use any third-party gateway or tool and would stick to official clients. As of December 3 the thread had no replies.",
     "reviewed_at": "2026-12-03",
     "status_as_of": "2026-12-03",
-    "evidence": "Original post 2026-12-03T05:45:51.808Z. Read original forum post and checked author history for duplicate topics. November 25 describes the appeal. The exact suspension date is not stated."
+    "evidence": "Original post 2026-12-03T05:45:51.808Z. Read original forum post and checked author history for duplicate topics. November 25 describes the appeal. The exact suspension date is not stated. Story filled out from the full opening post; thread had no replies when rechecked on 2026-12-03."
   },
   {
     "key": "antigravity-google-208755",
@@ -4379,11 +4379,11 @@
     "source_published_at": "2026-12-03",
     "codename": "Google 主账号申诉成功，Antigravity 仍提示停用",
     "codename_en": "Google account restored on appeal while Antigravity stayed disabled",
-    "story": "原帖作者说，Google 主账号已经通过申诉恢复，但打开 Antigravity 时仍会看到因违反条款而停用的提示。作者平时用官方客户端，检查账号里的应用授权时，只看到了 Google AI Studio 和 Antigravity。12 月 3 日，作者又填写了专门处理 Antigravity 限制的申诉表，希望复核这项仍未恢复的服务。",
-    "story_en": "The original poster says their Google account had already been reinstated on appeal, but the official Antigravity client still showed a terms-of-service suspension. When they checked the apps connected to the account, they found only Google AI Studio and Antigravity. On December 3 they submitted the product appeal form and asked for review of the remaining restriction.",
+    "story": "原帖作者说，Google 主账号已经通过申诉恢复，但打开 Antigravity 时仍会看到因违反条款而停用的提示。作者说自己只用官方的 Antigravity 应用和命令行，从没用过第三方客户端、代理、令牌转发，也没有共享或转售账号，认为这次是自动误判。检查账号里的应用授权时，只看到了 Google AI Studio 和 Antigravity。12 月 3 日，作者又填写了专门处理 Antigravity 限制的申诉表，并到论坛请求人工复核这项仍未恢复的服务。截至 12 月 3 日，帖子下还没有回复。",
+    "story_en": "The original poster says their Google account had already been reinstated on appeal, but Antigravity still showed a terms-of-service suspension. They say they use only the official Antigravity app and CLI and have never used third-party clients, proxies, token forwarding, account sharing or resale, and they believe the suspension was an automated false positive. When they checked the apps connected to the account, they found only Google AI Studio and Antigravity. On December 3 they submitted the Antigravity appeal form and asked the forum for a manual review of the remaining restriction. As of December 3 the thread had no replies.",
     "reviewed_at": "2026-12-03",
     "status_as_of": "2026-12-03",
-    "evidence": "Original post 2026-12-03T06:30:42.306Z. Full public forum post and author topic history checked. The two appeals concern separate scopes. No reply or restoration of Antigravity is reported."
+    "evidence": "Original post 2026-12-03T06:30:42.306Z. Full public forum post and author topic history checked. The two appeals concern separate scopes. No reply or restoration of Antigravity is reported. Story filled out from the full opening post; thread had no replies when rechecked on 2026-12-03."
   },
   {
     "key": "antigravity-google-208793",
