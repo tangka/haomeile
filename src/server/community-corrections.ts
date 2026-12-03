@@ -141,7 +141,8 @@ export async function correctCommunitySources(
       }
       updated++;
       if (row.status === 'approved')
-        paths.add(`/t/${id}`).add(`/v/${item.vendor}`);
+        // Community records are not offered for indexing; refresh the product page.
+        paths.add(`/v/${item.vendor}`);
     }
     if (paths.size) paths.add('/').add('/llms-full.txt');
     return {

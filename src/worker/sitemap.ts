@@ -1,6 +1,5 @@
 import { VENDORS } from './types';
 import { SUPPORTED_VENDOR_FILTER } from './lib/store';
-import { isThinCommunity } from '../shared/community';
 import { localePath } from '../shared/i18n';
 import { TIP_ARTICLES } from '../shared/tips';
 import { isValidReportMonth, REPORT_MIN_RECORDS } from './report';
@@ -25,8 +24,6 @@ interface SitemapEntry {
 interface TombEntry {
   id: string;
   updated_at: string;
-  origin: string;
-  story: string | null;
 }
 
 export function escapeXml(value: string): string {
@@ -101,7 +98,7 @@ export async function sitemapResponse(
     modified?: string;
   }>([
     db.prepare(
-      `SELECT COUNT(*) total FROM tombstones WHERE status='approved' AND ${SUPPORTED_VENDOR_FILTER}`,
+      `SELECT COUNT(*) total FROM tombstones WHERE status='approved' AND origin<>'community' AND ${SUPPORTED_VENDOR_FILTER}`,
     ),
     db.prepare(
       `SELECT vendor,COUNT(*) n,MAX(updated_at) modified FROM tombstones WHERE status='approved' AND ${SUPPORTED_VENDOR_FILTER} GROUP BY vendor HAVING COUNT(*)>=5`,
@@ -151,16 +148,15 @@ export async function sitemapResponse(
   if (part && page > Math.ceil(count / SITEMAP_PAGE_SIZE)) return null;
   const { results } = await db
     .prepare(
-      `SELECT id,updated_at,origin,story FROM tombstones WHERE status='approved' AND ${SUPPORTED_VENDOR_FILTER} ORDER BY id LIMIT ? OFFSET ?`,
+      // Community records are not offered for indexing; see isIndexedTomb.
+      `SELECT id,updated_at FROM tombstones WHERE status='approved' AND origin<>'community' AND ${SUPPORTED_VENDOR_FILTER} ORDER BY id LIMIT ? OFFSET ?`,
     )
     .bind(SITEMAP_PAGE_SIZE, (page - 1) * SITEMAP_PAGE_SIZE)
     .all<TombEntry>();
-  const tombEntries = results
-    .filter((row) => !isThinCommunity(row))
-    .map((row) => ({
-      path: '/t/' + encodeURIComponent(row.id),
-      modified: row.updated_at,
-    }));
+  const tombEntries = results.map((row) => ({
+    path: '/t/' + encodeURIComponent(row.id),
+    modified: row.updated_at,
+  }));
   return xmlResponse(
     urlset(root ? [...staticEntries, ...tombEntries] : tombEntries, site),
   );

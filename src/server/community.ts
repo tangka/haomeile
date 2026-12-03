@@ -181,10 +181,9 @@ export async function importCommunityCasesDetailed(
   const insertedPaths: string[] = [];
   const vendors = new Set<string>();
   let inserted = 0;
-  records.forEach(({ record, id }, index) => {
+  records.forEach(({ record }, index) => {
     if (Number(result[index * 3]?.meta.changes || 0) > 0) {
       inserted++;
-      insertedPaths.push(`/t/${id}`);
       vendors.add(record.vendor);
     }
   });
@@ -239,7 +238,6 @@ export async function updateCommunityCases(
     if (!Number(result[index * 3]?.meta.changes || 0)) return;
     updated++;
     for (const row of result[index * 3 + 2]!.results) {
-      paths.add(`/t/${row.id}`);
       paths.add(`/v/${row.vendor}`);
     }
   });

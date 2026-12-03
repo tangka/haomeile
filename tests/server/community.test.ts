@@ -377,7 +377,8 @@ describe('transactional editorial import', () => {
     const later = new Date(Date.now() + 60_000);
     const first = await updateCommunityCases(db.binding, [rewritten], later);
     expect(first).toMatchObject({ updated: 1, unchanged: 0 });
-    expect(first.updatedPaths).toContain(`/t/${before.id}`);
+    expect(first.updatedPaths).not.toContain(`/t/${before.id}`);
+    expect(first.updatedPaths).toContain(`/v/${fixture.vendor}`);
     expect((await read())!).toEqual({
       ...before,
       codename: rewritten.codename,
@@ -516,9 +517,7 @@ describe('offline source corrections', () => {
         expect(await read()).toEqual(before);
       } else {
         expect(result).toMatchObject({ updated: 1, reserved: 0, unchanged: 0 });
-        expect(result.updatedPaths.includes('/t/' + before.id)).toBe(
-          status === 'approved',
-        );
+        expect(result.updatedPaths.includes('/t/' + before.id)).toBe(false);
         expect(await read()).toEqual({
           ...before,
           source_url: safeCommunitySource(original),

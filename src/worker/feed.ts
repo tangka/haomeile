@@ -75,7 +75,8 @@ export async function feedResponse(
     });
   }
 
-  for (const tomb of items) {
+  // Community retellings are left out, as they are from the sitemap.
+  for (const tomb of items.filter((item) => item.origin !== 'community')) {
     const view = tombPresentation(tomb, locale);
     const url = site + localePath(`/t/${tomb.id}`, locale);
     const vendorName = labels.vendor[tomb.vendor] ?? tomb.vendor;

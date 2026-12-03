@@ -62,13 +62,11 @@ export function safeCommunitySource(
   return null;
 }
 
-/** An editor summary this short adds too little to the post it links to. */
-export function isThinCommunity(tomb: {
-  origin?: string;
-  story: string | null;
-}): boolean {
-  return (
-    tomb.origin === 'community' &&
-    (tomb.story?.match(/[\u4e00-\u9fff]/g)?.length ?? 0) < 100
-  );
+/**
+ * Search engines index first-hand submissions only. A community record retells
+ * a public post that already exists elsewhere: it stays readable and feeds the
+ * product pages and monthly reports, but is not offered for indexing.
+ */
+export function isIndexedTomb(tomb: { origin?: string }): boolean {
+  return tomb.origin !== 'community';
 }

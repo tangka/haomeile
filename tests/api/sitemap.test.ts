@@ -163,7 +163,7 @@ describe('dynamic sitemap', () => {
     );
     expect(xml.match(/<url>/g)).toHaveLength(staticUrls + 22);
   });
-  it('leaves out community summaries too short to index', async () => {
+  it('lists submissions but leaves out every community summary', async () => {
     for (const [id, length] of [
       ['THINSTORYA', 99],
       ['LONGSTORYA', 100],
@@ -180,7 +180,7 @@ describe('dynamic sitemap', () => {
         .run();
     }
     const xml = await (await map())!.text();
-    expectLanguagePair(xml, '/t/LONGSTORYA');
+    expect(xml).not.toContain('/t/LONGSTORYA');
     expect(xml).not.toContain('/t/THINSTORYA');
   });
   it('removes a withdrawn address immediately from the next generated sitemap', async () => {

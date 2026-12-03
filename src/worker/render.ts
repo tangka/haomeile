@@ -20,7 +20,7 @@ import { languageRewriter, localizeTemplate } from './localize';
 import { DEFAULT_SITE_ORIGIN, siteOrigin } from '../shared/site';
 import { tombPresentation } from '../shared/tomb-presentation';
 import { VENDOR_ANSWERS } from '../shared/vendor-answers';
-import { isThinCommunity } from '../shared/community';
+import { isIndexedTomb } from '../shared/community';
 import { DEFAULT_TIP_CATALOG } from '../shared/tips';
 import { renderTipDetail, renderTipsDirectory } from './tips-page';
 import { renderVendorAnswer } from './vendor-answer';
@@ -955,9 +955,9 @@ export async function servePage(
           .join('')}…`,
       ),
       localePath(path, locale),
-      isThinCommunity(tomb)
-        ? 'noindex,follow'
-        : 'index,follow,noarchive,max-image-preview:large',
+      isIndexedTomb(tomb)
+        ? 'index,follow,noarchive,max-image-preview:large'
+        : 'noindex,follow',
       jsonLd,
       site,
     );

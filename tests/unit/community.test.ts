@@ -1,16 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import cases from '../../docs/research/community-cases.json';
-import { isThinCommunity } from '../../src/shared/community';
+import { isIndexedTomb } from '../../src/shared/community';
 
 describe('community summaries', () => {
-  it('treats a short editor summary as thin, and never a submission', () => {
-    expect(isThinCommunity({ origin: 'community', story: '字'.repeat(99) })).toBe(
-      true,
-    );
-    expect(
-      isThinCommunity({ origin: 'community', story: '字'.repeat(100) }),
-    ).toBe(false);
-    expect(isThinCommunity({ origin: 'user', story: '短' })).toBe(false);
+  it('offers first-hand submissions for indexing, never community retellings', () => {
+    expect(isIndexedTomb({ origin: 'submission' })).toBe(true);
+    expect(isIndexedTomb({ origin: 'community' })).toBe(false);
   });
 
   it('opens every summary in the third person and carries no identifiers', () => {
