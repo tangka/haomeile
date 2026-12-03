@@ -1,6 +1,138 @@
 {
   "articles": [
     {
+      "slug": "google-ai-colab-reconcile-delayed-compute-units",
+      "heading": {
+        "zh": "Colab 已停机，为什么 Google AI 套餐里的算力还会减少？",
+        "en": "Why can the Google AI compute-unit balance drop after a Colab session ends?"
+      },
+      "sourceTitle": "别浪费 Google 订阅白送的 A100！用透 Google AI 200–1000 算力：Antigravity+Neon 遥控 Colab保姆全攻略",
+      "summary": {
+        "zh": "把会话是否仍在运行和这次任务最终扣了多少点分开查。记下开机时间、每小时费率和结束时间，就能用前后两次余额核对自己的用量。",
+        "en": "Check whether the session is still active, then reconcile the charge. Record its start time, hourly rate and stop time so you can compare the expected usage with the change in your balance."
+      },
+      "experience": {
+        "zh": "原文作者 @servasyy_ai 用 Google AI Ultra 账号在 Colab 的 L4 上渲染了 90 帧视频。作者停机时看到余额少了 0.49 个计算单元（CU），31 分钟后再查，最终少了 0.68 CU。这和当次 17.65 分钟的用时、每小时 2.33 CU 的费率吻合。",
+        "en": "Using a Google AI Ultra account, @servasyy_ai rendered 90 frames on a Colab L4. At shutdown the balance showed a 0.49 compute-unit (CU) charge. When the author checked 31 minutes later, the total was 0.68 CU, consistent with 17.65 minutes at the observed rate of 2.33 CU per hour."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "用开通订阅的账号登录 Colab CLI。启动任务前运行 colab usage 记下余额，启动后记录时间和这台运行时显示的每小时 CU 费率。用 colab sessions 查看有哪些会话正在运行，避免把其他任务的消耗也算进来。",
+            "en": "Sign in to the Colab CLI with the account holding the subscription. Run colab usage before starting to record the balance. When the runtime starts, note the time and the displayed hourly CU rate. Use colab sessions to identify any other active work that could affect the same balance."
+          },
+          "link": {
+            "href": "https://github.com/googlecolab/google-colab-cli#command-index",
+            "label": {
+              "zh": "查 Colab CLI 的会话和用量命令",
+              "en": "Look up Colab CLI session and usage commands"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "保存输出后，运行 colab stop -s NAME，把 NAME 换成本次会话名。记下停机时间，运行 colab sessions 确认这次会话已经结束，再用 colab usage 记下停机时的余额。",
+            "en": "Save the output, then run colab stop -s NAME with your session name. Note the stop time, confirm with colab sessions that the session has ended, and record the balance from colab usage."
+          }
+        },
+        {
+          "text": {
+            "zh": "用运行分钟数除以 60，再乘以本次每小时 CU 费率，估算这次应扣多少。如果余额的变化暂时偏小，隔一段时间再查，用开机前的余额减去新余额核对。原文这次是 17.65 ÷ 60 × 2.33，约 0.69 CU，后来实扣 0.68 CU。",
+            "en": "Estimate the charge by dividing runtime minutes by 60 and multiplying by the hourly CU rate. If the initial deduction looks low, check usage again later and subtract the new balance from the starting balance. The author’s 17.65 ÷ 60 × 2.33 came to about 0.69 CU, close to the final 0.68 CU."
+          }
+        }
+      ],
+      "source": "https://x.com/i/article/2127249247015997440",
+      "sourceAuthor": "@servasyy_ai",
+      "sourcePublishedAt": "2026-11-30T04:11:55Z",
+      "publishedAt": "2026-12-03T08:19:14Z",
+      "modifiedAt": "2026-12-03T08:19:14Z"
+    },
+    {
+      "slug": "google-ai-ultra-apple-balance-refund",
+      "heading": {
+        "zh": "用 Apple 礼品卡余额订的 Google AI Ultra，退款会退到哪里？",
+        "en": "Where does a Google AI Ultra refund go if you paid with Apple Account balance?"
+      },
+      "sourceTitle": "App Store 订阅退款实操：礼品卡退款指南",
+      "summary": {
+        "zh": "在 Apple 收据上找到对应的 Google One 订单，向 Apple 申请退款。用礼品卡余额支付的那部分，获批后会退回 Apple 账户余额。",
+        "en": "Find the Google One charge on your Apple receipt and request a refund from Apple. If approved, the portion paid with redeemed gift card credit returns to your Apple Account balance."
+      },
+      "experience": {
+        "zh": "11 月 27 日，原文作者 @voidJan 用 Apple 账户余额开通 Google AI Ultra，收据上的项目写的是「Google One | 30 TB」。作者说开通后遇到账号或地区限制，次日向 Apple 提交了退款申请。发文时收到的是提交回执，还在等审核结果。",
+        "en": "On November 27, @voidJan paid for Google AI Ultra with Apple Account balance. The receipt listed “Google One | 30 TB.” The author reported being unable to use the plan because of an account or regional restriction and requested a refund the next day. At publication, Apple had acknowledged the request and the decision was pending."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "在邮箱里找到 Apple 收据，记下购买日期、金额和付款账号。用收据上的 Apple 账户登录「报告问题」。如果款项仍显示待处理，等收到收据后再申请。",
+            "en": "Find the Apple receipt in your email and note the purchase date, amount and Apple Account. Sign in to Report a Problem with the account on the receipt. If the charge is pending, wait for the receipt before requesting a refund."
+          },
+          "link": {
+            "href": "https://reportaproblem.apple.com/",
+            "label": {
+              "zh": "打开 Apple「报告问题」",
+              "en": "Open Apple’s Report a Problem"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "打开页面顶部的退款菜单，选「请求退款」和符合实际情况的原因，点「下一步」。按日期和金额找到对应的 Google One 订单，核对后提交。",
+            "en": "Open the menu at the top of the page. Choose “Request a refund,” select the reason that fits, then choose Next. Match the Google One order to the date and amount on your receipt, select it and submit."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.apple.com/zh-cn/118223",
+              "en": "https://support.apple.com/en-us/118223"
+            },
+            "label": {
+              "zh": "查看 Apple 退款步骤",
+              "en": "Read Apple’s refund instructions"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "提交后回到「报告问题」，选「查看申请状态」。Apple 通常会在 24 至 48 小时内更新申请。获批后，用礼品卡余额支付的款项最多可能再过 48 小时才会显示在 Apple 账户余额里。",
+            "en": "Return to Report a Problem and choose “Check Status of Claims.” Allow 24 to 48 hours for an update. After approval, a refund for store credit can take up to another 48 hours to appear in your Apple Account balance."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.apple.com/zh-cn/118224",
+              "en": "https://support.apple.com/en-us/118224"
+            },
+            "label": {
+              "zh": "查退款进度和到账时间",
+              "en": "Check the refund status and timing"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "如果也想停止下期扣款，在 iPhone 的「设置」中轻点姓名，打开「订阅」，找到这笔 Google One 订阅并取消续费。",
+            "en": "To stop the next renewal as well, open Settings on your iPhone, tap your name, then Subscriptions. Select the Google One subscription and cancel it."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.apple.com/zh-cn/118428",
+              "en": "https://support.apple.com/en-us/118428"
+            },
+            "label": {
+              "zh": "在 iPhone 上取消续订",
+              "en": "Cancel a subscription on iPhone"
+            }
+          }
+        }
+      ],
+      "source": "https://x.com/i/article/2126524773966712832",
+      "sourceAuthor": "@voidJan",
+      "sourcePublishedAt": "2026-11-28T04:11:01Z",
+      "publishedAt": "2026-12-03T08:19:14Z",
+      "modifiedAt": "2026-12-03T08:19:14Z"
+    },
+    {
       "slug": "claude-duet-weekly-credit-balance",
       "heading": {
         "zh": "Claude Duet 每周 500 美元赠额，在哪看还剩多少、何时清零？",
@@ -1888,6 +2020,8 @@
     }
   ],
   "vendors": {
+    "google-ai-colab-reconcile-delayed-compute-units": ["antigravity"],
+    "google-ai-ultra-apple-balance-refund": ["antigravity"],
     "claude-duet-weekly-credit-balance": ["claude"],
     "google-ai-pro-student-youtube-bundle": ["antigravity"],
     "google-ai-pro-flow-1080p-upscale-credits": ["antigravity"],
@@ -1921,6 +2055,16 @@
     "android-subscriptions-google-play": ["claude", "codex"]
   },
   "next": {
+    "google-ai-colab-reconcile-delayed-compute-units": [
+      "google-ai-colab-check-units-stop-session",
+      "google-ai-colab-compare-gpu-compute-units",
+      "google-ai-colab-cli-invalid-grant"
+    ],
+    "google-ai-ultra-apple-balance-refund": [
+      "google-ai-ultra-iphone-subscription",
+      "google-ai-ultra-zero-dollar-refund",
+      "claude-pro-apple-receipt-refund"
+    ],
     "claude-duet-weekly-credit-balance": [
       "claude-pro-web-subscription",
       "claude-max-google-play-recovery",
