@@ -1,6 +1,77 @@
 {
   "articles": [
     {
+      "slug": "google-ai-pro-switch-from-carrier-billing",
+      "heading": {
+        "zh": "运营商赠送的 Google One，怎么换成由 Google 扣款的 AI 套餐？",
+        "en": "How do you move a carrier-billed Google One membership to a Google-billed AI plan?"
+      },
+      "sourceTitle": "全网最清晰的低价 Gemini Pro 订阅教程：黑五 $99.99 订一年🎉",
+      "summary": {
+        "zh": "如果 Google One 显示会员由运营商提供，可以在 App 里查看能切换的方案。付款前先看旧权益还剩多久，再核对新套餐从哪天开始扣款。",
+        "en": "If Google One lists your carrier as the billing partner, open the app to see which plans you can switch to. Compare the time left on your existing benefit with the first charge for the new plan."
+      },
+      "experience": {
+        "zh": "原文作者 @alin_zone 展示了从 Jio 赠送的 Google One 转为自行付费的过程。11 月 25 日，作者用招商银行 Visa 卡先订 Google AI Plus 月付，再升到 AI Pro 年付。结账页列出首年 99.99 美元、次年 199.99 美元。作者当时先删除了旧会员服务。Google One App 也提供直接切换付款方的入口，操作如下。",
+        "en": "On November 25, @alin_zone moved from a Google One membership bundled with Jio to a paid monthly Google AI Plus plan, then upgraded to annual AI Pro using a China Merchants Bank Visa. Checkout showed $99.99 for the first year and $199.99 at renewal. The author first deleted the old membership service. Google also documents a direct billing switch in the Google One app, described below."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "用当初领取赠送权益的 Google 账号打开 Google One App，在菜单中依次点「设置」「更改会员方案」「查看所有方案」。如果页面标出运营商名称，记下旧套餐的到期日，并在运营商 App 确认还剩多少赠送时间。",
+            "en": "Open the Google One app with the account that claimed the carrier benefit. In Settings, choose Change membership plan, then See all plans. If the page names your carrier, check when its benefit ends in the carrier app before switching."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.google.com/googleone/answer/15801606?hl=zh-Hans",
+              "en": "https://support.google.com/googleone/answer/15801606?hl=en"
+            },
+            "label": {
+              "zh": "查看 Google One 的运营商订阅说明",
+              "en": "Read how carrier-billed Google One memberships work"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "从列表选要换的 AI 套餐，点「开始使用」。对照套餐名称、存储容量、今天应付金额和下次续费金额。后付费用户还能在这一步核对当前账单周期。确认值得放弃剩余赠送时间，再选择付款方式并订阅。",
+            "en": "Choose the AI plan and tap Get started. Compare the plan name, storage, amount due today and renewal price. Postpaid members can also review the current billing cycle here. If switching is worth the remaining carrier benefit, select a payment method and subscribe."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.google.com/googleone/answer/12002337?hl=zh-Hans",
+              "en": "https://support.google.com/googleone/answer/12002337?hl=en"
+            },
+            "label": {
+              "zh": "查看 Google 直付切换步骤",
+              "en": "See Google’s steps for switching billing"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "切换成功后，保存 Google 的确认收据，再回运营商 App 核对旧会员状态。按 Google 的说明，转为 Google 直付后系统会自动取消原合作方会员。旧账单若仍有扣款，带上切换日期和收据向原运营商查询。",
+            "en": "Save the Google receipt and check the old membership in the carrier app. Google says the original partner membership is cancelled automatically after the switch. If a charge still appears on a carrier bill, ask the carrier to check it against the switch date and receipt."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.google.com/googleone/answer/15801606?hl=zh-Hans",
+              "en": "https://support.google.com/googleone/answer/15801606?hl=en"
+            },
+            "label": {
+              "zh": "核对原运营商会员何时取消",
+              "en": "Check what happens to the old membership"
+            }
+          }
+        }
+      ],
+      "source": "https://x.com/i/article/2125544127597252608",
+      "sourceAuthor": "@alin_zone",
+      "sourcePublishedAt": "2026-11-25T11:04:18Z",
+      "publishedAt": "2026-12-04T09:28:26Z",
+      "modifiedAt": "2026-12-04T09:28:26Z"
+    },
+    {
       "slug": "google-ai-colab-reconcile-delayed-compute-units",
       "heading": {
         "zh": "Colab 已停机，为什么 Google AI 套餐里的算力还会减少？",
@@ -2020,6 +2091,7 @@
     }
   ],
   "vendors": {
+    "google-ai-pro-switch-from-carrier-billing": ["antigravity"],
     "google-ai-colab-reconcile-delayed-compute-units": ["antigravity"],
     "google-ai-ultra-apple-balance-refund": ["antigravity"],
     "claude-duet-weekly-credit-balance": ["claude"],
@@ -2055,6 +2127,11 @@
     "android-subscriptions-google-play": ["claude", "codex"]
   },
   "next": {
+    "google-ai-pro-switch-from-carrier-billing": [
+      "google-ai-pro-switch-to-annual",
+      "antigravity-first-install-google-ai-pro",
+      "google-ai-ultra-zero-dollar-refund"
+    ],
     "google-ai-colab-reconcile-delayed-compute-units": [
       "google-ai-colab-check-units-stop-session",
       "google-ai-colab-compare-gpu-compute-units",
