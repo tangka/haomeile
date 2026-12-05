@@ -1,6 +1,61 @@
 {
   "articles": [
     {
+      "slug": "codex-plus-check-reasoning-effort-usage",
+      "heading": {
+        "zh": "ChatGPT Plus 的 Codex 额度掉得快，怎么核对一次任务用了多少？",
+        "en": "How can you check how much of your ChatGPT Plus Codex allowance a task used?"
+      },
+      "sourceTitle": "Codex 省额度实测教程：62 次对照改 2 处配置，1 次 xhigh 输出顶 2.3 次 medium（附 12 行模板）",
+      "summary": {
+        "zh": "先记下 5 小时和每周两个窗口各剩多少，再比较同一道任务在不同推理档位下的用量。是否做对，用同一条验收命令来判断。",
+        "en": "Note how much is left in both the five-hour and weekly windows. Then compare the same task at two reasoning settings and use the same test to check both results."
+      },
+      "experience": {
+        "zh": "原文作者 @RealYDT 用自己的 ChatGPT Plus 账号完成了 62 次 Codex 对照实验，其间每周剩余额度从 78% 降到 61%。其中四道题在同一模型的四个推理档位上各跑两次，32 次都通过了测试。xhigh 档的总输出约为 medium 的 2.3 倍。这个倍数衡量的是实验里的输出 token，实际额度消耗要看账号的用量页。",
+        "en": "Using a personal ChatGPT Plus account, @RealYDT completed 62 Codex trials. The weekly allowance remaining fell from 78% to 61% over the course of the experiment. Four tasks were each tested twice at four effort levels on the same model, and all 32 runs passed. The xhigh runs produced about 2.3 times as many output tokens as medium. To measure the effect on a subscription, compare the balances shown in the usage dashboard."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "开始前，在 Codex CLI 输入 /status，或打开账号的「设置 → 用量」。记下 5 小时剩余比例、每周剩余比例和各自的重置时间。挑一个两轮之间都不会重置的时段，也先暂停使用同一账号的其他 Codex 任务。",
+            "en": "Before starting, enter /status in Codex CLI or open Settings → Usage. Record the percentages remaining for the five-hour and weekly windows and their reset times. Pick a period when neither window will reset between runs, and pause other Codex tasks on the same account."
+          },
+          "link": {
+            "href": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+            "label": {
+              "zh": "查看 Codex 订阅用量说明",
+              "en": "Read the Codex subscription usage guide"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "选一个能重复的小任务，例如修一个有失败测试的函数。打开新会话，输入 /model，保留当前模型，把推理档位设为 medium。完成后运行验收测试，再查一次 /status，记下结果和剩余额度。",
+            "en": "Choose a repeatable task, such as fixing a function with a failing test. Start a new session, enter /model, keep the same model and select medium effort. Run the test after the task finishes, then check /status again and record the result and remaining allowance."
+          },
+          "link": {
+            "href": "https://learn.chatgpt.com/docs/developer-commands?surface=cli",
+            "label": {
+              "zh": "查看 /model 命令",
+              "en": "See the /model command"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "在另一份相同的起始代码上开新会话，用同一提示词和测试，只把推理档位切到要比较的一档。分别用每轮开始时的剩余百分比减去结束时的值。读数从 78% 到 61%，就是消耗了 17 个百分点。如果一项小任务前后读数相同，就记录为「面板精度内无变化」。",
+            "en": "Start a fresh session from an identical copy of the original code. Use the same prompt and test, changing only the reasoning effort. Subtract the remaining percentage after each run from the percentage before it. A fall from 78% to 61% is 17 percentage points. If both readings are identical for a small task, record that the dashboard showed no change at its displayed precision."
+          }
+        }
+      ],
+      "source": "https://x.com/i/article/2126871599081295872",
+      "sourceAuthor": "@RealYDT",
+      "sourcePublishedAt": "2026-11-29T03:05:08Z",
+      "publishedAt": "2026-12-05T08:17:21Z",
+      "modifiedAt": "2026-12-05T08:17:21Z"
+    },
+    {
       "slug": "google-ai-pro-switch-from-carrier-billing",
       "heading": {
         "zh": "运营商赠送的 Google One，怎么换成由 Google 扣款的 AI 套餐？",
@@ -2091,6 +2146,7 @@
     }
   ],
   "vendors": {
+    "codex-plus-check-reasoning-effort-usage": ["codex"],
     "google-ai-pro-switch-from-carrier-billing": ["antigravity"],
     "google-ai-colab-reconcile-delayed-compute-units": ["antigravity"],
     "google-ai-ultra-apple-balance-refund": ["antigravity"],
@@ -2127,6 +2183,11 @@
     "android-subscriptions-google-play": ["claude", "codex"]
   },
   "next": {
+    "codex-plus-check-reasoning-effort-usage": [
+      "chatgpt-pro-link-api-credits",
+      "chatgpt-plus-iphone-subscription",
+      "android-subscriptions-google-play"
+    ],
     "google-ai-pro-switch-from-carrier-billing": [
       "google-ai-pro-switch-to-annual",
       "antigravity-first-install-google-ai-pro",
