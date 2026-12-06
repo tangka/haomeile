@@ -1,6 +1,54 @@
 {
   "articles": [
     {
+      "slug": "antigravity-disable-ai-credit-overages",
+      "heading": {
+        "zh": "Antigravity 的模型额度用完后，怎样关掉自动扣积分？",
+        "en": "How do you stop Antigravity from spending AI credits when a model hits its limit?"
+      },
+      "sourceTitle": "Google AI Pro 额度不够用？Gemini 多池分流、双端同步与 Antigravity 省额实战指南",
+      "summary": {
+        "zh": "Google AI Pro 和 Ultra 用户可以在 Antigravity 的 Model Credits 设置里关闭超额用量。这样某个模型达到上限后，要等它的基础额度恢复，才会继续用这个模型。",
+        "en": "Google AI Pro and Ultra subscribers can turn off credit overages in Antigravity’s Model Credits settings. When a model reaches its limit, it then waits for its included quota to refresh."
+      },
+      "experience": {
+        "zh": "原文作者 @xiaomovps 在 12 月 4 日贴出了演示账号的设置截图。顶部写着 Google AI Ultra，Model Credits 下的超额开关已关闭。同一张图里，Gemini 模型的每周额度还剩 55%，提示 4 天后刷新。前一项决定能否动用额外积分，后一项显示套餐里还剩多少额度。",
+        "en": "On December 4, @xiaomovps shared a screenshot of a Google AI Ultra demo account. The credit overage switch was off. Further down, the Gemini weekly allowance showed 55% remaining and a refresh in four days. The switch controls access to extra credits, while the percentage shows the included allowance still available."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "在 Antigravity 桌面端打开设置，先看顶部的套餐名称，确认登录的是订阅 Pro 或 Ultra 的账号。往下找到 Model Credits，查看 Enable AI credit overages 开关。",
+            "en": "Open settings in the Antigravity desktop app. Check the plan at the top to confirm you are using the account with Pro or Ultra. Under Model Credits, look for Enable AI credit overages."
+          }
+        },
+        {
+          "text": {
+            "zh": "只想用套餐内额度，就关掉这个开关。如果界面列出 Never 和 Always 两个选项，选 Never。选 Always 时，某个模型的基础额度耗尽后会开始消耗可用于超额用量的 AI 积分，额度刷新时再自动切回。",
+            "en": "Turn the switch off to use only your included allowance. If the setting offers Never and Always, choose Never. With Always selected, Antigravity can spend eligible AI credits once a model runs out of quota and automatically returns to the included allowance after it refreshes."
+          },
+          "link": {
+            "href": "https://antigravity.google/docs/plans/#overages",
+            "label": {
+              "zh": "查看 Google 对超额积分的说明",
+              "en": "Read Google’s explanation of credit overages"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "在设置里找到你要用的模型组，查看剩余额度和下次刷新时间。如果额度已经用完，就按这里显示的时间再试。",
+            "en": "In settings, find the group for the model you want to use. Check its remaining allowance and next refresh time. If the allowance is exhausted, try again after the time shown."
+          }
+        }
+      ],
+      "source": "https://x.com/i/article/2128752824993419264",
+      "sourceAuthor": "@xiaomovps",
+      "sourcePublishedAt": "2026-12-04T07:29:16Z",
+      "publishedAt": "2026-12-06T08:22:28Z",
+      "modifiedAt": "2026-12-06T08:22:28Z"
+    },
+    {
       "slug": "codex-plus-check-reasoning-effort-usage",
       "heading": {
         "zh": "ChatGPT Plus 的 Codex 额度掉得快，怎么核对一次任务用了多少？",
@@ -2146,6 +2194,7 @@
     }
   ],
   "vendors": {
+    "antigravity-disable-ai-credit-overages": ["antigravity"],
     "codex-plus-check-reasoning-effort-usage": ["codex"],
     "google-ai-pro-switch-from-carrier-billing": ["antigravity"],
     "google-ai-colab-reconcile-delayed-compute-units": ["antigravity"],
@@ -2183,6 +2232,11 @@
     "android-subscriptions-google-play": ["claude", "codex"]
   },
   "next": {
+    "antigravity-disable-ai-credit-overages": [
+      "google-ai-pro-gemini-antigravity-usage",
+      "antigravity-ultra-check-credit-usage",
+      "antigravity-paid-plan-starter-quota"
+    ],
     "codex-plus-check-reasoning-effort-usage": [
       "chatgpt-pro-link-api-credits",
       "chatgpt-plus-iphone-subscription",
