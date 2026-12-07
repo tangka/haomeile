@@ -1,6 +1,64 @@
 {
   "articles": [
     {
+      "slug": "gemini-takeout-chats-and-gems",
+      "heading": {
+        "zh": "备份 Gemini 聊天记录和自建的 Gems，Google Takeout 要勾哪两项？",
+        "en": "Which two boxes back up both Gemini chats and custom Gems?"
+      },
+      "sourceTitle": "账号一封，数据全没：普通人如何备份与导出你的 Google Gemini 数据",
+      "summary": {
+        "zh": "在 Google Takeout 里，单独列出的 Gemini 包含自建的 Gems。要把账号里已经保存的聊天、生成的图片和上传文件一起导出，还要在活动记录里选中 Gemini 应用。",
+        "en": "In Google Takeout, the Gemini entry contains your custom Gems. To include saved conversations, generated images and uploads, select Gemini Apps under the account’s activity history as well."
+      },
+      "experience": {
+        "zh": "原文作者 @shynloc 贴出了 12 月 6 日申请导出后收到的 Google 邮件。邮件列出的项目同时有 Gemini 和活动记录，并写明可以在 12 月 13 日前下载归档。",
+        "en": "On December 6, @shynloc requested an export and shared Google’s email confirming the archive was ready. The list included both Gemini and account activity, with a December 13 download deadline."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "用平时聊天的 Google 账号登录 Takeout。在「选择要包含的数据」下点「取消全选」，再勾选单独列出的 Gemini，导出这个账号创建的 Gems。",
+            "en": "Sign in to Takeout with the Google account used for those chats. Deselect all products, then check the standalone Gemini entry for the Gems created on that account."
+          },
+          "link": {
+            "href": "https://takeout.google.com/",
+            "label": {
+              "zh": "打开 Google Takeout",
+              "en": "Open Google Takeout"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "再找到名称带「活动记录」的项目并勾选。点开该项下方的数据选择按钮，在弹窗里取消全选，只勾选「Gemini 应用」，点「确定」。这一步决定归档里是否包含已保存的 Gemini 对话。",
+            "en": "Also check the account activity entry. Open “All activity data included,” clear the selection in the pop-up, choose only “Gemini Apps” and confirm. This adds the Gemini conversations saved in activity history."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.google.com/gemini/answer/16920332?hl=zh-Hans",
+              "en": "https://support.google.com/gemini/answer/16920332?hl=en"
+            },
+            "label": {
+              "zh": "查看 Google 的 Gemini 导出说明",
+              "en": "Read Google’s Gemini export guide"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "点「下一步」，选通过邮件发送下载链接、导出一次和 ZIP 格式，然后创建导出任务。Google 的链接有效期为 7 天。收到邮件后下载并解压，用一段熟悉的旧对话核对备份。",
+            "en": "Continue to the next step, choose email delivery, a one-time export and ZIP format, then create the export. Google’s download link lasts seven days. Download and unzip the files, then look for a familiar conversation to check the backup."
+          }
+        }
+      ],
+      "source": "https://x.com/i/article/2129588200574439424",
+      "sourceAuthor": "@shynloc",
+      "sourcePublishedAt": "2026-12-06T14:51:44Z",
+      "publishedAt": "2026-12-07T08:20:13Z",
+      "modifiedAt": "2026-12-07T08:20:13Z"
+    },
+    {
       "slug": "antigravity-disable-ai-credit-overages",
       "heading": {
         "zh": "Antigravity 的模型额度用完后，怎样关掉自动扣积分？",
@@ -2194,6 +2252,7 @@
     }
   ],
   "vendors": {
+    "gemini-takeout-chats-and-gems": ["antigravity"],
     "antigravity-disable-ai-credit-overages": ["antigravity"],
     "codex-plus-check-reasoning-effort-usage": ["codex"],
     "google-ai-pro-switch-from-carrier-billing": ["antigravity"],
@@ -2232,6 +2291,11 @@
     "android-subscriptions-google-play": ["claude", "codex"]
   },
   "next": {
+    "gemini-takeout-chats-and-gems": [
+      "google-ai-takeout-mail-drive",
+      "claude-export-download-manifest",
+      "google-ai-pro-gemini-antigravity-usage"
+    ],
     "antigravity-disable-ai-credit-overages": [
       "google-ai-pro-gemini-antigravity-usage",
       "antigravity-ultra-check-credit-usage",
