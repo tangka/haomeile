@@ -1,6 +1,64 @@
 {
   "articles": [
     {
+      "slug": "google-ai-ultra-flow-two-generations-one-4k-upscale",
+      "heading": {
+        "zh": "Flow 同时生成两版，只把一版升到 4K，该扣 74 点还是 98 点？",
+        "en": "Does generating two Flow clips and upscaling one to 4K cost 74 or 98 credits?"
+      },
+      "sourceTitle": "Google Ultra 送的 25,000 Flow 积分别再吃灰了：实测 Omni 1.2 Flash 首尾同帧做 6 张 4K 无水印动态壁纸",
+      "summary": {
+        "zh": "按 12 月 7 日 Google AI Ultra 的费率，用 Omni Flash 1.2 同时生成两条 8 秒的 720p 视频，再选一条升到 4K，预计共用 98 点。只生成一条再升级才是 74 点。",
+        "en": "At the December 7 rates for Google AI Ultra, generating two eight-second 720p clips with Omni Flash 1.2 and upscaling one to 4K should cost 98 credits. Generating just one clip and upscaling it would cost 74."
+      },
+      "experience": {
+        "zh": "原文作者 @fxmqs 用自己的 Ultra 账号做了 6 张动态壁纸，开工时看到余额 25,050 点，下次刷新是 12 月 25 日。作者核对了生成一版的 24 点和升到 4K 的 50 点，并贴出了同一条视频升到 4K 前后的画面对照。",
+        "en": "On the Ultra account used by @fxmqs to make six live wallpapers, Flow showed 25,050 credits and a December 25 refresh date. The author checked the 24-credit generation price and the 50-credit 4K upscale price, and shared before-and-after crops from the same clip."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "先点 Flow 右上角头像，看当前账号的积分余额。在提示框的设置里选 Omni Flash 1.2、720p、8 秒。这个组合当时每秒 3 点，一版 24 点，选两版就按 48 点算。",
+            "en": "Open the profile menu in Flow to check the current account’s balance. In the prompt settings, select Omni Flash 1.2, 720p and eight seconds. At three credits per second, that is 24 credits for one output or 48 for two."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.google.com/flow/answer/16526234?hl=zh-Hans",
+              "en": "https://support.google.com/flow/answer/16526234?hl=en"
+            },
+            "label": {
+              "zh": "查看 Flow 的分辨率与时长费率",
+              "en": "Check Flow rates by resolution and duration"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "预览两版，在要保留的那条视频上打开下载菜单，选择 4K。按当时的 Ultra 费率，一条 8 秒视频升到 4K 再加 50 点，所以这次预计是 24 + 24 + 50 = 98 点。",
+            "en": "Preview both clips. On the one you want to keep, open the download menu and select 4K. At the Ultra rate of 50 credits for an eight-second upscale, the estimate is 24 + 24 + 50 = 98 credits."
+          }
+        },
+        {
+          "text": {
+            "zh": "完成后，用生成视频的同一个 Google 账号打开积分活动记录，按操作时间找到 Flow 的扣点，核对生成和升级合计用了多少。这里也能看到剩余积分和下一次刷新日期。",
+            "en": "Afterward, open credit activity with the Google account that generated the clips. Find the Flow charges around that time and add them up to check the actual cost. The page also shows the remaining balance and next refresh date."
+          },
+          "link": {
+            "href": "https://one.google.com/ai/activity",
+            "label": {
+              "zh": "打开 Google One 积分活动记录",
+              "en": "Open Google One credit activity"
+            }
+          }
+        }
+      ],
+      "source": "https://x.com/i/article/2129878814927081472",
+      "sourceAuthor": "@fxmqs",
+      "sourcePublishedAt": "2026-12-07T12:56:09Z",
+      "publishedAt": "2026-12-08T08:19:29Z",
+      "modifiedAt": "2026-12-08T08:19:29Z"
+    },
+    {
       "slug": "gemini-takeout-chats-and-gems",
       "heading": {
         "zh": "备份 Gemini 聊天记录和自建的 Gems，Google Takeout 要勾哪两项？",
@@ -2252,6 +2310,7 @@
     }
   ],
   "vendors": {
+    "google-ai-ultra-flow-two-generations-one-4k-upscale": ["antigravity"],
     "gemini-takeout-chats-and-gems": ["antigravity"],
     "antigravity-disable-ai-credit-overages": ["antigravity"],
     "codex-plus-check-reasoning-effort-usage": ["codex"],
@@ -2291,6 +2350,11 @@
     "android-subscriptions-google-play": ["claude", "codex"]
   },
   "next": {
+    "google-ai-ultra-flow-two-generations-one-4k-upscale": [
+      "google-ai-pro-flow-1080p-upscale-credits",
+      "antigravity-ultra-check-credit-usage",
+      "antigravity-disable-ai-credit-overages"
+    ],
     "gemini-takeout-chats-and-gems": [
       "google-ai-takeout-mail-drive",
       "claude-export-download-manifest",
