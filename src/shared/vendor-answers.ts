@@ -573,8 +573,7 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
       },
       rows: [
         {
-          source:
-            'https://www.reddit.com/r/ClaudeCode/comments/1xd2osf/account_banned_reinstated_with_refund_in_less/',
+          source: 'https://www.reddit.com/comments/1xd2osf/',
           suspended: '2026-10-22',
           appealed: null,
           seen: '2026-10-23',
@@ -585,7 +584,7 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
           },
         },
         {
-          source: 'https://x.com/qianshuixia2026/status/2122863073694523573',
+          source: 'https://x.com/i/status/2122863073694523573',
           suspended: '2026-11-13',
           appealed: null,
           seen: '2026-11-17',
@@ -596,7 +595,7 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
           },
         },
         {
-          source: 'https://x.com/theEarlyPanda/status/2122627665253269891',
+          source: 'https://x.com/i/status/2122627665253269891',
           suspended: null,
           appealed: null,
           seen: '2026-11-17',
@@ -607,7 +606,7 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
           },
         },
         {
-          source: 'https://x.com/jing548799/status/2125873907504988360',
+          source: 'https://x.com/i/status/2125873907504988360',
           suspended: null,
           appealed: null,
           seen: '2026-11-26',
@@ -618,7 +617,7 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
           },
         },
         {
-          source: 'https://x.com/Jiao669/status/2126187718321521109',
+          source: 'https://x.com/i/status/2126187718321521109',
           suspended: null,
           appealed: '2026-11-27',
           seen: '2026-11-28',
@@ -629,7 +628,7 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
           },
         },
         {
-          source: 'https://x.com/cdbsrt/status/2126375563627737548',
+          source: 'https://x.com/i/status/2126375563627737548',
           suspended: null,
           appealed: '2026-11-27',
           seen: '2026-11-28',
@@ -640,7 +639,7 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
           },
         },
         {
-          source: 'https://x.com/Eurka3354171/status/2126699868307816653',
+          source: 'https://x.com/i/status/2126699868307816653',
           suspended: null,
           appealed: null,
           seen: '2026-11-28',
@@ -651,7 +650,7 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
           },
         },
         {
-          source: 'https://x.com/Austinlucero29/status/2124984532860559578',
+          source: 'https://x.com/i/status/2124984532860559578',
           suspended: '2026-10-08',
           appealed: null,
           seen: '2026-11-24',
@@ -662,8 +661,7 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
           },
         },
         {
-          source:
-            'https://www.reddit.com/r/Anthropic/comments/1xyzkh4/13_days_locked_out_of_my_paid_claude_account_and/',
+          source: 'https://www.reddit.com/comments/1xyzkh4/',
           suspended: '2026-11-05',
           appealed: '2026-11-05',
           seen: '2026-11-18',
@@ -685,7 +683,7 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
           },
         },
         {
-          source: 'https://x.com/gcmguitar/status/2124031734832619546',
+          source: 'https://x.com/i/status/2124031734832619546',
           suspended: '2026-11-18',
           appealed: null,
           seen: '2026-11-21',
@@ -696,7 +694,7 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
           },
         },
         {
-          source: 'https://x.com/Qlin2022/status/2126006001459740760',
+          source: 'https://x.com/i/status/2126006001459740760',
           suspended: '2026-11-26',
           appealed: null,
           seen: '2026-11-27',
@@ -707,7 +705,7 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
           },
         },
         {
-          source: 'https://x.com/Vincent_AINotes/status/2126673212885131764',
+          source: 'https://x.com/i/status/2126673212885131764',
           suspended: null,
           appealed: '2026-11-28',
           seen: '2026-11-28',
@@ -718,7 +716,7 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
           },
         },
         {
-          source: 'https://x.com/MindGlitch404/status/2126859015359438989',
+          source: 'https://x.com/i/status/2126859015359438989',
           suspended: '2026-11-28',
           appealed: null,
           seen: '2026-11-29',
@@ -729,7 +727,7 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
           },
         },
         {
-          source: 'https://x.com/CrpHate/status/2126962349693370719',
+          source: 'https://x.com/i/status/2126962349693370719',
           suspended: '2026-11-26',
           appealed: null,
           seen: '2026-11-29',

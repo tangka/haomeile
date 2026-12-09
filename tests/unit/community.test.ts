@@ -1,8 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import cases from '../../docs/research/community-cases.json';
-import { isIndexedTomb } from '../../src/shared/community';
+import { isIndexedTomb, safeCommunitySource } from '../../src/shared/community';
+import { VENDOR_ANSWERS } from '../../src/shared/vendor-answers';
 
 describe('community summaries', () => {
+  it('cites appeal timeline rows by the canonical source stored for the record', () => {
+    const stored = new Set(
+      cases.map(
+        (item) => `${item.vendor} ${safeCommunitySource(item.source_url)}`,
+      ),
+    );
+    for (const [vendor, answer] of Object.entries(VENDOR_ANSWERS)) {
+      for (const row of answer.timeline?.rows ?? []) {
+        expect(safeCommunitySource(row.source)).toBe(row.source);
+        expect(stored.has(`${vendor} ${row.source}`), row.source).toBe(true);
+      }
+    }
+  });
+
   it('offers first-hand submissions for indexing, never community retellings', () => {
     expect(isIndexedTomb({ origin: 'submission' })).toBe(true);
     expect(isIndexedTomb({ origin: 'community' })).toBe(false);
