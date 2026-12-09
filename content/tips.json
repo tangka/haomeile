@@ -1,6 +1,71 @@
 {
   "articles": [
     {
+      "slug": "google-ai-ultra-flow-check-8k-image-quota",
+      "heading": {
+        "zh": "Flow 图片下载菜单里没有 8K，该查哪三项？",
+        "en": "Why is 8K missing from the Flow image download menu?"
+      },
+      "sourceTitle": "如何用上8K图片？Nano Banana 3 VS GPT Image 2.6 完全对比全报告！一张表看懂差距，每种图到底该怎么选？",
+      "summary": {
+        "zh": "先看当前账号的套餐，再看是否用网页版，以及原图是不是 Nano Banana 3 在 Flow 里生成的原生 2K。按 12 月 9 日查到的 Google 帮助说明，Ultra 账号每天最多可将 50 张符合条件的图片放大到 8K。",
+        "en": "Check the plan on the active Google account, whether Flow is open on the web, and whether the original was generated in Flow at native 2K with Nano Banana 3. On December 9, Google listed a limit of up to 50 eligible 8K upscales per day for Ultra accounts."
+      },
+      "experience": {
+        "zh": "原文作者 @servasyy_ai 在 Flow 项目里生成了 14 张测试图，打开下载菜单选 8K，再查看本地文件。一张 4:3 的图从 2,336 × 1,752 放大到 9,344 × 7,008 像素。文章贴出了选 2K 的参数面板和选 8K 的下载菜单。",
+        "en": "For a 14-image comparison, @servasyy_ai generated images in a Flow project, selected 8K in the download menu and inspected the local files. One 4:3 image went from 2,336 × 1,752 to 9,344 × 7,008 pixels. The article shows both the native 2K setting and the 8K download option."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "先到 Google One 确认当前账号的会员方案，再用同一个账号在电脑浏览器打开 Flow。Google 把 8K 图片放大列为 Ultra 网页版权益。即使还有 AI 积分，Plus 或 Pro 的下载菜单里也不会出现这一档。",
+            "en": "In Google One, check the membership on the active account. Open Flow in a desktop browser with that same account. Google lists 8K image upscaling as an Ultra web benefit. A remaining AI credit balance does not add 8K to the Plus or Pro download menu."
+          },
+          "link": {
+            "href": "https://one.google.com/",
+            "label": {
+              "zh": "查看 Google One 会员方案",
+              "en": "Check your Google One membership"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "在 Flow 项目中点输入框旁的模型菜单，选「图片」、Nano Banana 3 和 2K，生成一张。已有的图也可以用，前提是它直接由这个模型以 2K 生成。上传的图片或从 1K 放大到 2K 的文件都不符合条件。",
+            "en": "In a Flow project, open the model menu beside the prompt, choose Image, Nano Banana 3 and 2K, then generate one image. An existing image qualifies if that model generated it at native 2K. An upload or a 1K image previously upscaled to 2K does not qualify."
+          },
+          "link": {
+            "href": "https://labs.google/fx/tools/flow",
+            "label": {
+              "zh": "打开网页版 Flow",
+              "en": "Open Flow on the web"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "把鼠标移到生成的图片上，点「更多 → 下载 → 8K」。下载后查看文件属性，核对实际像素。当天查到的 Google 帮助说明列出的 8K 上限是每天 50 次，图片放大消耗 0 点 AI 积分。",
+            "en": "Hover over the generated image and choose More → Download → 8K. After it downloads, inspect the file properties to check its pixel dimensions. Google listed up to 50 8K upscales a day and zero AI credits per upscale on December 9."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.google.com/flow/answer/16729550?hl=zh-Hans&co=GENIE.Platform%3DDesktop",
+              "en": "https://support.google.com/flow/answer/16729550?hl=en&co=GENIE.Platform%3DDesktop"
+            },
+            "label": {
+              "zh": "查看各套餐的图片放大额度",
+              "en": "See image upscaling limits by plan"
+            }
+          }
+        }
+      ],
+      "source": "https://x.com/i/article/2130494581297012736",
+      "sourceAuthor": "@servasyy_ai",
+      "sourcePublishedAt": "2026-12-09T02:58:05Z",
+      "publishedAt": "2026-12-09T08:27:36Z",
+      "modifiedAt": "2026-12-09T08:27:36Z"
+    },
+    {
       "slug": "google-ai-ultra-flow-two-generations-one-4k-upscale",
       "heading": {
         "zh": "Flow 同时生成两版，只把一版升到 4K，该扣 74 点还是 98 点？",
@@ -2310,6 +2375,7 @@
     }
   ],
   "vendors": {
+    "google-ai-ultra-flow-check-8k-image-quota": ["antigravity"],
     "google-ai-ultra-flow-two-generations-one-4k-upscale": ["antigravity"],
     "gemini-takeout-chats-and-gems": ["antigravity"],
     "antigravity-disable-ai-credit-overages": ["antigravity"],
@@ -2350,6 +2416,11 @@
     "android-subscriptions-google-play": ["claude", "codex"]
   },
   "next": {
+    "google-ai-ultra-flow-check-8k-image-quota": [
+      "google-ai-ultra-flow-two-generations-one-4k-upscale",
+      "google-ai-pro-flow-1080p-upscale-credits",
+      "antigravity-ultra-check-credit-usage"
+    ],
     "google-ai-ultra-flow-two-generations-one-4k-upscale": [
       "google-ai-pro-flow-1080p-upscale-credits",
       "antigravity-ultra-check-credit-usage",
