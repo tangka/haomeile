@@ -9,10 +9,11 @@ import { createCredentials } from '../../src/worker/lib/crypto';
 import { publicRoutes } from '../../src/worker/routes/public';
 import type { Bindings, TombStatus } from '../../src/worker/types';
 import { TIP_ARTICLES, TIP_PATHS } from '../../src/shared/tips';
+import { GUIDE_PATHS } from '../../src/shared/guides';
 
 const deployedAt = '2026-11-19T12:34:56.000Z';
 const updatedAt = '2026-11-20T01:02:03.000Z';
-const staticUrls = (7 + TIP_PATHS.length) * 2;
+const staticUrls = (9 + GUIDE_PATHS.length + TIP_PATHS.length) * 2;
 function expectLanguagePair(xml: string, path: string): void {
   const zh = `https://haomeile.rip${path}`;
   const en = `https://haomeile.rip/en${path}`;
@@ -100,6 +101,9 @@ describe('dynamic sitemap', () => {
       '/radar',
       '/privacy',
       '/about',
+      '/terms',
+      '/guides',
+      ...GUIDE_PATHS,
       ...TIP_PATHS,
     ])
       expectLanguagePair(xml, path);
@@ -113,7 +117,7 @@ describe('dynamic sitemap', () => {
           'g',
         ),
       ),
-    ).toHaveLength(12);
+    ).toHaveLength(16);
     for (const tip of TIP_ARTICLES)
       expect(xml).toContain(
         `<loc>https://haomeile.rip/en/tips/${tip.slug}</loc><lastmod>${tip.modifiedAt}</lastmod>`,

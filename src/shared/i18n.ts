@@ -1,4 +1,5 @@
 import { EN_STATIC } from './en-static';
+import { GUIDE_MESSAGES } from './guides';
 import { EN_DYNAMIC } from './en-dynamic';
 
 export type Locale = 'zh' | 'en';
@@ -60,7 +61,7 @@ export function requestLocale(request: Request): Locale {
 export function normalizeText(source: string): string {
   return source.replace(/\s+/g, ' ').trim();
 }
-const messages = { ...EN_STATIC, ...EN_DYNAMIC };
+const messages = { ...GUIDE_MESSAGES, ...EN_STATIC, ...EN_DYNAMIC };
 const normalizedMessages = new Map(
   Object.entries(messages).map(([key, value]) => [normalizeText(key), value]),
 );

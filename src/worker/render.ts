@@ -421,8 +421,11 @@ export async function servePage(
       '/tips',
       '/privacy',
       '/about',
+      '/terms',
+      '/guides',
       '/admin',
-    ].includes(path)
+    ].includes(path) ||
+    /^\/guides\/[a-z0-9-]+$/.test(path)
   )
     assetPath = path + '/';
   const isTipsPage = path === '/tips' || path.startsWith('/tips/');
@@ -1083,8 +1086,8 @@ export async function servePage(
     url.origin === DEFAULT_SITE_ORIGIN &&
     site === DEFAULT_SITE_ORIGIN &&
     ((path === '/radar' && radarAccessible) ||
-      /^\/(?:appeal|privacy|about|tips)?$/.test(path) ||
-      /^\/(?:v|t|tips|report)\/[^/]+$/.test(path));
+      /^\/(?:appeal|privacy|about|terms|tips|guides)?$/.test(path) ||
+      /^\/(?:v|t|tips|report|guides)\/[^/]+$/.test(path));
   const analyticsToken = publicAnalyticsPage
     ? c.env.CLOUDFLARE_WEB_ANALYTICS_TOKEN?.trim()
     : undefined;

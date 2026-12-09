@@ -1,0 +1,77 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { GUIDES } from '../../shared/guides';
+import { siteOrigin } from '../../shared/site';
+const SITE = siteOrigin(import.meta.env.PUBLIC_SITE_ORIGIN);
+const description =
+  '号没了原创的 AI 账号手册：报错速查、会员取消与退款、停用前后的止损清单，按官方说明和本站统计写成。';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: '账号手册',
+    description,
+    url: SITE + '/guides',
+    inLanguage: 'zh-CN',
+    publisher: { '@id': SITE + '/#org' },
+    hasPart: GUIDES.map((guide) => ({
+      '@type': 'Article',
+      headline: guide.heading.zh,
+      url: SITE + '/guides/' + guide.slug,
+    })),
+  },
+];
+---
+
+<SiteLayout title="账号手册 · 号没了" description={description} path="/guides" current="/guides" jsonLd={jsonLd}>
+  <main class="page">
+    <div class="wrap">
+      <article class="doc guides-index" id="guides">
+        <div class="page-head">
+          <h1>账号手册</h1>
+        </div>
+        <p>遇到 AI 账号的报错、扣费和停用，先看这几篇。都是本站按官方说明写的，每篇末尾列出了官方出处。</p>
+        <ul class="guide-cards">
+          {GUIDES.map((guide) => (
+            <li>
+              <a href={'/guides/' + guide.slug}>
+                <strong>{guide.heading.zh}</strong>
+                <span>{guide.description.zh}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h2>还可以看</h2>
+        <ul>
+          <li><a href="/appeal">三家官方申诉入口</a></li>
+          <li><a href="/tips">使用小技巧：开通、付款和套餐异常</a></li>
+          <li><a href="/report/2026-11">2026 年 11 月账号停用数据报告</a></li>
+        </ul>
+      </article>
+    </div>
+  </main>
+</SiteLayout>
+
+<style>
+  .guide-cards {
+    display: grid;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+  }
+  .guide-cards a {
+    display: grid;
+    gap: 6px;
+    padding: 12px 14px;
+    border: 2px solid var(--ink);
+    text-decoration: none;
+  }
+  .guide-cards span {
+    font-size: var(--fs-s);
+  }
+  .guide-cards a:hover,
+  .guide-cards a:focus-visible {
+    background: var(--ink);
+    color: var(--paper);
+  }
+</style>

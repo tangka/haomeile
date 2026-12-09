@@ -1,0 +1,55 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { contactEmail } from '../contact';
+---
+
+<SiteLayout
+  title="使用条款 · 号没了"
+  description="使用号没了之前请了解：本站与 AI 厂商的关系、内容的性质、投稿与整理的规则、重置雷达数据的使用限制。"
+  path="/terms"
+  current="/terms"
+>
+  <main class="page">
+    <div class="wrap">
+      <article class="doc" id="terms">
+        <div class="page-head">
+          <h1>使用条款</h1>
+          <p class="updated">
+            更新于 <time datetime="2026-12-09">2026-12-09</time>
+          </p>
+        </div>
+        <h2>本站是什么</h2>
+        <p>号没了是一个记录 AI 账号经历的独立社区，与 Anthropic、OpenAI、Google 等 AI 厂商没有隶属关系。文中提到的产品名称和商标归各自所有者。</p>
+        <h2>内容仅供参考</h2>
+        <ul>
+          <li>账号手册和使用小技巧根据官方帮助页面或公开文章整理，每篇都注明出处。官方规则可能随时变化，操作前请以官方页面为准。</li>
+          <li>本站不能处理账号申诉，也不能恢复账号或退款。申诉和退款请走厂商自己的渠道。</li>
+          <li>记录里的经历是作者自述，本站不核实账号处置的原因，也不代表厂商的结论。</li>
+        </ul>
+        <h2>投稿</h2>
+        <ul>
+          <li>投稿写的是你本人的账号经历，内容由你负责，需要符合关于页的收录标准。</li>
+          <li>投稿审核通过后公开。你可以用立碑时拿到的凭据修改或撤回。</li>
+          <li>不要填写联系方式、密码、API Key、订单号、证件号码等隐私信息。</li>
+        </ul>
+        <h2>社区整理</h2>
+        <p>社区整理是本站根据公开原帖写的摘要，附原帖链接和发布日期。原帖作者或当事人可以在对应记录的详情页点“举报”，请求更正或移除。</p>
+        <h2>重置雷达</h2>
+        <p>重置雷达是本站的非官方估计，不是 AI 厂商发布的信息。雷达的预测和趋势数据未经站长许可，不得抓取、转载或用于其他网站、应用和服务。</p>
+        <h2>相关页面</h2>
+        <ul>
+          <li><a href="/about#editorial">收录标准</a></li>
+          <li><a href="/privacy">数据说明</a></li>
+          <li><a href="/radar#radar-rights">雷达数据使用</a></li>
+        </ul>
+        {contactEmail && (
+          <p>
+            对本条款有疑问，请写信：
+            <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          </p>
+        )}
+        <p>条款更新时，会修改本页顶部的日期。</p>
+      </article>
+    </div>
+  </main>
+</SiteLayout>

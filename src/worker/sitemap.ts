@@ -1,3 +1,4 @@
+import { GUIDES } from '../shared/guides';
 import { VENDORS } from './types';
 import { SUPPORTED_VENDOR_FILTER } from './lib/store';
 import { localePath } from '../shared/i18n';
@@ -16,6 +17,8 @@ const STATIC_PATHS = [
   '/radar',
   '/privacy',
   '/about',
+  '/terms',
+  '/guides',
 ];
 interface SitemapEntry {
   path: string;
@@ -117,6 +120,10 @@ export async function sitemapResponse(
   );
   const staticEntries: SitemapEntry[] = [
     ...STATIC_PATHS.map((path) => ({ path, modified: deployedAt })),
+    ...GUIDES.map((guide) => ({
+      path: '/guides/' + guide.slug,
+      modified: guide.modifiedAt,
+    })),
     { path: '/tips' },
     ...articles.map((tip) => ({
       path: '/tips/' + tip.slug,

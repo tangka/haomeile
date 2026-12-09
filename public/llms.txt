@@ -23,6 +23,10 @@
 - [Codex 账号停用记录](https://haomeile.rip/v/codex): OpenAI Codex 与关联 ChatGPT 账号停用、401 与恢复案例
 - [Antigravity 服务停用与 403 记录](https://haomeile.rip/v/antigravity): Google Antigravity 服务停用、403、地区限制与申诉案例
 - [官方申诉入口与常见排查](https://haomeile.rip/appeal): 三家官方申诉链接、填写清单与分产品问答
+- [账号手册（本站原创）](https://haomeile.rip/guides): 按官方帮助页面和本站统计写成的 AI 账号手册
+- [Claude、Codex、Antigravity 报错速查](https://haomeile.rip/guides/error-messages): 把 403 服务停用、组织停用、账号停用、401、429、地区不可用分成四类，写清是不是封号、先做什么、去哪里申诉
+- [AI 会员取消与退款对照](https://haomeile.rip/guides/cancel-and-refund): Claude、ChatGPT、Google AI 在网页、苹果、Google Play 三种渠道的取消入口和官方退款规则
+- [账号停用前后的止损清单](https://haomeile.rip/guides/before-and-after-suspension): 导出数据、停止续费、留好凭证、只申诉一次，附本站记录的申诉结果统计
 - [重置雷达（24 小时额外重置估计，非官方）](https://haomeile.rip/radar): Codex、Claude Code 与 Antigravity 未来 24 小时额外重置的非官方估计与近 24 小时趋势，不计自然周期内的恢复，基于社区观测信号，尚无命中率数据，支持超过 80% 时发送免费邮件提醒；预测由站长制作，未经许可不得抓取、转载或用于其他网站、应用和服务（https://haomeile.rip/radar#radar-rights）
 - [使用小技巧目录](https://haomeile.rip/tips): Claude、ChatGPT/Codex 与 Google AI / Antigravity 的开通、付款、续费与套餐异常处理步骤
 - [2026 年 11 月月度数据报告](https://haomeile.rip/report/2026-11): 按月汇总的 Claude、Codex 与 Antigravity 公开收录条数、事件分布、申诉提及与统计口径
@@ -77,6 +81,9 @@ Haomeile (https://haomeile.rip/en/) is a bilingual independent community documen
 - [Codex account deactivations & appeals (EN)](https://haomeile.rip/en/v/codex)
 - [Antigravity 403 & service suspensions (EN)](https://haomeile.rip/en/v/antigravity)
 - [Official appeal channels & FAQ (EN)](https://haomeile.rip/en/appeal)
+- [Error messages explained: ban, limit or setup? (EN)](https://haomeile.rip/en/guides/error-messages)
+- [Cancelling and refunding AI plans by payment channel (EN)](https://haomeile.rip/en/guides/cancel-and-refund)
+- [Checklist before and after a suspension (EN)](https://haomeile.rip/en/guides/before-and-after-suspension)
 - [Reset Radar — unofficial 24h extra quota reset estimate & free email alerts above 80% (EN)](https://haomeile.rip/en/radar): no scraping, republishing or reuse of the data without the owner’s permission
 - [Tips & troubleshooting guides (EN)](https://haomeile.rip/en/tips)
 - [November 2026 monthly data report (EN)](https://haomeile.rip/en/report/2026-11)
