@@ -565,6 +565,193 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
         ],
       },
     ],
+    timeline: {
+      title: { zh: '别人等了多久', en: 'How long others waited' },
+      intro: {
+        zh: '下面挑的是原帖写明了日期或等待时长的社区记录，只列原帖写明的日期，没写的标为“未写明”。都是作者自述，未经本站核实，是挑出来的少数例子，不能当作成功率。',
+        en: 'These community records were picked because the post states a date or how long the wait was. Only dates stated in each post are listed. They are unverified personal accounts, a hand-picked few, and do not indicate a success rate.',
+      },
+      rows: [
+        {
+          source:
+            'https://www.reddit.com/r/ClaudeCode/comments/1xd2osf/account_banned_reinstated_with_refund_in_less/',
+          suspended: '2026-10-22',
+          appealed: null,
+          seen: '2026-10-23',
+          outcome: 'restored',
+          status: {
+            zh: '不到一天收到恢复和退款通知，能登录',
+            en: 'Restoration and refund notices in under a day; could sign in',
+          },
+        },
+        {
+          source: 'https://x.com/qianshuixia2026/status/2122863073694523573',
+          suspended: '2026-11-13',
+          appealed: null,
+          seen: '2026-11-17',
+          outcome: 'restored',
+          status: {
+            zh: '14 日回复已恢复，但只显示免费版；17 日 Max 回来，没收到退款',
+            en: 'Told on the 14th it was restored but showed Free; Max returned on the 17th, no refund',
+          },
+        },
+        {
+          source: 'https://x.com/theEarlyPanda/status/2122627665253269891',
+          suspended: null,
+          appealed: null,
+          seen: '2026-11-17',
+          outcome: 'restored',
+          status: {
+            zh: '受理邮件到恢复邮件相隔 3 小时 32 分钟',
+            en: '3 hours 32 minutes from the receipt email to the restoration email',
+          },
+        },
+        {
+          source: 'https://x.com/jing548799/status/2125873907504988360',
+          suspended: null,
+          appealed: null,
+          seen: '2026-11-26',
+          outcome: 'restored',
+          status: {
+            zh: '停用八个月，约每两个月申诉一次，第四次后解封',
+            en: 'Disabled for eight months, appealed about every two months, restored after the fourth',
+          },
+        },
+        {
+          source: 'https://x.com/Jiao669/status/2126187718321521109',
+          suspended: null,
+          appealed: '2026-11-27',
+          seen: '2026-11-28',
+          outcome: 'restored',
+          status: {
+            zh: '7 月停用、第一次申诉被拒；再提复核约三个半小时后恢复，显示免费版',
+            en: 'Disabled in July, first appeal rejected; restored about three and a half hours after a new review request, showing Free',
+          },
+        },
+        {
+          source: 'https://x.com/cdbsrt/status/2126375563627737548',
+          suspended: null,
+          appealed: '2026-11-27',
+          seen: '2026-11-28',
+          outcome: 'restored',
+          status: {
+            zh: '几小时后恢复，原订阅被取消，成了免费版',
+            en: 'Restored within hours; the old subscription was cancelled and the account was on Free',
+          },
+        },
+        {
+          source: 'https://x.com/Eurka3354171/status/2126699868307816653',
+          suspended: null,
+          appealed: null,
+          seen: '2026-11-28',
+          outcome: 'restored',
+          status: {
+            zh: '11 月 14 日回信说无法恢复，28 日再登录已能访问',
+            en: 'A November 14 reply said it could not be restored; access worked when signing in on the 28th',
+          },
+        },
+        {
+          source: 'https://x.com/Austinlucero29/status/2124984532860559578',
+          suspended: '2026-10-08',
+          appealed: null,
+          seen: '2026-11-24',
+          outcome: 'waiting',
+          status: {
+            zh: '申诉一夜之间被自动拒绝',
+            en: 'The appeal was automatically rejected overnight',
+          },
+        },
+        {
+          source:
+            'https://www.reddit.com/r/Anthropic/comments/1xyzkh4/13_days_locked_out_of_my_paid_claude_account_and/',
+          suspended: '2026-11-05',
+          appealed: '2026-11-05',
+          seen: '2026-11-18',
+          outcome: 'waiting',
+          status: {
+            zh: '13 天后仍在排队，导出文件里没有聊天记录',
+            en: 'Still queued after 13 days; the export had no chats',
+          },
+        },
+        {
+          source: 'https://github.com/anthropics/claude-code/issues/111884',
+          suspended: null,
+          appealed: '2026-10-25',
+          seen: '2026-11-23',
+          outcome: 'waiting',
+          status: {
+            zh: '约一个月没有结果',
+            en: 'No result after about a month',
+          },
+        },
+        {
+          source: 'https://x.com/gcmguitar/status/2124031734832619546',
+          suspended: '2026-11-18',
+          appealed: null,
+          seen: '2026-11-21',
+          outcome: 'waiting',
+          status: {
+            zh: '答复不会恢复，苹果也拒退年费',
+            en: 'Told it would not be restored; Apple also refused to refund the annual fee',
+          },
+        },
+        {
+          source: 'https://x.com/Qlin2022/status/2126006001459740760',
+          suspended: '2026-11-26',
+          appealed: null,
+          seen: '2026-11-27',
+          outcome: 'waiting',
+          status: {
+            zh: '维持停用，不能再次复核，账单客服拒绝退款',
+            en: 'Upheld with no further review; billing support refused a refund',
+          },
+        },
+        {
+          source: 'https://x.com/Vincent_AINotes/status/2126673212885131764',
+          suspended: null,
+          appealed: '2026-11-28',
+          seen: '2026-11-28',
+          outcome: 'waiting',
+          status: {
+            zh: '当天收到最终决定，不能再请求审核，仍可导出数据',
+            en: 'Final decision the same day, no further review; data export was still offered',
+          },
+        },
+        {
+          source: 'https://x.com/MindGlitch404/status/2126859015359438989',
+          suspended: '2026-11-28',
+          appealed: null,
+          seen: '2026-11-29',
+          outcome: 'waiting',
+          status: {
+            zh: '页面写明维持关闭，是最终结果',
+            en: 'The page said the closure was upheld and final',
+          },
+        },
+        {
+          source: 'https://x.com/CrpHate/status/2126962349693370719',
+          suspended: '2026-11-26',
+          appealed: null,
+          seen: '2026-11-29',
+          outcome: 'waiting',
+          status: {
+            zh: '填了申诉表，三天后仍没有回复',
+            en: 'Filed the appeal form; no reply three days later',
+          },
+        },
+        {
+          source: 'https://github.com/anthropics/claude-code/issues/113757',
+          suspended: null,
+          appealed: null,
+          seen: '2026-12-03',
+          outcome: 'waiting',
+          status: {
+            zh: '几小时后收到最终驳回',
+            en: 'Final rejection within hours',
+          },
+        },
+      ],
+    },
     checkedOn: '2026-11-24',
   },
 };
