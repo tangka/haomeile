@@ -1,6 +1,133 @@
 {
   "articles": [
     {
+      "source": "https://x.com/i/article/2131239029572263936",
+      "sourceAuthor": "@RealYDT",
+      "sourceTitle": "我把 Colab 1,000 算力接给本地 Agent 跑了 12 天：H100 抢 167 次全灭，双开 L4 每小时省四成 CU",
+      "sourcePublishedAt": "2026-12-11T04:06:57Z",
+      "publishedAt": "2026-12-11T08:28:36Z",
+      "modifiedAt": "2026-12-11T08:28:36Z",
+      "slug": "google-ai-colab-stop-unnamed-runtime",
+      "heading": {
+        "zh": "Colab 还在扣算力，怎样找到并停掉标成 [?] 的会话？",
+        "en": "How to stop a Colab session marked [?] that is still using compute units"
+      },
+      "summary": {
+        "zh": "Colab CLI 的会话名前出现 [?]，表示这台云端机器还挂在账号下，但当前电脑没有它的本地名称。用服务器给出的会话标识，可以只关掉那一台。",
+        "en": "A [?] in Colab CLI means the runtime is still assigned to your account and this computer has no local name for it. The server endpoint lets you stop that specific runtime."
+      },
+      "experience": {
+        "zh": "原文作者 @RealYDT 查了自己 Google AI Ultra 账号 11 月 30 日的日志。本地没有活动会话记录，服务端却连续 8 次报出仍有 1 台运行时，每小时消耗 1.87 个计算单元（CU）。",
+        "en": "In the November 30 logs for their Google AI Ultra account, @RealYDT found no active session in the local records. Eight consecutive server readings still showed one runtime consuming 1.87 compute units (CU) per hour."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "用该订阅账号运行 colab sessions，查看服务端列出的活动会话。标着 [?] 的那一行，问号右侧是这台机器的标识（endpoint）。再运行 colab usage，查看整个账号每小时还在消耗多少 CU。",
+            "en": "With the subscription account signed in, run colab sessions to list active server assignments. On a line marked [?], the string to its right is the runtime’s endpoint. Run colab usage to see the current account-wide CU rate."
+          },
+          "link": {
+            "href": "https://github.com/googlecolab/google-colab-cli#readme",
+            "label": {
+              "zh": "查看 Colab CLI 官方命令",
+              "en": "See the official Colab CLI commands"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "先查看用同一账号打开的网页笔记本和其他电脑，确认该机器上的任务已经结束，并保存需要的文件。运行 colab version 查看版本。官方发布的 0.8.1 支持按 endpoint 停机。",
+            "en": "Check notebooks open in your browser and on other computers signed in to the same account. Confirm the work on this runtime is finished and save any files you need. Run colab version to check your CLI. The published 0.8.1 release accepts an endpoint as the stop target."
+          },
+          "link": {
+            "href": "https://pypi.org/project/google-colab-cli/0.8.1/",
+            "label": {
+              "zh": "查看 0.8.1 发行版",
+              "en": "Check the 0.8.1 release"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "在支持这一功能的版本中运行 colab stop -s ENDPOINT，把 ENDPOINT 替换为刚确认的完整标识。再运行 colab sessions 检查那一行已消失。若这是账号里最后一台运行时，再用 colab usage 确认每小时消耗回到 0。",
+            "en": "Run colab stop -s ENDPOINT in a version that supports it, replacing ENDPOINT with the full identifier you checked. Run colab sessions again to verify that row is gone. If it was the last runtime on the account, check colab usage for a rate of zero."
+          },
+          "link": {
+            "href": "https://github.com/googlecolab/google-colab-cli/blob/main/docs/01_session_management.md",
+            "label": {
+              "zh": "查看按 endpoint 停机的说明",
+              "en": "Read how stopping by endpoint works"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "https://x.com/i/article/2130935594998177793",
+      "sourceAuthor": "@CyberBinAI",
+      "sourceTitle": "别只拿它写代码和聊天！手把手解锁 Google AI Pro 隐藏权益（避开$50大坑，$5领满$20赠金）",
+      "sourcePublishedAt": "2026-12-10T09:03:14Z",
+      "publishedAt": "2026-12-11T08:28:36Z",
+      "modifiedAt": "2026-12-11T08:28:36Z",
+      "slug": "google-ai-pro-flow-daily-monthly-credit-refresh",
+      "heading": {
+        "zh": "Google AI Pro 的 Flow 为什么显示 1,050 点？哪天刷新？",
+        "en": "Why does Google AI Pro show 1,050 Flow credits, and when do they refresh?"
+      },
+      "summary": {
+        "zh": "Pro 每个账期有 1,000 点 Flow 额度，每天另有 50 点。两份都还没用时，头像菜单会显示 1,050 点。当天剩下的点数不会攒到明天。",
+        "en": "Google AI Pro includes 1,000 Flow credits per billing cycle and a separate 50 per day. When both allowances are unused, the profile menu shows 1,050. Unused daily credits expire before the next day’s allowance."
+      },
+      "experience": {
+        "zh": "原文作者 @CyberBinAI 用自己的 Pro 账号打开 Flow，在头像菜单看到 Pro 标识和 1,050 点。点进活动记录后，作者看到了每月的 1,000 点和每天刷新的 50 点。原文保留了这两页的截图。",
+        "en": "@CyberBinAI opened Flow with a personal Pro account and found the Pro badge and 1,050 credits in the profile menu. The author then opened credit activity and found the monthly 1,000 and the daily 50. The article includes screenshots of both views."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "用开通 Pro 的 Google 账号打开 Flow，点右上角头像，查看会员标识和「Google Flow 点数」余额。已经生成过视频时，这里显示的是用完之后剩下的点数。",
+            "en": "Open Flow with the Google account that holds Pro. Click your profile picture at the top right to check the membership badge and the Google Flow credits balance. If you have already made videos, this is the amount left."
+          },
+          "link": {
+            "href": "https://labs.google/fx/tools/flow",
+            "label": {
+              "zh": "打开 Google Flow",
+              "en": "Open Google Flow"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "从同一账号打开点数活动页，看「Google Flow 点数」和「AI 点数」各剩多少，再看下次刷新日期。生成后想核对一笔扣点，可以按日期和时间找到对应记录。",
+            "en": "Open credit activity with the same account. Check the Google Flow credits balance and the AI credits balance separately, then look for the next refresh date. To check a charge for a video, find the entry with the matching date and time."
+          },
+          "link": {
+            "href": "https://one.google.com/ai/activity",
+            "label": {
+              "zh": "查看我的点数活动",
+              "en": "Check my credit activity"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "要算明天还有多少点，分开看两个时间。首次生成会触发每日刷新，当天剩下的 50 点额度不会结转。每月的 1,000 点在新账期开始时刷新，上个账期的余额也不结转。",
+            "en": "To plan for tomorrow, check the two schedules separately. Your first generation triggers the daily refresh, and any unused portion of the daily 50 expires. The monthly 1,000 refresh at the start of your billing cycle, when unused monthly credits also expire."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.google.com/flow/answer/16526234?hl=zh-Hans",
+              "en": "https://support.google.com/flow/answer/16526234?hl=en"
+            },
+            "label": {
+              "zh": "查看官方刷新规则",
+              "en": "Read the official refresh rules"
+            }
+          }
+        }
+      ]
+    },
+    {
       "slug": "google-ai-ultra-flow-check-8k-image-quota",
       "heading": {
         "zh": "Flow 图片下载菜单里没有 8K，该查哪三项？",
@@ -2375,6 +2502,8 @@
     }
   ],
   "vendors": {
+    "google-ai-pro-flow-daily-monthly-credit-refresh": ["antigravity"],
+    "google-ai-colab-stop-unnamed-runtime": ["antigravity"],
     "google-ai-ultra-flow-check-8k-image-quota": ["antigravity"],
     "google-ai-ultra-flow-two-generations-one-4k-upscale": ["antigravity"],
     "gemini-takeout-chats-and-gems": ["antigravity"],
@@ -2416,6 +2545,16 @@
     "android-subscriptions-google-play": ["claude", "codex"]
   },
   "next": {
+    "google-ai-pro-flow-daily-monthly-credit-refresh": [
+      "antigravity-ultra-check-credit-usage",
+      "google-ai-pro-flow-1080p-upscale-credits",
+      "google-ai-ultra-flow-two-generations-one-4k-upscale"
+    ],
+    "google-ai-colab-stop-unnamed-runtime": [
+      "google-ai-colab-reconcile-delayed-compute-units",
+      "google-ai-colab-check-units-stop-session",
+      "google-ai-colab-compare-gpu-compute-units"
+    ],
     "google-ai-ultra-flow-check-8k-image-quota": [
       "google-ai-ultra-flow-two-generations-one-4k-upscale",
       "google-ai-pro-flow-1080p-upscale-credits",
