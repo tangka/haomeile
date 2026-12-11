@@ -188,6 +188,7 @@ describe('Worker renders Astro templates on the server', () => {
 
     const zh = await page('/v/antigravity');
     expect(zh).toContain('Antigravity 提示 403 或服务停用，怎么办？');
+    expect(zh).toContain('href="https://antigravity.google.com/appeal"');
     expect(zh).toContain('href="https://forms.gle/hGzM9MEUv2azZsrb9"');
     expect(zh).toContain('href="/t/TIMELINEAA"');
     expect(zh).not.toContain('/t/TIMELINEBB');

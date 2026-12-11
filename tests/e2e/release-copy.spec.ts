@@ -19,11 +19,11 @@ test('public release information has no configuration placeholders', async ({
         await expect(links).toHaveText(
           prefix
             ? [
-                'Antigravity appeal form',
+                'Antigravity appeal page',
                 'Appeal a Claude restriction',
                 'OpenAI appeal form',
               ]
-            : ['Antigravity 申诉表单', 'Claude 账号申诉', 'OpenAI 申诉表单'],
+            : ['Antigravity 申诉页', 'Claude 账号申诉', 'OpenAI 申诉表单'],
         );
         await expect(links.nth(1)).toHaveAttribute(
           'href',
@@ -35,7 +35,7 @@ test('public release information has no configuration placeholders', async ({
         );
         await expect(links.nth(0)).toHaveAttribute(
           'href',
-          'https://forms.gle/hGzM9MEUv2azZsrb9',
+          'https://antigravity.google.com/appeal',
         );
       }
       if (route === '/about' || route === '/privacy') {

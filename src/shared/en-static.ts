@@ -295,8 +295,8 @@ export const EN_STATIC: Record<string, string> = {
     'Submit an Antigravity Appeal (403 / Service Disabled) + Claude & Codex Official Forms · Haomeile',
   'Google Antigravity 403 与「此账户已禁用该服务」官方申诉表单（48–72 小时自动处理、仅限提交一次），以及 Claude、Codex 封号申诉入口与填写要点。':
     'Official appeal forms for Google Antigravity (“This service has been disabled for violation of Terms of Service” / 403, 48–72h review, submit once), plus Claude and Codex ban appeal links and what to write.',
-  '个人 Google 账号遇到 Antigravity 403 或「由于违反服务条款，此账户已禁用该服务」时，先断开第三方工具授权，再用受影响的账号提交一次官方申诉表单。':
-    'If a personal Google Account shows a 403 or “This service has been disabled in this account for violation of Terms of Service”, revoke third-party connections first, then submit the official appeal form once with the affected account.',
+  '个人 Google 账号遇到 Antigravity 403 或「由于违反服务条款，此账户已禁用该服务」时，先断开第三方工具授权，再用受影响的账号打开官方申诉页，按提示提交一次。':
+    'If a personal Google Account shows a 403 or “This service has been disabled in this account for violation of Terms of Service”, revoke third-party connections first, then open the official appeal page with the affected account and submit once.',
   'Antigravity、Claude、Codex 申诉：官方表单与等待时间 · 号没了':
     'Antigravity, Claude & Codex appeal forms and wait times · Haomeile',
   'Antigravity、Claude、Codex 账号停用或 403 时的官方申诉表单、用哪个账号提交、要等多久、能提交几次，以及申诉时写什么。':
@@ -313,8 +313,11 @@ export const EN_STATIC: Record<string, string> = {
     'Once. The forum reply says duplicates do not speed up review and each account is eligible for one appeal reinstatement.',
   '怎么看结果':
     'How to see the result',
-  '退出客户端再登录。通过后，下次登录时自动恢复。':
-    'Sign out of the client and back in. If approved, access returns the next time you sign in.',
+  '回申诉页看状态。论坛支持回复说，解除后等 2 到 10 分钟，退出客户端再登录。':
+    'Check the appeal page for the status. Forum support says that once the restriction is lifted, sign out of the client and back in after 2 to 10 minutes.',
+  状态对不上: 'When the status does not match',
+  '申诉页显示正常，但客户端仍报停用：在家庭组里的，请管理员也打开申诉页看自己的账号。':
+    'If the appeal page shows active but the app still says disabled and you are on a family plan, ask the family manager to check their own account on the appeal page.',
   'Antigravity 申诉处理步骤':
     'Antigravity appeal steps',
   '看别人等了多久':
@@ -367,7 +370,7 @@ export const EN_STATIC: Record<string, string> = {
     'If Antigravity access was suspended on a personal account, sign in with the affected Google Account and submit an appeal.',
   '个人账号遇到 Antigravity 服务停用或 403 权限拒绝时，用受影响的 Google 账号登录并提交申诉。':
     'If Antigravity access was suspended or returns a 403 permission error on a personal account, sign in with the affected Google Account and submit an appeal.',
-  'Antigravity 申诉表单': 'Antigravity appeal form',
+  'Antigravity 申诉页': 'Antigravity appeal page',
   'Google 账号停用说明': 'Disabled Google Account help',
   '查看 Antigravity 停用案例': 'Browse Antigravity suspension cases',
   'Claude Code 提示组织停用怎么办': 'Claude Code organization disabled: what to do',

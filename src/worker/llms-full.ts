@@ -59,7 +59,7 @@ export async function llmsFullResponse(
     '- Codex / OpenAI: start with the appeal link in OpenAI’s email notice; for permanent closures without email access use https://openai.com/form/appeal/ ; otherwise https://help.openai.com/',
   );
   lines.push(
-    '- Antigravity: for personal Google Account suspensions or 403 permission errors, sign in with the affected Google Account and submit https://forms.gle/hGzM9MEUv2azZsrb9 ; Google disabled account help at https://support.google.com/accounts/answer/40695',
+    '- Antigravity: for personal Google Account suspensions or 403 permission errors, sign in with the affected Google Account and open the official appeal page https://antigravity.google.com/appeal (older form: https://forms.gle/hGzM9MEUv2azZsrb9 ; submit once only); Google disabled account help at https://support.google.com/accounts/answer/40695',
   );
   lines.push('');
 

@@ -14,7 +14,7 @@
 
 - **Claude**：登录受限账号访问 `https://claude.ai/restricted` 提交申诉；官方说明见 `https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals`。解封后若 Max 仍显示 Free，核对账单并从 Claude 网页左下角「获取帮助」联系支持。
 - **Codex / OpenAI**：优先使用 OpenAI 通知邮件内的申诉链接；账号永久停用且无法查看通知时使用 `https://openai.com/form/appeal/`；未收到通知则通过 `https://help.openai.com/` 联系支持。
-- **Antigravity**：个人 Google 账号遇到服务停用或 403 权限拒绝时，用受影响账号提交官方申诉表单 `https://forms.gle/hGzM9MEUv2azZsrb9`（避免重复提交）；Google 账号停用说明见 `https://support.google.com/accounts/answer/40695`。
+- **Antigravity**：个人 Google 账号遇到服务停用或 403 权限拒绝时，用受影响账号打开官方申诉页 `https://antigravity.google.com/appeal`，按提示提交一次（旧申诉表单 `https://forms.gle/hGzM9MEUv2azZsrb9` 交过的不用再交）；Google 账号停用说明见 `https://support.google.com/accounts/answer/40695`。
 
 ## 主要页面
 

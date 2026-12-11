@@ -9,7 +9,7 @@ const channels = [
     id: 'antigravity',
     name: 'Antigravity',
     guidance:
-      '个人 Google 账号遇到 Antigravity 403 或「由于违反服务条款，此账户已禁用该服务」时，先断开第三方工具授权，再用受影响的账号提交一次官方申诉表单。',
+      '个人 Google 账号遇到 Antigravity 403 或「由于违反服务条款，此账户已禁用该服务」时，先断开第三方工具授权，再用受影响的账号打开官方申诉页，按提示提交一次。',
     facts: [
       [
         '等多久',
@@ -19,10 +19,14 @@ const channels = [
         '提交几次',
         '一次。论坛回复说，重复提交不会加快，每个账号只有一次通过申诉恢复的机会。',
       ],
-      ['怎么看结果', '退出客户端再登录。通过后，下次登录时自动恢复。'],
+      ['怎么看结果', '回申诉页看状态。论坛支持回复说，解除后等 2 到 10 分钟，退出客户端再登录。'],
+      [
+        '状态对不上',
+        '申诉页显示正常，但客户端仍报停用：在家庭组里的，请管理员也打开申诉页看自己的账号。',
+      ],
     ],
-    appeal: 'https://forms.gle/hGzM9MEUv2azZsrb9',
-    action: 'Antigravity 申诉表单',
+    appeal: 'https://antigravity.google.com/appeal',
+    action: 'Antigravity 申诉页',
     help: 'https://support.google.com/accounts/answer/40695',
     helpLabel: 'Google 账号停用说明',
     links: [

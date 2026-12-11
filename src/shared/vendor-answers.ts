@@ -34,7 +34,10 @@ export interface VendorAnswer {
 }
 
 const FAQ = 'https://antigravity.google/docs/faq';
+const ANTIGRAVITY_APPEAL = 'https://antigravity.google.com/appeal';
 const ANTIGRAVITY_FORM = 'https://forms.gle/hGzM9MEUv2azZsrb9';
+const FORUM_CYCLES = 'https://discuss.ai.google.dev/t/211336';
+const FORUM_FAMILY = 'https://discuss.ai.google.dev/t/211202';
 const FORUM_REPLY = 'https://discuss.ai.google.dev/t/203618';
 const OPENAI_ACCOUNT_HELP =
   'https://help.openai.com/en/articles/10562188-openai-account-warnings-safety-suspensions-and-closures';
@@ -51,8 +54,8 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
       en: 'Antigravity says 403 or “service has been disabled”: what to do',
     },
     lead: {
-      zh: '个人 Google 账号看到“This service has been disabled in this account for violation of Terms of Service”，先断开第三方工具的授权，再用受影响的账号提交一次 Google 官方申诉表单。带 Google 标识的论坛回复说，自动处理大约要 48 到 72 小时，有时更久，不会发邮件通知；通过后，下次登录时自动恢复。',
-      en: 'If a personal Google Account shows “This service has been disabled in this account for violation of Terms of Service”, remove third-party access first, then submit Google’s official appeal form once from the affected account. A forum reply from a user labelled Google says automated processing takes about 48 to 72 hours, sometimes longer, and that no email is sent. If approved, access returns the next time you sign in.',
+      zh: '个人 Google 账号看到“This service has been disabled in this account for violation of Terms of Service”，先断开第三方工具的授权，再用受影响的账号打开 Google 官方申诉页 antigravity.google.com/appeal，按提示提交一次。带 Google 标识的论坛回复说，自动处理大约要 48 到 72 小时，有时更久，不会发邮件通知；12 月 9 日的论坛支持回复只说分批审核，没有给时间。',
+      en: 'If a personal Google Account shows “This service has been disabled in this account for violation of Terms of Service”, remove third-party access first, then open Google’s official appeal page, antigravity.google.com/appeal, with the affected account and submit once. A forum reply from a user labelled Google says automated processing takes about 48 to 72 hours, sometimes longer, and that no email is sent. A December 9 forum support reply says only that reviews run in periodic cycles, with no time given.',
     },
     stepsTitle: { zh: '按这个顺序处理', en: 'Do this in order' },
     steps: [
@@ -64,8 +67,8 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
       },
       {
         text: {
-          zh: '到 Google 账号的第三方连接页，移除不再使用的第三方工具和代理授权。官方 FAQ 说明，不能用第三方软件接入 Antigravity 登录。',
-          en: 'Open your Google Account connections and remove third-party tools and proxies. The official FAQ says third-party software may not be used with an Antigravity login.',
+          zh: '到 Google 账号的第三方连接页，移除不再使用的第三方工具和代理授权。官方 FAQ 说明，不能把 Antigravity 的登录凭据直接放进第三方软件里用；原样运行官方程序、只在外面套第三方界面（比如通过 ACP）是允许的。',
+          en: 'Open your Google Account connections and remove third-party tools and proxies. The official FAQ says Antigravity credentials may not be used directly inside third-party software; wrapping the unmodified official program with a third-party UI, such as over ACP, is allowed.',
         },
         links: [
           {
@@ -77,16 +80,20 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
       },
       {
         text: {
-          zh: '用受影响的账号登录，提交一次官方申诉表单。表单写明，恢复后再次违规会被永久停用。',
-          en: 'Sign in with the affected account and submit the official form once. The form states that repeated violations after a suspension is lifted lead to a permanent suspension.',
+          zh: '用受影响的账号打开官方申诉页。这一页会显示这个账号的 Antigravity 是否被停用；被停用时按提示提交一次。以前填过旧申诉表的，论坛支持回复说不用再交。旧表单写明，恢复后再次违规会被永久停用。',
+          en: 'Open the official appeal page with the affected account. It shows whether Antigravity is suspended on that account; if it is, follow the prompt and submit once. If you already filed the older form, forum support says not to submit again. The older form states that repeated violations after a suspension is lifted lead to a permanent suspension.',
         },
         links: [
           {
-            href: ANTIGRAVITY_FORM,
+            href: ANTIGRAVITY_APPEAL,
             label: {
-              zh: 'Antigravity 申诉表单',
-              en: 'Antigravity appeal form',
+              zh: 'Antigravity 申诉页',
+              en: 'Antigravity appeal page',
             },
+          },
+          {
+            href: ANTIGRAVITY_FORM,
+            label: { zh: '旧申诉表单', en: 'Older appeal form' },
           },
         ],
       },
@@ -104,10 +111,14 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
       },
       {
         text: {
-          zh: '等待期过后，退出客户端再登录，看是否恢复。由 Google Cloud 组织或 Gemini Enterprise 管理的账号，改为联系 Google Cloud 支持。',
-          en: 'After the wait, sign out of the client and back in to check. If a Google Cloud organization or Gemini Enterprise manages your account, contact Google Cloud Support instead.',
+          zh: '回申诉页看状态。论坛支持回复说，解除后等 2 到 10 分钟，退出客户端再登录。由 Google Cloud 组织或 Gemini Enterprise 管理的账号，改为联系 Google Cloud 支持。',
+          en: 'Check the appeal page for the status. Forum support says that once the restriction is lifted, you should sign out and back in after 2 to 10 minutes. If a Google Cloud organization or Gemini Enterprise manages your account, contact Google Cloud Support instead.',
         },
         links: [
+          {
+            href: FORUM_CYCLES,
+            label: { zh: '12 月 9 日论坛回复', en: 'December 9 forum reply' },
+          },
           {
             href: 'https://console.cloud.google.com/support',
             label: { zh: 'Google Cloud 支持', en: 'Google Cloud Support' },
@@ -125,6 +136,22 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
               zh: '提示违反服务条款。按上面的步骤申诉。',
               en: 'Cites a terms violation. Follow the appeal steps above.',
             },
+          },
+          {
+            term: {
+              zh: '申诉页显示正常，客户端仍报停用',
+              en: 'Appeal page shows active, but the app still says disabled',
+            },
+            text: {
+              zh: '论坛支持回复说，用家庭组的 Pro 或 Ultra 时，管理员的账号被停用会连带挡住成员。请管理员用自己的账号打开申诉页，有提示就由管理员申诉。没用家庭组，或管理员也显示正常，就在客户端的反馈入口交日志，不用反复退出登录或清缓存。',
+              en: 'Forum support says that on a shared Pro or Ultra family plan, a restriction on the family manager blocks members too. Ask the manager to open the appeal page with their own account and appeal there if prompted. If you are not on a family plan, or the manager is active too, send logs through the app’s feedback option; repeated sign-outs or cache clears are not needed.',
+            },
+            links: [
+              {
+                href: FORUM_FAMILY,
+                label: { zh: '查看论坛回复', en: 'Read the forum reply' },
+              },
+            ],
           },
           {
             term: {
@@ -341,7 +368,7 @@ export const VENDOR_ANSWERS: Partial<Record<Vendor, VendorAnswer>> = {
         },
       ],
     },
-    checkedOn: '2026-11-24',
+    checkedOn: '2026-12-11',
   },
   codex: {
     question: {
