@@ -1,5 +1,6 @@
 import { env } from 'cloudflare:workers';
 import { describe, expect, it } from 'vitest';
+import { TIP_ARTICLES } from '../../src/shared/tips';
 import { app } from '../../src/worker';
 import type { Bindings } from '../../src/worker/types';
 
@@ -10,6 +11,8 @@ function createAssetsEnv(): Bindings {
   };
   return {
     ...(env as unknown as Bindings),
+    // Keep the seeded report in the feed as the production tips catalog grows.
+    TIPS: { articles: TIP_ARTICLES.slice(0, 1), vendors: {}, next: {} },
     ASSETS: {
       fetch: async (input: RequestInfo | URL) => {
         const pathname = new URL(
