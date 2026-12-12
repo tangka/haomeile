@@ -1,6 +1,130 @@
 {
   "articles": [
     {
+      "source": "https://x.com/i/article/2131602508892282880",
+      "sourceAuthor": "@JustJingLuo",
+      "sourceTitle": "先检查是不是登录错了账号",
+      "sourcePublishedAt": "2026-12-12T04:46:21Z",
+      "publishedAt": "2026-12-12T08:36:12Z",
+      "modifiedAt": "2026-12-12T08:36:12Z",
+      "slug": "chatgpt-apple-sign-in-find-missing-chats",
+      "heading": {
+        "zh": "用 Apple 登录过 ChatGPT，换邮箱登录后怎么找回旧对话？",
+        "en": "How to find missing ChatGPT conversations after switching from Apple sign-in to email"
+      },
+      "summary": {
+        "zh": "用 Apple 注册 ChatGPT 时如果隐藏了邮箱，平时收信的地址和 ChatGPT 账号上的地址可能不同。先核对 Apple 为 ChatGPT 分配的地址，再用原来的 Apple 账户登录，找到旧对话后就能导出备份。",
+        "en": "If you used Apple’s Hide My Email when you signed up for ChatGPT, your inbox and your ChatGPT account can have different addresses. Check which address Apple shared, sign in with the original Apple Account, then back up the conversations you find."
+      },
+      "experience": {
+        "zh": "原文作者 @JustJingLuo 看不到以前的 ChatGPT 对话。作者回查 iPhone 上的 Apple 登录记录，把 ChatGPT 收到的隐藏地址和接收转发邮件的邮箱区分开，又用原来的 Apple 账户登录，并把这次导出的记录用作个人知识库的起点。",
+        "en": "@JustJingLuo traced missing ChatGPT conversations back to the sign-in method. The author checked the Apple sign-in record on an iPhone, distinguished the relay address from the inbox receiving forwarded messages, and returned to the original account. The resulting export became the starting point for a personal knowledge base."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "在 iPhone 的「设置」里点自己的姓名，打开「通过 Apple 登录」，选择 ChatGPT。如果显示隐藏地址，记下完整地址，再确认 Apple 把邮件转发到哪个常用收件箱。",
+            "en": "In iPhone Settings, tap your name, open Sign in with Apple, and select ChatGPT. If Apple shows a relay address, note it and check which inbox receives mail forwarded by Apple."
+          },
+          "link": {
+            "href": "https://support.apple.com/en-us/105078",
+            "label": {
+              "zh": "查看 Apple 的隐藏邮箱说明",
+              "en": "Find your Apple relay address"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "在浏览器的无痕窗口打开 ChatGPT，选择「通过 Apple 继续」，使用当初注册时的 Apple 账户。进入「设置 → 账户」，把邮箱和刚查到的地址对一遍，再打开一条记得标题的旧对话。",
+            "en": "Open ChatGPT in a private browser window and choose Continue with Apple. Use the Apple Account you used to register. In Settings → Account, compare the email address with the one Apple showed, then look for a conversation you recognize."
+          },
+          "link": {
+            "href": "https://help.openai.com/en/articles/7426629-why-cant-i-log-in-to-chatgpt",
+            "label": {
+              "zh": "查看 OpenAI 的 Apple 登录指引",
+              "en": "Check OpenAI’s Apple sign-in instructions"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "找到对话后，在 ChatGPT 网页版打开「设置 → 数据控件 → 导出数据」并确认。通知可能需要最多 7 天。收到邮件后，在提出申请的账号里打开下载链接，链接在 24 小时后到期。解压 ZIP 并抽查几条旧对话。",
+            "en": "Once you find your conversations, open Settings → Data controls on the ChatGPT website and confirm the data export. The notice can take up to seven days. When the email arrives, open the download link within 24 hours while signed in to the requesting account. Unzip the download and check a few older conversations."
+          },
+          "link": {
+            "href": "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data",
+            "label": {
+              "zh": "查看 OpenAI 的导出与下载说明",
+              "en": "Read OpenAI’s export and download instructions"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "https://x.com/i/article/2130998917475262465",
+      "sourceAuthor": "@servasyy_ai",
+      "sourceTitle": "你知不知道，订了 Google AI 会员，不用这些功能，你每月最多可能亏 420 美元？一篇教你全用回来",
+      "sourcePublishedAt": "2026-12-10T12:14:00Z",
+      "publishedAt": "2026-12-12T08:38:02Z",
+      "modifiedAt": "2026-12-12T08:38:02Z",
+      "slug": "google-ai-ultra-gemini-api-project-spend-cap",
+      "heading": {
+        "zh": "用 Google AI Ultra 赠金调 Gemini API，怎么给单个项目设月度开支上限？",
+        "en": "How to set a monthly spending cap for a Gemini API project that uses Google AI Ultra credits"
+      },
+      "summary": {
+        "zh": "用套餐赠金测试 Gemini API 时，可以在 AI Studio 给实际调用的项目设定每月金额。计费数据有延迟，已经运行的批处理也可能继续产生费用。",
+        "en": "When testing the Gemini API with plan credits, you can set a monthly spending cap for the project making the calls. Billing updates can lag, and batch jobs already running can still incur charges."
+      },
+      "experience": {
+        "zh": "原文作者 @servasyy_ai 用自己的 Google AI Ultra 20x 账户和 API 密钥测试了四项任务。其中一段 8 秒的 720p 视频花了约 0.56 美元。作者建议在批量尝试前，先到 AI Studio 为项目设定开支上限。",
+        "en": "@servasyy_ai tried four tasks with a personal Google AI Ultra 20x account and API key. One eight-second 720p video cost about $0.56 in that test. The author recommended setting a project cap in AI Studio before running more requests."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "在 AI Studio 的 API Keys 页面找到测试用的密钥，核对它所属的 Google Cloud 项目。一个结算账号可以关联多个项目，记下这次实际调用的项目名称。",
+            "en": "Find the key used for the test on the API Keys page in AI Studio and check its Google Cloud project. Several projects can share a billing account, so note the name of the one making these calls."
+          },
+          "link": {
+            "href": "https://aistudio.google.com/docs/api-key#google-cloud-projects",
+            "label": {
+              "zh": "查看密钥和项目的对应关系",
+              "en": "Check how API keys map to projects"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "打开 AI Studio 的 Spend 页面，选中该项目，在「Monthly spend cap」下点「Edit spend cap」，填入愿意为这个项目承担的月度金额并保存。修改上限需要项目编辑者、所有者或管理员权限。",
+            "en": "On the AI Studio Spend page, select that project. Under Monthly spend cap, choose Edit spend cap, enter the monthly amount you want to allow for the project, and save. This requires project editor, owner, or admin access."
+          },
+          "link": {
+            "href": "https://aistudio.google.com/spend",
+            "label": {
+              "zh": "打开 AI Studio 开支页面",
+              "en": "Open the AI Studio Spend page"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "先提交一小批任务，再查看累计费用后决定是否继续。Google 说明，计费数据可能延迟约 10 分钟，长时间运行的批处理和代理会话也可能让实际费用超过设定金额。",
+            "en": "Start with a small batch and check the accumulated cost before submitting more. Google says billing data can lag by about 10 minutes. Long-running batches and agent sessions can also push costs past the amount you set."
+          },
+          "link": {
+            "href": "https://aistudio.google.com/docs/billing#project-spend-caps",
+            "label": {
+              "zh": "查看 Google 对开支上限和延迟的说明",
+              "en": "Read Google’s project cap and billing-delay guidance"
+            }
+          }
+        }
+      ]
+    },
+    {
       "source": "https://x.com/i/article/2131239029572263936",
       "sourceAuthor": "@RealYDT",
       "sourceTitle": "我把 Colab 1,000 算力接给本地 Agent 跑了 12 天：H100 抢 167 次全灭，双开 L4 每小时省四成 CU",
@@ -2502,6 +2626,8 @@
     }
   ],
   "vendors": {
+    "chatgpt-apple-sign-in-find-missing-chats": ["codex"],
+    "google-ai-ultra-gemini-api-project-spend-cap": ["antigravity"],
     "google-ai-pro-flow-daily-monthly-credit-refresh": ["antigravity"],
     "google-ai-colab-stop-unnamed-runtime": ["antigravity"],
     "google-ai-ultra-flow-check-8k-image-quota": ["antigravity"],
@@ -2545,6 +2671,16 @@
     "android-subscriptions-google-play": ["claude", "codex"]
   },
   "next": {
+    "chatgpt-apple-sign-in-find-missing-chats": [
+      "chatgpt-plus-iphone-subscription",
+      "claude-pro-iphone-apple-sign-in",
+      "claude-export-download-manifest"
+    ],
+    "google-ai-ultra-gemini-api-project-spend-cap": [
+      "google-ai-ultra-cloud-budget-before-credits",
+      "google-ai-claim-cloud-credits",
+      "google-ai-pro-change-credit-billing-account"
+    ],
     "google-ai-pro-flow-daily-monthly-credit-refresh": [
       "antigravity-ultra-check-credit-usage",
       "google-ai-pro-flow-1080p-upscale-credits",
