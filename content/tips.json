@@ -1,6 +1,130 @@
 {
   "articles": [
     {
+      "slug": "google-ai-pro-activate-flow-music-credits",
+      "source": "https://x.com/i/article/2131719618951847937",
+      "sourceAuthor": "@Smartpigai",
+      "sourceTitle": "Google AI Pro 送的 10,000 个音乐积分，我拿来做了一首歌，连 MV 都生成了",
+      "sourcePublishedAt": "2026-12-12T12:07:17Z",
+      "publishedAt": "2026-12-13T08:34:23Z",
+      "modifiedAt": "2026-12-13T08:34:23Z",
+      "heading": {
+        "zh": "Google AI Pro 的每月一万音乐积分，去哪里领、怎么查？",
+        "en": "How to activate and check the 10,000 monthly music credits included with Google AI Pro"
+      },
+      "summary": {
+        "zh": "Google AI Pro 自带 Flow Music Plus。用订阅 Pro 的账号登录 Flow Music，就能查看音乐积分。这笔额度与 Google AI 积分分开计算。",
+        "en": "Google AI Pro includes Flow Music Plus. Sign in to Flow Music with the Google account that holds the subscription to see your music credits. They have a separate balance from Google AI credits."
+      },
+      "experience": {
+        "zh": "原文作者 @Smartpigai 登录后看到了 10,000 个订阅积分、500 个奖励积分和 30 个每日积分。作者反复修改一首中文歌，又做了 60 秒的音乐视频，最后还剩 4 个积分。这个余额反映的是整轮创作的消耗。",
+        "en": "@Smartpigai found 10,000 subscription credits, a 500-credit bonus and 30 daily credits after signing in. After revising a song and making a 60-second music video, the author had four credits left. That balance reflected the whole session."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "打开 Flow Music，点「登录 → 通过 Google 继续」，选中持有 Google AI Pro 订阅的个人账号。阅读授权说明，允许 Flow Music 核验 Google One 会员资格并完成登录。",
+            "en": "Open Flow Music, choose Log in and then Continue with Google. Select the personal account that holds Google AI Pro, review the permission to check Google One membership, and complete sign-in."
+          },
+          "link": {
+            "href": "https://www.flowmusic.app/",
+            "label": {
+              "zh": "打开 Google Flow Music",
+              "en": "Open Google Flow Music"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "点左下角的用户名，进入「Account settings」，查看「Subscription」。Google AI Pro 对应 Flow Music Plus。如果看到的是其他档位，先在「Connected accounts」核对关联的 Google 账号，再决定是否需要另行购买。",
+            "en": "Select your username at the lower left, open Account settings, and check Subscription. Google AI Pro includes Flow Music Plus. If a different tier appears, check Connected accounts before making another purchase."
+          },
+          "link": {
+            "href": "https://support.google.com/flow/answer/17083870",
+            "label": {
+              "zh": "查看套餐与关联账号设置",
+              "en": "Check plan and linked-account settings"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "在 Flow Music 里记下音乐积分余额，单独看每月发放的 10,000 个订阅积分。奖励积分按账号实际显示。做音乐视频前后各看一次余额，连续修改的消耗也要计入。",
+            "en": "Check your balance in Flow Music and identify the 10,000 monthly subscription credits. Use the bonus amount shown in your own account. Compare the balance before and after a music video session, including any revisions."
+          },
+          "link": {
+            "href": "https://support.google.com/googleone/answer/14534406",
+            "label": {
+              "zh": "查看 Google AI Pro 的音乐积分说明",
+              "en": "Check the Google AI Pro music allowance"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "chatgpt-after-pro-view-exported-files-offline",
+      "source": "https://x.com/i/article/2131599045437358080",
+      "sourceAuthor": "@shynloc",
+      "sourceTitle": "停订 ChatGPT，几千条对话怎么办？【附：🔥百万撤离手把手攻略】",
+      "sourcePublishedAt": "2026-12-12T04:01:37Z",
+      "publishedAt": "2026-12-13T08:34:23Z",
+      "modifiedAt": "2026-12-13T08:34:23Z",
+      "heading": {
+        "zh": "ChatGPT Pro 到期后，怎么在电脑上打开导出包里的旧图片和附件？",
+        "en": "How to open old images and attachments in a ChatGPT export after Pro ends"
+      },
+      "summary": {
+        "zh": "个人账号降回免费版后，仍可申请数据导出。新版压缩包自带浏览器查看器，可以在电脑上搜索对话、预览附件。",
+        "en": "A personal account can still request an export after reverting to Free. Recent exports include a browser viewer for searching conversations and previewing files on your computer."
+      },
+      "experience": {
+        "zh": "原文作者 @shynloc 等账号从 Pro 降回免费版才申请导出。约一天后，作者拿到 16.5 GB 的压缩包，起初认不出哪些文件是图片。用包内的查看器打开解压目录后，作者找到了 2,284 条对话，还能直接查看以前上传的文档和生成的图片。",
+        "en": "@shynloc requested an export after the account reverted from Pro to Free. A 16.5 GB archive arrived about a day later. The author could not identify the images by filename, but the included viewer showed 2,284 chats and let the author preview earlier uploads and generated images."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "登录原来的个人账号，在「设置 → 数据控件」申请导出。通知最多可能要等 7 天。收到后，在同一账号中打开下载链接，24 小时内保存 ZIP，并为解压留出空间。",
+            "en": "Sign in to the original personal account and request an export under Settings → Data controls. The notice can take up to seven days. Open the link in the same account, download the ZIP within 24 hours, and leave room to extract it."
+          },
+          "link": {
+            "href": "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data",
+            "label": {
+              "zh": "查看个人账号导出和下载说明",
+              "en": "Check export eligibility and download instructions"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "完整解压 ZIP，用浏览器打开解压目录里的 index.html，点「Choose folder」，选中整个解压目录。查看器会在本地读取目录里的数据文件。较早的导出包可能只有 chat.html，可直接打开阅读旧对话。",
+            "en": "Extract the entire ZIP and open index.html in a browser. Select Choose folder and point it to the extracted directory. The viewer reads the data files locally. An older export may contain chat.html, which opens the chat history directly."
+          },
+          "link": {
+            "href": "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data",
+            "label": {
+              "zh": "查看 OpenAI 的本地查看器说明",
+              "en": "Open the export viewer instructions"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "先在查看器的 ChatGPT 区域搜索一条记得标题的对话，再到 Files 预览一张认识的图片或一份上传过的文档。如果有资料缺失，回原账号核对工作区和那条对话，再按导出帮助里的缺失资料流程处理。",
+            "en": "Search the ChatGPT section for a conversation you recognize, then open Files to preview a familiar image or uploaded document. If something is missing, check the original workspace and conversation and follow the export guide’s troubleshooting steps."
+          },
+          "link": {
+            "href": "https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data",
+            "label": {
+              "zh": "检查导出包里缺少的内容",
+              "en": "Troubleshoot missing export data"
+            }
+          }
+        }
+      ]
+    },
+    {
       "source": "https://x.com/i/article/2131602508892282880",
       "sourceAuthor": "@JustJingLuo",
       "sourceTitle": "先检查是不是登录错了账号",
@@ -2626,6 +2750,8 @@
     }
   ],
   "vendors": {
+    "chatgpt-after-pro-view-exported-files-offline": ["codex"],
+    "google-ai-pro-activate-flow-music-credits": ["antigravity"],
     "chatgpt-apple-sign-in-find-missing-chats": ["codex"],
     "google-ai-ultra-gemini-api-project-spend-cap": ["antigravity"],
     "google-ai-pro-flow-daily-monthly-credit-refresh": ["antigravity"],
@@ -2671,6 +2797,16 @@
     "android-subscriptions-google-play": ["claude", "codex"]
   },
   "next": {
+    "chatgpt-after-pro-view-exported-files-offline": [
+      "chatgpt-apple-sign-in-find-missing-chats",
+      "claude-export-download-manifest",
+      "gemini-takeout-chats-and-gems"
+    ],
+    "google-ai-pro-activate-flow-music-credits": [
+      "google-ai-pro-flow-daily-monthly-credit-refresh",
+      "google-ai-pro-student-youtube-bundle",
+      "google-ai-pro-flow-1080p-upscale-credits"
+    ],
     "chatgpt-apple-sign-in-find-missing-chats": [
       "chatgpt-plus-iphone-subscription",
       "claude-pro-iphone-apple-sign-in",
