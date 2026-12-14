@@ -1,6 +1,81 @@
 {
   "articles": [
     {
+      "slug": "google-ai-ultra-deleted-family-group-switch-limit",
+      "source": "https://x.com/i/article/2132118627805806592",
+      "sourceAuthor": "@voidJan",
+      "sourceTitle": "Google 家庭组被锁 12 个月，我跟英文人工客服磨了两小时把权限拿回来了",
+      "sourcePublishedAt": "2026-12-13T14:58:30Z",
+      "publishedAt": "2026-12-14T08:31:33Z",
+      "modifiedAt": "2026-12-14T08:31:33Z",
+      "heading": {
+        "zh": "Google AI Ultra 家庭组误删后，页面提示要等 12 个月怎么办？",
+        "en": "What to do if Google AI Ultra shows a 12-month wait after you delete a family group"
+      },
+      "summary": {
+        "zh": "先确认原家庭组是否还在。退组的成员可以请求重新加入原组，管理员删掉的组则无法恢复。如果新建组时出现等待日期，可以带着报错截图联系 Google One 支持。",
+        "en": "First check whether the original family group still exists. A member who left can ask to rejoin it. If the manager deleted the group, it cannot be restored. If Google shows a waiting period when you try to create a new group, take that message to Google One support."
+      },
+      "experience": {
+        "zh": "原文作者 @voidJan 误删家庭组后，新建和接受另一组邀请时都看到了 12 个月的限制。作者向 Google One 客服提交了报错截图。客服为这个账号批准了一次例外，作者随后建了新组，并确认 30 TB 存储已开启共享。",
+        "en": "@voidJan accidentally deleted a family group. Both creating a new group and accepting another group’s invitation triggered a 12-month restriction. The author showed the error to Google One support, which granted a one-time exception for that account. The author then created a new group and confirmed that its 30 TB of storage was shared."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "如果只是退出了原家庭组，请原管理员重新发邀请。Google One 付费用户更换家庭组通常需要间隔 12 个月，退出后重新加入同一个仍存在的组没有次数限制。",
+            "en": "If you left a family group that still exists, ask its manager to invite you back. Google One subscribers can generally change to a different group once every 12 months. Google allows repeated departures from and returns to the same group."
+          },
+          "link": {
+            "href": "https://support.google.com/families/answer/6317858",
+            "label": {
+              "zh": "查看 Google 的换组与重新入组规则",
+              "en": "Check the rules for switching and rejoining"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "如果是管理员误删了整个组，记下删除日期。尝试新建组时若出现报错，保存页面上的完整提示和可再次换组的日期。",
+            "en": "If you were the manager and deleted the whole group, note when you deleted it. If creating a new group returns an error, save the full message and the date it gives for your next eligible switch."
+          },
+          "link": {
+            "href": "https://support.google.com/families/answer/6286986",
+            "label": {
+              "zh": "查看删除家庭组后的影响",
+              "en": "Check what happens when a family group is deleted"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "用持有 Ultra 订阅的账号打开 Google One，从「帮助」进入客服页面。选择家庭共享问题，说明误删经过，附上截图，请客服核查当前账号可以怎么处理。能否提前重新建组，要看客服对这个账号的答复。",
+            "en": "Sign in to Google One with the Ultra account. Open Help, choose Contact us, and select the family-sharing issue. Explain what was deleted, attach the error, and ask what options are available for the account. Follow the account-specific answer before trying to create a group early."
+          },
+          "link": {
+            "href": "https://support.google.com/googleone/answer/17311711?co=GENIE.Platform%3DDesktop",
+            "label": {
+              "zh": "查看 Google One 会员客服入口",
+              "en": "Find Google One member support"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "可以重新建组后，邀请家人，再到 Google One「设置」打开「与家人共享 Google One」。进入「存储空间 → 家庭存储空间」，核对共享是否已经生效。",
+            "en": "Once you can create a group, invite your family members. In Google One Settings, turn on Share Google One with family. Open Storage and expand Family storage to check that sharing is active."
+          },
+          "link": {
+            "href": "https://support.google.com/googleone/answer/9004015",
+            "label": {
+              "zh": "查看家庭共享和存储空间设置",
+              "en": "Check family sharing and storage settings"
+            }
+          }
+        }
+      ]
+    },
+    {
       "slug": "google-ai-pro-activate-flow-music-credits",
       "source": "https://x.com/i/article/2131719618951847937",
       "sourceAuthor": "@Smartpigai",
@@ -2750,6 +2825,7 @@
     }
   ],
   "vendors": {
+    "google-ai-ultra-deleted-family-group-switch-limit": ["antigravity"],
     "chatgpt-after-pro-view-exported-files-offline": ["codex"],
     "google-ai-pro-activate-flow-music-credits": ["antigravity"],
     "chatgpt-apple-sign-in-find-missing-chats": ["codex"],
@@ -2797,6 +2873,11 @@
     "android-subscriptions-google-play": ["claude", "codex"]
   },
   "next": {
+    "google-ai-ultra-deleted-family-group-switch-limit": [
+      "google-ai-ultra-plan-evaluation",
+      "google-ai-pro-student-youtube-bundle",
+      "antigravity-ultra-check-credit-usage"
+    ],
     "chatgpt-after-pro-view-exported-files-offline": [
       "chatgpt-apple-sign-in-find-missing-chats",
       "claude-export-download-manifest",
