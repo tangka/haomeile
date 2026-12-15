@@ -1,6 +1,130 @@
 {
   "articles": [
     {
+      "slug": "codex-plus-capacity-error-support",
+      "source": "https://x.com/i/article/2132700413162139648",
+      "sourceAuthor": "@LiuweijiaVip",
+      "sourceTitle": "正规 ChatGPT Plus 卡死在 capacity limit 两天多，翻日志、打通 OpenAI 真人专员后终于恢复了",
+      "sourcePublishedAt": "2026-12-15T05:01:12Z",
+      "publishedAt": "2026-12-15T08:35:06Z",
+      "modifiedAt": "2026-12-15T08:35:06Z",
+      "heading": {
+        "zh": "ChatGPT Plus 还有额度，Codex 却提示模型已满，怎么向客服说明？",
+        "en": "How to report a Codex capacity error when ChatGPT Plus still shows available usage"
+      },
+      "summary": {
+        "zh": "如果第一步能完成，接着就卡在「Selected model is at capacity」，把出错的那一步、发生时间和当时的剩余额度一起记下来。",
+        "en": "If the first step works but the next one stalls with “Selected model is at capacity,” record which step failed, when it happened and how much usage was left."
+      },
+      "experience": {
+        "zh": "原文作者 @LiuweijiaVip 在 12 月 12 日看到，5 小时额度还剩 100%，周额度还剩 97%。Codex 在工具返回结果后却反复要求等待 5 到 6 分钟。作者把报错截图和三组带时间的记录交给客服，随后减少了重试。12 月 15 日，任务能连续跑完了。客服没有说明恢复原因。",
+        "en": "On December 12, @LiuweijiaVip had 100% of the five-hour allowance and 97% of the weekly allowance left. After a tool returned its result, Codex repeatedly asked the user to wait five to six minutes. The author sent screenshots and three timestamped examples to support and cut back on retries. Tasks ran to completion on December 15. Support gave no explanation for the recovery."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "在 ChatGPT 里打开「设置 → 用量」，记下 5 小时和每周各自的剩余比例、重置时间。使用 Codex CLI 时，可在当前会话输入 /status。把这张截图和报错截图放在一起。",
+            "en": "In ChatGPT, open Settings → Usage. Record the remaining percentages and reset times for the five-hour and weekly limits. In an active Codex CLI session, enter /status. Save a screenshot alongside the error message."
+          },
+          "link": {
+            "href": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+            "label": {
+              "zh": "查看 Codex 用量入口",
+              "en": "Find the Codex usage dashboard"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "先查看 OpenAI 状态页有没有相关故障。若仍能复现，记下日期、时间和时区，按顺序写清最后成功的一步和接下来失败的一步。例如，工具已经返回结果，Codex 随即开始重连。",
+            "en": "Check the OpenAI status page for an incident. If the problem persists, note the date, time and time zone. Write down the last step that worked and the next one that failed, such as a tool returning a result just before Codex started reconnecting."
+          },
+          "link": {
+            "href": "https://status.openai.com/",
+            "label": {
+              "zh": "查看服务状态",
+              "en": "Check service status"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "在 OpenAI 帮助中心点右下角的聊天按钮，写明套餐、系统、客户端版本和模型，附上复现步骤及遮住个人信息的截图。若收到的建议已经试过，在原对话里补充每次测试的结果，请客服继续排查。",
+            "en": "Use the chat button at the bottom right of the OpenAI Help Center. Include the plan, operating system, app version, model, reproduction steps and screenshots with personal details hidden. If you already tried a suggested fix, reply in the same conversation with the result and ask support to investigate further."
+          },
+          "link": {
+            "href": "https://help.openai.com/en/articles/6614161-how-can-i-contact-support",
+            "label": {
+              "zh": "查看联系客服要准备的材料",
+              "en": "See what to include in a support request"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "codex-weekly-limit-recover-local-images",
+      "source": "https://x.com/i/article/2131594522933030912",
+      "sourceAuthor": "@fengdu2077",
+      "sourceTitle": "我开源了一个本地生图服务，把 Codex 的 5h 额度从 100% 画到 0%，ChatGPT Plus 到底能出多少张图？",
+      "sourcePublishedAt": "2026-12-12T06:05:54Z",
+      "publishedAt": "2026-12-15T08:35:06Z",
+      "modifiedAt": "2026-12-15T08:35:06Z",
+      "heading": {
+        "zh": "Codex 生图最后才报周额度用完，怎么找回已生成的 PNG？",
+        "en": "Where to find saved PNGs if Codex hits its weekly limit at the end of an image task"
+      },
+      "summary": {
+        "zh": "本地运行 Codex CLI 时，图片有时已经写到磁盘，任务却在复制文件前报错。重新提交前，先按出错时间查一下原图目录。",
+        "en": "A local Codex CLI task can save an image to disk and then fail before copying it to the project. Before retrying, check the original image folder around the time of the error."
+      },
+      "experience": {
+        "zh": "原文作者 @fengdu2077 在 Windows 11 上用 ChatGPT Plus 跑 Codex CLI。周额度剩 2% 时提交了 6 个生图任务，最后全部报错。作者按任务编号查了本机的原图目录，6 张 PNG 都在。",
+        "en": "@fengdu2077 ran Codex CLI on Windows 11 with a ChatGPT Plus account. With 2% of the weekly allowance left, the author submitted six image jobs. All six ended in errors, but the author matched the job IDs to six PNGs already saved on the computer."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "记下报错时间、任务编号和预期张数。在 Codex CLI 里输入 /status，确认哪一项额度用完了，记下它的重置时间。",
+            "en": "Note the failure time, job IDs and expected image count. Enter /status in Codex CLI to see which allowance ran out and when it resets."
+          },
+          "link": {
+            "href": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+            "label": {
+              "zh": "核对 Codex 用量和重置时间",
+              "en": "Check Codex usage and reset times"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "在运行任务的电脑上打开用户主目录下的 .codex/generated_images。Windows 可在文件资源管理器地址栏输入 %USERPROFILE%\\.codex\\generated_images。若设置过 CODEX_HOME，就打开该目录里的 generated_images。",
+            "en": "On the computer that ran the job, open .codex/generated_images in the user’s home folder. On Windows, enter %USERPROFILE%\\.codex\\generated_images in the File Explorer address bar. If CODEX_HOME is set, open generated_images inside that directory."
+          },
+          "link": {
+            "href": "https://learn.chatgpt.com/docs/config-file/config-advanced",
+            "label": {
+              "zh": "查看 Codex 本地目录设置",
+              "en": "Find the Codex home directory"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "在这个目录和子目录里搜索 PNG，按修改时间排序。逐张预览报错前后的文件，有任务编号就一并核对。把匹配的原图复制到项目目录，核对张数后只补缺少的图。",
+            "en": "Search that folder and its subfolders for PNG files and sort by modification time. Preview files saved around the failure and match job IDs where available. Copy matching originals into the project, count them and retry only the missing images."
+          },
+          "link": {
+            "href": "https://github.com/openai/codex/blob/main/codex-rs/skills/src/assets/samples/imagegen/SKILL.md",
+            "label": {
+              "zh": "查看 Codex 内置生图工具的保存位置",
+              "en": "Check where the built-in image tool saves files"
+            }
+          }
+        }
+      ]
+    },
+    {
       "slug": "google-ai-ultra-deleted-family-group-switch-limit",
       "source": "https://x.com/i/article/2132118627805806592",
       "sourceAuthor": "@voidJan",
@@ -2825,6 +2949,8 @@
     }
   ],
   "vendors": {
+    "codex-plus-capacity-error-support": ["codex"],
+    "codex-weekly-limit-recover-local-images": ["codex"],
     "google-ai-ultra-deleted-family-group-switch-limit": ["antigravity"],
     "chatgpt-after-pro-view-exported-files-offline": ["codex"],
     "google-ai-pro-activate-flow-music-credits": ["antigravity"],
@@ -2873,6 +2999,16 @@
     "android-subscriptions-google-play": ["claude", "codex"]
   },
   "next": {
+    "codex-plus-capacity-error-support": [
+      "codex-weekly-limit-recover-local-images",
+      "codex-plus-check-reasoning-effort-usage",
+      "chatgpt-plus-iphone-subscription"
+    ],
+    "codex-weekly-limit-recover-local-images": [
+      "codex-plus-capacity-error-support",
+      "chatgpt-after-pro-view-exported-files-offline",
+      "codex-plus-check-reasoning-effort-usage"
+    ],
     "google-ai-ultra-deleted-family-group-switch-limit": [
       "google-ai-ultra-plan-evaluation",
       "google-ai-pro-student-youtube-bundle",
