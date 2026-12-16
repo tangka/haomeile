@@ -1,6 +1,81 @@
 {
   "articles": [
     {
+      "slug": "google-ai-pro-colab-a100-503",
+      "source": "https://x.com/i/article/2125285610793684992",
+      "sourceAuthor": "@Rakel076",
+      "sourceTitle": "Google 会员送的 Colab 算力怎么用？中日文区最火的攻略，加上我实测一整天的账单和坑",
+      "sourcePublishedAt": "2026-11-26T01:16:53Z",
+      "publishedAt": "2026-12-16T08:41:45Z",
+      "modifiedAt": "2026-12-16T08:41:45Z",
+      "heading": {
+        "zh": "Google AI Pro 还有计算单元，Colab 申请 A100 报 503 怎么办？",
+        "en": "What to check when Colab returns 503 for an A100 despite a Google AI Pro balance"
+      },
+      "summary": {
+        "zh": "Colab 的计算单元余额能告诉你还剩多少算力，具体能分到哪种 GPU 还要看当时的供应。先查订阅有没有生效，再用同一账号到网页版试一次。",
+        "en": "Your Colab balance shows how many compute units you have left. Which GPU you can get depends on availability. Check that your subscription is active, then try the web app with the same account."
+      },
+      "experience": {
+        "zh": "原文作者 @Rakel076 用 Google AI Pro 账号从 Colab 命令行申请 G4、A100 和 L4，都收到了 503 错误，只有 T4 能连上。换到网页版后，作者成功连上了 A100，当天仍然没能用上 G4。",
+        "en": "With a Google AI Pro account, @Rakel076 got a 503 error when requesting a G4, A100 or L4 from the Colab command line. Only the T4 connected. The author got an A100 in the browser, but the G4 remained unavailable that day."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "用购买 Google AI Pro 的账号打开 Colab，进入「设置 → 订阅」（Settings → Subscription）。如果找不到套餐，先核对右上角的账号、付款状态和所在地区。Google One 免费试用期不含这项 Colab 权益。",
+            "en": "Open Colab with the Google Account used to buy Google AI Pro. Go to Settings → Subscription. If the plan is missing, check the account in the top right, the payment status and whether paid Colab is available in your country. Google One free trials exclude these Colab benefits."
+          },
+          "link": {
+            "href": "https://research.google.com/colaboratory/faq.html",
+            "label": {
+              "zh": "查看 Google AI 套餐的 Colab 权益",
+              "en": "Check Colab benefits for Google AI plans"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "在终端运行 colab usage，查看剩余计算单元。余额用完后，账号会暂时按免费版的限制分配资源。如果还有余额，再运行 colab sessions，看看之前的请求是否已经分到了机器。",
+            "en": "Run colab usage in the terminal to check your remaining units. When the balance runs out, free-tier limits apply until you have units again. If you still have units, run colab sessions to see whether an earlier request already received a runtime."
+          },
+          "link": {
+            "href": "https://github.com/googlecolab/google-colab-cli#command-index",
+            "label": {
+              "zh": "查看余额与会话查询命令",
+              "en": "Look up the usage and session commands"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "首次使用或刚开通权益时，先在浏览器打开 Colab，查看是否有待确认的服务条款。如果没有可用会话，在网页新建笔记本，打开「Runtime → Change runtime type」，在硬件加速器列表里选择 A100，保存后点「连接」。",
+            "en": "If this is your first visit or your benefits just started, open Colab in a browser and check for a terms prompt. If you have no usable session, create a notebook. Open Runtime → Change runtime type, select A100 under Hardware accelerator if listed, save and click Connect."
+          },
+          "link": {
+            "href": "https://colab.research.google.com/",
+            "label": {
+              "zh": "打开 Colab 网页版",
+              "en": "Open Colab in a browser"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "连接后核对右上角显示的 GPU 型号。如果 A100 暂时不可用，任务可以用 T4 就选 T4，必须用 A100 则稍后再试。即使套餐有效，付费账号能选到的 GPU 也会随时间变化。",
+            "en": "After connecting, check the GPU shown in the top right. If an A100 is unavailable and the task can run on a T4, select that instead. If it needs an A100, try again later. The available GPUs can change even on a paid plan."
+          },
+          "link": {
+            "href": "https://github.com/googlecolab/google-colab-cli/blob/main/docs/01_session_management.md",
+            "label": {
+              "zh": "查看 Colab CLI 的 503 排查说明",
+              "en": "Read the Colab CLI notes on 503 errors"
+            }
+          }
+        }
+      ]
+    },
+    {
       "slug": "codex-plus-capacity-error-support",
       "source": "https://x.com/i/article/2132700413162139648",
       "sourceAuthor": "@LiuweijiaVip",
@@ -2949,6 +3024,7 @@
     }
   ],
   "vendors": {
+    "google-ai-pro-colab-a100-503": ["antigravity"],
     "codex-plus-capacity-error-support": ["codex"],
     "codex-weekly-limit-recover-local-images": ["codex"],
     "google-ai-ultra-deleted-family-group-switch-limit": ["antigravity"],
@@ -2999,6 +3075,11 @@
     "android-subscriptions-google-play": ["claude", "codex"]
   },
   "next": {
+    "google-ai-pro-colab-a100-503": [
+      "google-ai-colab-cli-invalid-grant",
+      "google-ai-colab-compare-gpu-compute-units",
+      "google-ai-colab-check-units-stop-session"
+    ],
     "codex-plus-capacity-error-support": [
       "codex-weekly-limit-recover-local-images",
       "codex-plus-check-reasoning-effort-usage",
