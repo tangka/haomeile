@@ -1,6 +1,155 @@
 {
   "articles": [
     {
+      "slug": "google-ai-pro-flow-colab-clip-budget",
+      "source": "https://x.com/i/article/2132100686636883969",
+      "sourceAuthor": "@leaf_sanren",
+      "sourceTitle": "超详细｜GPT-6.3 + Google Pro零成本做数字人：中文 4 步、英文 3 步、5 种翻车",
+      "sourcePublishedAt": "2026-12-13T13:24:07Z",
+      "publishedAt": "2026-12-17T08:41:59Z",
+      "modifiedAt": "2026-12-17T08:41:59Z",
+      "heading": {
+        "zh": "Google AI Pro 还够做几段视频？用 Flow 积分和 Colab 余额一起算",
+        "en": "How many clips can you make with your remaining Google AI Pro credits and Colab units?"
+      },
+      "summary": {
+        "zh": "用 Flow 生成视频，再用 Colab 做后期，两份额度分别扣。把两边的余额都换算成能做的段数，取较小的数，就知道最多能做几段。",
+        "en": "If you generate clips in Flow and process them in Colab, each service draws on its own balance. Work out how many clips each balance covers and use the smaller count to plan your batch."
+      },
+      "experience": {
+        "zh": "原文作者 @leaf_sanren 用 Google AI Pro 试了十几种做法，三天合计花了约 167 点 Flow 积分和 32.49 个 Colab 计算单元。按其中一套中文口播的做法，每段 8 秒，生成 720p 视频用 24 点，后期处理另用约 2 个计算单元。",
+        "en": "Over three days, @leaf_sanren tested more than ten approaches on Google AI Pro and used about 167 Flow credits and 32.49 Colab compute units in total. In one Mandarin workflow, each eight-second clip took 24 credits to generate at 720p and about two compute units to process."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "点 Flow 右上角的头像，记下剩余积分。打开积分活动页，核对下一次刷新日期和最近一次同类任务的扣点。",
+            "en": "Click your profile picture in Flow and note the remaining credits. Open the activity page to check the next refresh date and the charge for your last comparable job."
+          },
+          "link": {
+            "href": "https://one.google.com/ai/activity",
+            "label": {
+              "zh": "查看积分记录",
+              "en": "Check credit activity"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "打开 Flow 输入框里的「设置」，核对模型、时长、分辨率和生成数量。以 Omni Flash 1.2 为例，生成一条 8 秒的 720p 视频，每秒 3 点，共 24 点。如果选了两版，就按 48 点算。",
+            "en": "Open Settings in the Flow prompt box. Check the model, duration, resolution and number of outputs. With Omni Flash 1.2, one eight-second 720p clip costs three credits per second, or 24 credits. Two versions cost 48."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.google.com/flow/answer/16526234?hl=zh-Hans",
+              "en": "https://support.google.com/flow/answer/16526234?hl=en"
+            },
+            "label": {
+              "zh": "核对 Flow 计费表",
+              "en": "Check Flow credit rates"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "用同一账号打开 Colab 笔记本，在「连接」旁的菜单选「查看资源」，记下剩余计算单元。用自己的素材试做一段，比较处理前后的余额。显卡和运行时间不同，每段用量也会变。",
+            "en": "Open a Colab notebook with the same account. Choose View resources from the menu next to Connect and note the remaining compute units. Process one sample clip and compare the balances before and after. The GPU and runtime affect how many units each clip takes."
+          },
+          "link": {
+            "href": "https://colab.research.google.com/",
+            "label": {
+              "zh": "打开 Colab",
+              "en": "Open Colab"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "假设还剩 1,000 点积分和 200 个计算单元，每段只生成一版。按作者的用量，1,000 除以 24，够做 41 段完整视频。200 除以 2，约够处理 100 段。这批最多先安排 41 段，预计要重做几个镜头，就相应少排几段。",
+            "en": "For example, suppose you have 1,000 credits and 200 compute units left. At the author’s rates and one version per clip, Flow covers 41 clips and Colab covers about 100. Plan for up to 41 clips and reserve some credits for retakes."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "google-ai-family-storage-sharing",
+      "source": "https://x.com/i/article/2128802375284703232",
+      "sourceAuthor": "@AdrianPunk115",
+      "sourceTitle": "最全面！Google AI 生态榨干指南（附生态协同实操场景）",
+      "sourcePublishedAt": "2026-12-04T10:56:09Z",
+      "publishedAt": "2026-12-17T08:41:59Z",
+      "modifiedAt": "2026-12-17T08:41:59Z",
+      "heading": {
+        "zh": "加入 Google AI 家庭组后，为什么共享存储用量还是 0？",
+        "en": "Why does shared storage still show zero after joining a Google AI family group?"
+      },
+      "summary": {
+        "zh": "先确认购买套餐的家人已经打开 Google One 共享。开关已打开，用量却是 0，可能是因为你自己的存储空间还没用完。",
+        "en": "First check whether the plan manager has enabled Google One sharing. If sharing is on and a member still shows zero usage, they may have space left in their personal storage."
+      },
+      "experience": {
+        "zh": "原文作者 @AdrianPunk115 先买了年付的 Google AI Pro，后来又开了 Ultra。对照两档套餐时，作者列出了 Google One 的家庭共享开关位置，并提醒读者，套餐里的云盘容量由全家共用，个人文件默认只有自己能看。",
+        "en": "After buying an annual Google AI Pro plan and later subscribing to Ultra, @AdrianPunk115 compared the two plans and pointed out where to enable family sharing in Google One. The family shares the storage allowance, while personal files stay private unless their owner shares them."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "让家人用收到邀请的个人 Google 账号打开家庭组页面，确认自己已经在成员名单里。若还有待接受的邀请，先核对邀请人和账号，再接受邀请。",
+            "en": "Ask the family member to open the family page with the personal Google Account that received the invitation. Check whether that account is on the member list. If the invitation is pending, confirm the sender and account before accepting."
+          },
+          "link": {
+            "href": "https://myaccount.google.com/family/details",
+            "label": {
+              "zh": "查看家庭组成员",
+              "en": "Check family members"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "由购买套餐的方案管理员在电脑上打开 Google One 设置，找到「管理家庭设置」，确认「与家人共享 Google One」已打开。",
+            "en": "Have the plan manager who purchased the subscription open Google One settings on a computer. Under Manage family settings, check that Share Google One with family is on."
+          },
+          "link": {
+            "href": "https://one.google.com/settings",
+            "label": {
+              "zh": "打开 Google One 设置",
+              "en": "Open Google One settings"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "在 Google One 左侧点「存储空间」，展开「家庭存储空间」，按成员查看已占用的共享容量。家人的照片、邮件和文件内容不会随用量一起显示。",
+            "en": "Select Storage in the Google One sidebar and expand Family storage. Check the shared space used by each member. This view shows usage without exposing their photos, emails or files."
+          },
+          "link": {
+            "href": "https://one.google.com/storage",
+            "label": {
+              "zh": "查看存储空间",
+              "en": "Review storage usage"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "如果该成员用量为 0，让对方在自己的账号下查个人剩余空间。文件会先占用个人空间，用完后才占用家庭空间。只要名单和开关都正确，个人空间还有余量时就不用退组重加。",
+            "en": "If a member shows zero, ask them to check their own remaining personal storage. Files use that space first and draw on family storage once it fills up. If membership and sharing are correct and personal storage remains, there is no need to leave and rejoin."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.google.com/googleone/answer/9004015?hl=zh-Hans",
+              "en": "https://support.google.com/googleone/answer/9004015?hl=en"
+            },
+            "label": {
+              "zh": "查看个人和家庭空间的使用顺序",
+              "en": "See how personal and family storage work"
+            }
+          }
+        }
+      ]
+    },
+    {
       "slug": "google-ai-pro-colab-a100-503",
       "source": "https://x.com/i/article/2125285610793684992",
       "sourceAuthor": "@Rakel076",
@@ -3024,6 +3173,8 @@
     }
   ],
   "vendors": {
+    "google-ai-pro-flow-colab-clip-budget": ["antigravity"],
+    "google-ai-family-storage-sharing": ["antigravity"],
     "google-ai-pro-colab-a100-503": ["antigravity"],
     "codex-plus-capacity-error-support": ["codex"],
     "codex-weekly-limit-recover-local-images": ["codex"],
@@ -3075,6 +3226,16 @@
     "android-subscriptions-google-play": ["claude", "codex"]
   },
   "next": {
+    "google-ai-pro-flow-colab-clip-budget": [
+      "google-ai-pro-flow-daily-monthly-credit-refresh",
+      "google-ai-colab-reconcile-delayed-compute-units",
+      "google-ai-colab-check-units-stop-session"
+    ],
+    "google-ai-family-storage-sharing": [
+      "google-ai-ultra-deleted-family-group-switch-limit",
+      "google-ai-takeout-mail-drive",
+      "gemini-takeout-chats-and-gems"
+    ],
     "google-ai-pro-colab-a100-503": [
       "google-ai-colab-cli-invalid-grant",
       "google-ai-colab-compare-gpu-compute-units",
