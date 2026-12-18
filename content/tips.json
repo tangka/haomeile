@@ -1,6 +1,225 @@
 {
   "articles": [
     {
+      "slug": "chatgpt-plus-apple-gift-card-balance",
+      "source": "https://x.com/i/article/2133817319340048385",
+      "sourceAuthor": "@430Yang",
+      "sourceTitle": "我成功购买了苹果礼品卡，分享一下实操经验（12月18日）",
+      "sourcePublishedAt": "2026-12-18T07:16:01Z",
+      "publishedAt": "2026-12-18T08:36:18Z",
+      "modifiedAt": "2026-12-18T08:36:18Z",
+      "heading": {
+        "zh": "用 Apple 余额续费 ChatGPT Plus，怎么确认礼品卡已到账？",
+        "en": "How to check your first Apple Gift Card before a ChatGPT Plus renewal"
+      },
+      "summary": {
+        "zh": "先确认 Plus 由 Apple 扣款，再看 App Store 里的余额增加了多少。收到礼品卡、兑换到账和 Plus 续费成功，分别有记录可查。",
+        "en": "First check that Apple bills your Plus subscription. Then compare the App Store balance before and after redemption. Gift card delivery, the balance increase and the Plus renewal each have a separate confirmation."
+      },
+      "experience": {
+        "zh": "原文作者 @430Yang 为 ChatGPT Plus 准备续费，先在苹果官网买了 25 美元的电子礼品卡。作者填写了办卡时登记的真实账单地址，收到邮件后在 iPhone 上兑换，确认余额到账才买第二张。原文没有提到这笔余额后续的扣款情况。",
+        "en": "To prepare for a ChatGPT Plus renewal, @430Yang bought a $25 digital gift card from Apple using the billing address on file with the card issuer. The author redeemed it on an iPhone and checked the balance before buying a second card. The post confirms redemption and does not report a subsequent Plus renewal charge."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "在 iPhone 的「设置」里点姓名，打开「订阅」，找 ChatGPT，核对套餐和下次续费日。找不到时，先从上次的收据确认由谁扣款。网页或 Google Play 订阅无法使用 Apple 余额续费。",
+            "en": "On your iPhone, open Settings, tap your name and choose Subscriptions. Find ChatGPT and check the plan and next renewal date. If it is missing, check the last receipt to see who billed you. Apple credit cannot renew a web or Google Play subscription."
+          },
+          "link": {
+            "href": {
+              "zh": "https://help.openai.com/zh-hans-cn/articles/20001043-how-do-i-avoid-being-charged-twice-if-i-subscribe-to-chatgpt-on-ios-android-and-the-web",
+              "en": "https://help.openai.com/en/articles/20001043-how-do-i-avoid-being-charged-twice-if-i-subscribe-to-chatgpt-on-ios-android-and-the-web"
+            },
+            "label": {
+              "zh": "核对 ChatGPT 扣款渠道",
+              "en": "Check who bills you for ChatGPT"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "在 App Store 点头像，记下当前 Apple 账户和余额。确认当地支持 ChatGPT，礼品卡的销售地区也与账户和使用地区相符。若通过 Apple 官网购买电子卡，选邮件送达，核对收件邮箱和面额，按发卡行登记的资料填写账单地址。",
+            "en": "Tap your App Store profile and note your Apple Account and current balance. Check that ChatGPT is available where you live and that the gift card matches your account and purchase region. For a digital card from Apple, choose email delivery, confirm the recipient and amount, and use the billing address registered with your card issuer."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.apple.com/zh-cn/108285",
+              "en": "https://support.apple.com/en-us/108285"
+            },
+            "label": {
+              "zh": "核对礼品卡地区要求",
+              "en": "Check gift card region requirements"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "收到电子卡后，在 App Store 点头像，选「兑换代码」，手动输入兑换码。回到头像页，查看姓名下方的金额。比如原来有 5 美元，兑换 25 美元后，期间没有其他扣款，余额应为 30 美元。金额没变时，先核对账号和兑换提示，再决定是否继续购买。",
+            "en": "Once the card arrives, tap your App Store profile, choose Redeem Gift Card or Code and enter the code manually. Return to your profile and look under your name. For example, a $5 balance should become $30 after a $25 redemption if no other charges went through. If the amount has not changed, check the account and redemption message before buying more."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.apple.com/zh-cn/119902",
+              "en": "https://support.apple.com/en-us/119902"
+            },
+            "label": {
+              "zh": "查看 Apple 账户余额",
+              "en": "Check your Apple Account balance"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "到续费日，再查 Apple 购买记录中的 ChatGPT 订单和 ChatGPT 设置里的套餐。如果 Apple 提示需要其他付款方式，先处理付款提示，避免在网页重复开通。",
+            "en": "On the renewal date, check the ChatGPT order in your Apple purchase history and the plan shown in ChatGPT settings. If Apple requests another payment method, resolve that prompt before considering a separate web subscription."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.apple.com/zh-cn/118212",
+              "en": "https://support.apple.com/en-us/118212"
+            },
+            "label": {
+              "zh": "查看 Apple 购买记录",
+              "en": "Check Apple purchase history"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "claude-pro-apple-gift-card-email",
+      "source": "https://x.com/i/article/2133131309409280000",
+      "sourceAuthor": "@nic0203",
+      "sourceTitle": "国内信用卡在亚马逊买Apple礼品卡：被风控、卡码打不开，一周后25刀到账",
+      "sourcePublishedAt": "2026-12-16T13:34:29Z",
+      "publishedAt": "2026-12-18T08:36:18Z",
+      "modifiedAt": "2026-12-18T08:36:18Z",
+      "heading": {
+        "zh": "给 Claude Pro 续费，Apple 礼品卡邮件提示无法加载怎么办？",
+        "en": "What to check if an Apple gift card email won’t load before a Claude Pro renewal"
+      },
+      "summary": {
+        "zh": "先查原订单，再按下单日期搜索收件箱。同一笔订单可能还有另一封发卡邮件。找到兑换码后，在管理 Claude 订阅的 Apple 账户里兑换。",
+        "en": "Check the original order, then search your inbox by the order date. There may be another delivery message for the same purchase. Redeem the code on the Apple Account that manages your Claude subscription."
+      },
+      "experience": {
+        "zh": "原文作者 @nic0203 在亚马逊买了一张 25 美元的 Apple 电子礼品卡，准备用来续费 Claude Pro。第一封邮件的链接提示「Unable to load gift card」。作者几天后才发现，下单当天还有另一封邮件，两封只差 8 分钟。作者用第二封里的信息在电脑上完成兑换，Apple 账户余额显示 25 美元。发文时还没到续费日。",
+        "en": "While preparing to renew Claude Pro, @nic0203 bought a $25 Apple Gift Card from Amazon. The first email led to an “Unable to load gift card” error. Days later the author found another email sent eight minutes after the first on the day of purchase. They used it to redeem the card on a computer and saw a $25 Apple balance. The renewal date was still ahead."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "先打开 iPhone 的「设置 → 姓名 → 订阅」，确认这里有 Claude Pro。若原订单来自 Claude 官网，回到 Claude 的「设置 → 账单」管理付款，Apple 余额不能用来支付这笔网页订单。",
+            "en": "On your iPhone, open Settings, tap your name and look for Claude Pro under Subscriptions. If the receipt came from the Claude website, manage payment in Claude under Settings > Billing. Apple credit cannot pay that web invoice."
+          },
+          "link": {
+            "href": "https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs",
+            "label": {
+              "zh": "核对 Claude 付款渠道",
+              "en": "Check Claude billing options"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "从购买平台的订单页核对卡的类型、面额、收件邮箱和发货状态。用下单日期和「Apple Gift Card」搜索所有邮件，包括垃圾邮件。若订单已发货却一直打不开，直接从原订单联系商家核实，先别重复下单。",
+            "en": "Check the card type, amount, delivery address and status on the seller’s order page. Search all mail, including spam, for “Apple Gift Card” and the order date. If delivery is marked complete but you still cannot access the card, contact the seller through the original order before placing another one."
+          }
+        },
+        {
+          "text": {
+            "zh": "拿到兑换码后，核对卡和 Apple 账户的国家或地区是否一致。在 Mac 上打开 App Store，点边栏里的姓名，再点「兑换代码」，选手动输入。兑换码只在 Apple 的兑换界面输入。",
+            "en": "Once you have the code, check that the card and Apple Account have the same country or region. On a Mac, open the App Store, click your name in the sidebar and select Redeem Gift Card. Choose manual entry and enter the code only on Apple’s redemption screen."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.apple.com/zh-cn/118242",
+              "en": "https://support.apple.com/en-us/118242"
+            },
+            "label": {
+              "zh": "在 Mac 上兑换礼品卡",
+              "en": "Redeem a gift card on Mac"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "回到 App Store 看姓名下方的余额。若提示已兑换但金额没变，退出 App Store 后用原账户重新登录，再查余额。等续费日到了，另查 Claude 的 Apple 订阅记录。",
+            "en": "Look under your name in the App Store for the updated balance. If the code is marked as redeemed but the balance has not changed, sign out of the App Store and sign back in with the same account. Check the Claude subscription separately on the renewal date."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.apple.com/zh-cn/108285",
+              "en": "https://support.apple.com/en-us/108285"
+            },
+            "label": {
+              "zh": "排查无法兑换或已兑换提示",
+              "en": "Troubleshoot redemption errors"
+            }
+          }
+        }
+      ],
+      "hideSourceTitle": true
+    },
+    {
+      "slug": "chatgpt-skydive-stop-shared-usage",
+      "source": "https://x.com/i/article/2133121670244073472",
+      "sourceAuthor": "@AI_Jasonyu",
+      "sourceTitle": "ChatGPT 能直接操作 Mac 了！Skydive 保姆级上手教程",
+      "sourcePublishedAt": "2026-12-16T08:52:51Z",
+      "publishedAt": "2026-12-18T08:36:18Z",
+      "modifiedAt": "2026-12-18T08:36:18Z",
+      "heading": {
+        "zh": "Mac 上点了「×」，为什么 Skydive 还在消耗 Codex 额度？",
+        "en": "Why does Skydive keep using your Codex allowance after you minimize it on Mac?"
+      },
+      "summary": {
+        "zh": "Skydive 与 Codex、ChatGPT Work 共用套餐额度。点「×」只会收起窗口。只要麦克风还在后台监听，即使没说话也会消耗额度。",
+        "en": "Skydive shares your plan allowance with Codex and ChatGPT Work. Clicking X minimizes the window. If the microphone keeps listening in the background, even silence counts toward usage."
+      },
+      "experience": {
+        "zh": "原文作者 @AI_Jasonyu 在 Mac 上用筛选已上传文件的例子演示了 Skydive 的操作。作者提醒，任务结束后要单独检查麦克风，还要留意画面有没有出现「Using credits」。",
+        "en": "In a Mac walkthrough, @AI_Jasonyu used the example of filtering uploaded files to explain Skydive’s controls. The author recommends checking the microphone separately when a task ends and watching for the “Using credits” message."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "只想暂停语音时，展开 Skydive 输入框，点麦克风图标，确认已静音。接下来可以打字，正在执行的任务仍会继续。",
+            "en": "To pause listening, expand the Skydive input field, click the microphone icon and check that it is muted. You can still type, and a running task can continue."
+          }
+        },
+        {
+          "text": {
+            "zh": "要结束当前任务，点「Stop」。也可以在一秒内连按两次 Esc。输入框里光标闪烁时，直接点「Stop」，避免 Esc 清掉草稿。停下后再看一眼麦克风。",
+            "en": "Select Stop to end the current task. You can also press Esc twice within one second. If the cursor is blinking in the text field, use Stop so Esc does not clear the draft. Check the microphone after stopping."
+          }
+        },
+        {
+          "text": {
+            "zh": "如果屏幕提示「Using credits」，任务已经在使用点数。打算停在套餐额度内时，看到额度用完的提示就点「Stop」，别等任务自行结束。",
+            "en": "“Using credits” means the task is drawing on credits. To stay within your included allowance, select Stop when the limit warning appears instead of waiting for the task to end on its own."
+          }
+        },
+        {
+          "text": {
+            "zh": "这次用完了，在 Mac 程序坞里右键点 Skydive 图标，选「Quit」彻底退出。下次只打算打字时，可以保持麦克风静音。",
+            "en": "When finished, right-click the Skydive icon in the Mac Dock and choose Quit to close it completely. Leave the microphone muted next time if you only plan to type."
+          },
+          "link": {
+            "href": {
+              "zh": "https://help.openai.com/zh-hans-cn/articles/20001745-using-skydive-on-your-mac",
+              "en": "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac"
+            },
+            "label": {
+              "zh": "查看 Skydive 用量和退出说明",
+              "en": "Check Skydive usage and exit controls"
+            }
+          }
+        }
+      ]
+    },
+    {
       "slug": "google-ai-pro-flow-colab-clip-budget",
       "source": "https://x.com/i/article/2132100686636883969",
       "sourceAuthor": "@leaf_sanren",
@@ -3173,6 +3392,9 @@
     }
   ],
   "vendors": {
+    "chatgpt-plus-apple-gift-card-balance": ["codex"],
+    "claude-pro-apple-gift-card-email": ["claude"],
+    "chatgpt-skydive-stop-shared-usage": ["codex"],
     "google-ai-pro-flow-colab-clip-budget": ["antigravity"],
     "google-ai-family-storage-sharing": ["antigravity"],
     "google-ai-pro-colab-a100-503": ["antigravity"],
@@ -3226,6 +3448,21 @@
     "android-subscriptions-google-play": ["claude", "codex"]
   },
   "next": {
+    "chatgpt-plus-apple-gift-card-balance": [
+      "chatgpt-plus-iphone-subscription",
+      "apple-in-app-purchase-review",
+      "chatgpt-apple-sign-in-find-missing-chats"
+    ],
+    "claude-pro-apple-gift-card-email": [
+      "claude-pro-apple-receipt-refund",
+      "claude-pro-iphone-apple-sign-in",
+      "apple-in-app-purchase-review"
+    ],
+    "chatgpt-skydive-stop-shared-usage": [
+      "codex-plus-check-reasoning-effort-usage",
+      "codex-weekly-limit-recover-local-images",
+      "codex-plus-capacity-error-support"
+    ],
     "google-ai-pro-flow-colab-clip-budget": [
       "google-ai-pro-flow-daily-monthly-credit-refresh",
       "google-ai-colab-reconcile-delayed-compute-units",
