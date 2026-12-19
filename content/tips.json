@@ -1,6 +1,193 @@
 {
   "articles": [
     {
+      "slug": "gemini-video-check-five-hour-usage",
+      "source": "https://x.com/i/article/2133888745602461696",
+      "sourceAuthor": "@xiaomovps",
+      "sourceTitle": "谷歌 Gemini 零基础教程：一分钟教你怎么把谷歌会员榨干",
+      "sourcePublishedAt": "2026-12-18T11:36:33Z",
+      "publishedAt": "2026-12-19T08:41:35Z",
+      "modifiedAt": "2026-12-19T08:41:35Z",
+      "heading": {
+        "zh": "Gemini 生成一条视频，用掉了多少 5 小时额度？",
+        "en": "How much of your five-hour Gemini limit did one video use?"
+      },
+      "summary": {
+        "zh": "在同一个 5 小时窗口里，比较生成前后的「当前用量」。准备做竖屏视频时，先选好画面方向，免得多花一次额度重做。",
+        "en": "Compare the usage meter before and after one generation within the same five-hour window. If you want a portrait video, set the orientation first to avoid spending quota on a second attempt."
+      },
+      "experience": {
+        "zh": "原文作者 @xiaomovps 在 12 月初用 Google AI Pro 生成了一条视频，消耗了约一半的 5 小时额度。后来用 Ultra 做另一条视频时，作者在提示词里写了竖屏，却忘了改界面里的方向，拿到的仍是横屏视频。",
+        "en": "In early December, @xiaomovps used about half of a five-hour Google AI Pro allowance on one video. On a later attempt with Ultra, the author requested a portrait clip in the prompt but left the orientation control unchanged and got a landscape video."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "用订阅 Google AI 的个人账号打开 Gemini 网页，在左下角点「设置 → 用量限额」。记下「当前用量」和刷新时间，再看「每周限额」还剩多少。若马上就要刷新，可以等刷新后再测。",
+            "en": "Sign in to Gemini on the web with your personal Google AI account. At the bottom left, open Settings → Usage Limits. Note the current usage and reset time, then check the weekly limit. If a reset is imminent, wait for it before measuring."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.google.com/gemini/answer/16275805?hl=zh-Hans",
+              "en": "https://support.google.com/gemini/answer/16275805?hl=en"
+            },
+            "label": {
+              "zh": "查看 Gemini 用量限额",
+              "en": "Check Gemini usage limits"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "点「视频」，先选时长和宽高比。只输入文字时默认是横屏，上传参考图或视频时会沿用素材比例。需要竖屏就先核对画面方向，再提交一次。",
+            "en": "Open Videos and check the length and aspect ratio. Text prompts default to landscape. An uploaded reference image or video sets the aspect ratio to match the file. For a vertical clip, check the orientation before submitting one request."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.google.com/gemini/answer/16126339?hl=zh-Hans",
+              "en": "https://support.google.com/gemini/answer/16126339?hl=en"
+            },
+            "label": {
+              "zh": "核对视频比例和时长",
+              "en": "Check video aspect ratio and length"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "生成后回到「用量限额」。假设当前用量从 12% 升到 32%，期间没有刷新，也没有运行其他任务，这条视频就用了约 20 个百分点。若跨过了刷新时间，或同时在手机上用了 Gemini，等下一次单独生成时再测。",
+            "en": "Return to Usage Limits after generation. For example, a rise from 12% to 32% means the video used about 20 percentage points of the allowance if there was no reset or other activity. If the limit reset or you also used Gemini on your phone, measure again the next time you generate a clip on its own."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "gemini-mac-personal-account-computer-use",
+      "source": "https://x.com/i/article/2133824668658450432",
+      "sourceAuthor": "@cheery9998",
+      "sourceTitle": "Gemini Skydive 他来了！他来了！（附实操截图完整版不跳步骤版）",
+      "sourcePublishedAt": "2026-12-18T07:38:44Z",
+      "publishedAt": "2026-12-19T08:41:35Z",
+      "modifiedAt": "2026-12-19T08:41:35Z",
+      "heading": {
+        "zh": "Mac 上找不到 Gemini 的 Computer use，需要升级订阅吗？",
+        "en": "Do you need to upgrade if Computer use is missing in Gemini for Mac?"
+      },
+      "summary": {
+        "zh": "Google 目前列出的条件是年满 18 岁、登录个人 Google 账号、在支持的地区使用英文版 Gemini。付费订阅没有列为前提。先核对账号和语言，再决定给哪些应用授权。",
+        "en": "Google lists the following requirements for computer use on Mac. You need to be at least 18, use a personal Google Account and run Gemini in English in a supported country. A paid plan is not listed as a requirement."
+      },
+      "experience": {
+        "zh": "原文作者 @cheery9998 最初在 Mac 版 Gemini 的设置里找不到 Computer use。单独把 Gemini 改成英语并重启后，入口出现了，开关却还点不动。作者按提示授权，用「日历」做测试，最后在日历里看到了新增的日程。",
+        "en": "At first, @cheery9998 could not find Computer use in Gemini settings on a Mac. Switching just Gemini to English and restarting made the option appear, but the switch was still unavailable. The author granted the requested permissions, tested Calendar and confirmed the new event appeared."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "确认 Gemini 登录的是个人 Google 账号。Google 目前列出的开放地区有澳大利亚、加拿大、印度、日本、韩国和美国。工作或学校账号不适用，改应用语言也不会改变账号资格。",
+            "en": "Check that Gemini is signed in to a personal Google Account. Google currently lists Australia, Canada, India, Japan, Korea and the United States. Work and school accounts are ineligible. Changing the app language does not change account eligibility."
+          },
+          "link": {
+            "href": "https://support.google.com/gemini/answer/18956635?hl=en",
+            "label": {
+              "zh": "查看 Google 的账号和地区要求",
+              "en": "Check Google’s account and location requirements"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "符合条件时，打开 Mac「系统设置 → 通用 → 语言与地区」。在「应用程序」下点加号，选 Gemini 和 English，点「添加」。退出并重新打开 Gemini，系统和其他应用仍可保留中文。",
+            "en": "If eligible, open System Settings → General → Language & Region on your Mac. Under Applications, click the plus button, choose Gemini and English, then click Add. Quit and reopen Gemini. Other apps and macOS can keep their current language."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.apple.com/zh-cn/guide/mac-help/mh26684/mac",
+              "en": "https://support.apple.com/guide/mac-help/change-the-system-language-mh26684/mac"
+            },
+            "label": {
+              "zh": "只更改单个应用的语言",
+              "en": "Change the language of one app"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "在 Gemini 菜单打开 Settings → Computer use。若开关仍不可用，先看页面列出的系统权限。确认愿意授予所需权限后，再打开 Allow Gemini to work with your Mac。在 Task 里选 @Computer use，用一条不含私人信息的日程测试。",
+            "en": "In the Gemini menu, open Settings → Computer use. If the switch is unavailable, review the system permissions listed there. If you agree to grant them, turn on Allow Gemini to work with your Mac. In Task, select @Computer use and try a calendar event with no personal details."
+          }
+        },
+        {
+          "text": {
+            "zh": "只想试一次，在应用授权提示中选 Allow once。之前选过 Always allow 的应用会列在 Computer use → Allowed apps 下。把指针放到应用名称上，点 Remove，就能取消这项长期授权。",
+            "en": "For a one-time test, choose Allow once at the app prompt. If you previously chose Always allow, find the app under Computer use → Allowed apps. Hover over its name and click Remove to revoke that standing permission."
+          },
+          "link": {
+            "href": "https://support.google.com/gemini/answer/18956635?hl=en",
+            "label": {
+              "zh": "管理 Gemini 可操作的应用",
+              "en": "Manage apps Gemini can use"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "antigravity-model-group-weekly-usage",
+      "source": "https://x.com/i/article/2126931906964922369",
+      "sourceAuthor": "@RealYDT",
+      "sourceTitle": "Antigravity 40 次实测教程：内置 Claude 6 次掉 13% 周限额，Neon 降档省 67% 输出（附迁移清单）",
+      "sourcePublishedAt": "2026-11-29T06:59:53Z",
+      "publishedAt": "2026-12-19T08:41:35Z",
+      "modifiedAt": "2026-12-19T08:41:35Z",
+      "heading": {
+        "zh": "Antigravity 的 5 小时额度刷新了，为什么换个模型还会受限？",
+        "en": "Why can another Antigravity model still be limited after a five-hour reset?"
+      },
+      "summary": {
+        "zh": "同一组模型共用 5 小时额度和每周额度。先看要用的模型分在哪一组，再看两项各剩多少。如果每周额度已经用完，只刷新 5 小时额度也不会补回周额度。",
+        "en": "Models in the same group share both five-hour and weekly limits. Find the group for the model you want and check both balances. A weekly cap can still limit requests after the shorter window resets."
+      },
+      "experience": {
+        "zh": "原文作者 @RealYDT 用同一个 Google AI Ultra 账号在 Antigravity 里做了 40 次测试。其中 6 次用内置 Claude 跑较难的任务，Claude/GPT 组的 5 小时剩余额度从 100% 降到 74%，每周剩余额度从 100% 降到 87%。作者还记录到，测试期间 Gemini 组的 5 小时额度已刷新过一次。",
+        "en": "Using one Google AI Ultra account, @RealYDT ran 40 tests in Antigravity. After six harder tasks with built-in Claude models, the Claude/GPT group had 74% of its five-hour quota and 87% of its weekly quota left, both down from 100%. The author also recorded a five-hour reset for the Gemini group during the tests."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "在 Antigravity 命令行会话里输入 /usage，找到目标模型所在的组。分别查看 5 小时和每周两行的剩余量及刷新时间。用的是 1.5.22 或更高版本，也可以直接在终端运行 agy usage。",
+            "en": "Enter /usage in an Antigravity CLI session and find the group containing your model. Read the remaining amount and reset time on both the five-hour and weekly rows. With CLI version 1.5.22 or later, you can also run agy usage directly in the terminal."
+          },
+          "link": {
+            "href": "https://antigravity.google/docs/cli/commands/usage/",
+            "label": {
+              "zh": "查看模型组与额度",
+              "en": "Read quotas by model group"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "如果每周剩余量是 0，记下每周那一行的刷新时间。如果只有 5 小时额度用完了，就看这一项的刷新时间。换成同一组里的另一个模型，仍会用这一组的额度。",
+            "en": "If the weekly balance is zero, note the weekly reset time. If only the five-hour allowance has run out, check the shorter window instead. Another model in the same group draws on the same limits."
+          },
+          "link": {
+            "href": "https://antigravity.google/docs/plans/",
+            "label": {
+              "zh": "核对套餐限额与刷新规则",
+              "en": "Check plan limits and refresh rules"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "想估算某批任务的消耗，在运行前后各查一次 /usage，只比较同组、同一计时周期的数字。以作者的记录为例，周额度少了 13 个百分点。这六次测试用的都是难题，其他任务的消耗要另算。",
+            "en": "To estimate what a batch used, check /usage before and after. Compare the same model group over a period with no reset. In the author’s example, the weekly balance fell by 13 percentage points. All six tests used demanding tasks. Measure other workloads separately."
+          }
+        }
+      ]
+    },
+    {
       "slug": "chatgpt-plus-apple-gift-card-balance",
       "source": "https://x.com/i/article/2133817319340048385",
       "sourceAuthor": "@430Yang",
@@ -3392,6 +3579,9 @@
     }
   ],
   "vendors": {
+    "gemini-video-check-five-hour-usage": ["antigravity"],
+    "gemini-mac-personal-account-computer-use": ["antigravity"],
+    "antigravity-model-group-weekly-usage": ["antigravity"],
     "chatgpt-plus-apple-gift-card-balance": ["codex"],
     "claude-pro-apple-gift-card-email": ["claude"],
     "chatgpt-skydive-stop-shared-usage": ["codex"],
@@ -3448,6 +3638,21 @@
     "android-subscriptions-google-play": ["claude", "codex"]
   },
   "next": {
+    "gemini-video-check-five-hour-usage": [
+      "google-ai-pro-gemini-antigravity-usage",
+      "google-ai-pro-flow-colab-clip-budget",
+      "google-ai-pro-flow-daily-monthly-credit-refresh"
+    ],
+    "gemini-mac-personal-account-computer-use": [
+      "google-ai-pro-gemini-antigravity-usage",
+      "gemini-takeout-chats-and-gems",
+      "chatgpt-skydive-stop-shared-usage"
+    ],
+    "antigravity-model-group-weekly-usage": [
+      "antigravity-disable-ai-credit-overages",
+      "google-ai-pro-gemini-antigravity-usage",
+      "antigravity-paid-plan-starter-quota"
+    ],
     "chatgpt-plus-apple-gift-card-balance": [
       "chatgpt-plus-iphone-subscription",
       "apple-in-app-purchase-review",
