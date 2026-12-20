@@ -1,6 +1,148 @@
 {
   "articles": [
     {
+      "slug": "google-ai-cloud-billing-refund",
+      "source": "https://x.com/i/article/2134288215440035840",
+      "sourceAuthor": "@voidJan",
+      "sourceTitle": "Google AI 每月 $10~$100 赠金零花钱实操：避开 $5 预充与 GCP $300 新规坑",
+      "sourcePublishedAt": "2026-12-19T14:24:44Z",
+      "publishedAt": "2026-12-20T08:36:47Z",
+      "modifiedAt": "2026-12-20T08:36:47Z",
+      "heading": {
+        "zh": "Google AI Ultra 用户在云账单里看到 −30 美元，能退回银行卡吗？",
+        "en": "Can you get a $30 credit on your Google Cloud bill refunded to your card?"
+      },
+      "summary": {
+        "zh": "先查这笔钱的来源。后付费账户里多付的钱可以查可退金额，订阅赠金不能折现，AI Studio 的预付余额另有规则。",
+        "en": "Check the source of the credit first. An overpayment on a Postpay account may qualify for a refund. Promotional credits have no cash value, and AI Studio has separate rules for prepaid balances."
+      },
+      "experience": {
+        "zh": "原文作者 @voidJan 用 Google AI Ultra 20x 账号领取了 100 美元开发者赠金。核对账单时，作者在后付费账户里看到了手动付款留下的 −30 美元余额。点开「申请退款」，弹窗显示可退 30 美元，退回原付款方式。原文没有提到退款是否到账。",
+        "en": "After claiming $100 in developer credits with Google AI Ultra 20x, @voidJan checked a separate balance of −$30 from a manual payment on the Postpay account. The refund dialog showed $30 eligible for return to the original payment method. The article does not report whether the money arrived."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "在 Google Cloud 控制台打开「How you pay」，选中收到这笔款的结算账号。找到 Postpay，核对手动付款记录、未用余额和是否仍有欠款。刚付的钱要等入账后再查。",
+            "en": "Open How you pay in the Google Cloud console and select the billing account that received your payment. Under Postpay, check the manual payment, unused balance and any outstanding amount due. If the payment is recent, wait for it to clear."
+          },
+          "link": {
+            "href": "https://console.cloud.google.com/billing/payment",
+            "label": {
+              "zh": "查看结算账号的付款情况",
+              "en": "Open How you pay"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "如果是自己多付的钱，确认账号没有欠款后，用结算管理员账号点「Request a refund」。核对弹窗里的可退金额和原付款方式，确认无误再提交。Google AI 套餐赠送的开发者额度不能通过这里退到卡上。",
+            "en": "For an overpayment with no outstanding amount due, sign in as a Billing Administrator and click Request a refund. Check the eligible amount and original payment method before submitting. You cannot cash out the developer credits included with a Google AI plan."
+          },
+          "link": {
+            "href": "https://docs.cloud.google.com/billing/docs/how-to/resolve-issues?hl=en#request-refund",
+            "label": {
+              "zh": "核对 Google Cloud 退款条件",
+              "en": "Check Google Cloud refund eligibility"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "如果钱充进了 AI Studio 的 Prepay 账户，未用余额通常不能申请退款。有一种例外是符合条件的 Gemini API 账户从预付费升级到后付费，升级时会自动退回剩余预付金额。",
+            "en": "Unused AI Studio Prepay credits are generally nonrefundable. One exception applies when an eligible Gemini API account upgrades from Prepay to Postpay. The remaining prepaid balance is refunded automatically during that upgrade."
+          }
+        },
+        {
+          "text": {
+            "zh": "手动付款已经入账、仍看不到退款按钮，或原卡无法收款时，打开 Cloud Billing 支持页面，选择对应的结算账号，请客服核查。",
+            "en": "If a manual payment has cleared but the refund button is missing, or the original card cannot receive a refund, open Cloud Billing Support and select the affected billing account for help."
+          },
+          "link": {
+            "href": "https://docs.cloud.google.com/support/docs/get-billing-support",
+            "label": {
+              "zh": "联系 Cloud Billing 支持",
+              "en": "Contact Cloud Billing Support"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "google-ai-flow-retry-credit-history",
+      "source": "https://x.com/i/article/2133098668916199424",
+      "sourceAuthor": "@RealYDT",
+      "sourceTitle": "不用外包也不拼显卡：普通电脑 + Google Flow 一人跑通 3 分钟叙事动画（0 积分锁角色与防翻车清单）",
+      "sourcePublishedAt": "2026-12-16T07:19:54Z",
+      "publishedAt": "2026-12-20T08:36:47Z",
+      "modifiedAt": "2026-12-20T08:36:47Z",
+      "heading": {
+        "zh": "Flow 同一段视频又扣了一次积分，怎么查该不该退？",
+        "en": "Flow charged twice for one clip. Which credits should come back?"
+      },
+      "summary": {
+        "zh": "先区分生成失败和成片不满意。Flow 开始生成就会扣点。任务失败或触发安全过滤，积分会在一小时内退回。已经生成视频后再做一版，会另外扣点。",
+        "en": "Flow deducts credits when generation starts. If the job fails or hits a safety filter, the credits should return within an hour. Requesting another version of a completed clip is a separate generation."
+      },
+      "experience": {
+        "zh": "原文作者 @RealYDT 用 Google AI 付费账号做了 12 段视频，首轮花了 720 点。其中 5 段出现角色重复、画面穿帮等问题，重做又花了 300 点，合计 1,020 点。另有几处黑边和尾帧残影，作者下载后在本地剪掉了。",
+        "en": "Using a paid Google AI account, @RealYDT spent 720 credits on 12 clips. Five completed clips had problems such as duplicate characters. Generating those five again cost another 300 credits, bringing the total to 1,020. The author fixed other issues, including black borders and a ghosted final frame, in a local editor."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "用生成视频的 Google 账号打开积分活动记录，按时间找出两次扣点。回到 Flow 项目，查看第一次任务有没有生成可播放的视频，再核对第二次提交的时间。",
+            "en": "Open credit activity with the Google Account you used in Flow and locate both deductions by time. In your Flow project, check whether the first job produced a playable clip and when you submitted the second request."
+          },
+          "link": {
+            "href": "https://one.google.com/ai/activity",
+            "label": {
+              "zh": "查看积分活动记录",
+              "en": "Open credit activity"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "如果第一次显示生成失败，等一小时再核对余额和记录，两处的更新时间可能不同。仍缺少应退积分时，从 Flow 帮助页联系 Google One 支持。",
+            "en": "If the first job failed, check the balance and history again after an hour. They can update at different times. If the credits are still missing, follow the Google One support link in Flow Help."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.google.com/flow/answer/16353333?hl=zh-Hans",
+              "en": "https://support.google.com/flow/answer/16353333?hl=en"
+            },
+            "label": {
+              "zh": "查看生成失败后的退点规则",
+              "en": "Check the policy for failed generations"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "如果两次都生成了视频，按每次的模型、时长、分辨率和生成数量分别算。作者用 Omni Flash 1.2，每次生成一段 15 秒的 720p 视频。前 10 秒每秒 3 点，后 5 秒每秒 6 点，一段共 60 点。重做 5 段就是 300 点。",
+            "en": "If both jobs produced clips, check the model, duration, resolution and output count for each. The author generated one 15-second 720p clip at a time with Omni Flash 1.2. At 3 credits per second for the first 10 seconds and 6 per second for the last 5, each clip cost 60 credits. Five replacements cost 300."
+          },
+          "link": {
+            "href": {
+              "zh": "https://support.google.com/flow/answer/16526234?hl=zh-Hans",
+              "en": "https://support.google.com/flow/answer/16526234?hl=en"
+            },
+            "label": {
+              "zh": "核对各档视频的扣点标准",
+              "en": "Check video credit rates"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "如果只是画面边缘有黑边或最后几帧有残影，先下载试着裁剪。确实需要重新生成时，先在设置里确认这一次要扣多少点。",
+            "en": "For black borders or a few bad frames at the end, download the clip and try cropping or trimming it first. If you need a replacement, check the credit cost in settings before submitting."
+          }
+        }
+      ]
+    },
+    {
       "slug": "gemini-video-check-five-hour-usage",
       "source": "https://x.com/i/article/2133888745602461696",
       "sourceAuthor": "@xiaomovps",
@@ -3579,6 +3721,8 @@
     }
   ],
   "vendors": {
+    "google-ai-cloud-billing-refund": ["antigravity"],
+    "google-ai-flow-retry-credit-history": ["antigravity"],
     "gemini-video-check-five-hour-usage": ["antigravity"],
     "gemini-mac-personal-account-computer-use": ["antigravity"],
     "antigravity-model-group-weekly-usage": ["antigravity"],
@@ -3638,6 +3782,16 @@
     "android-subscriptions-google-play": ["claude", "codex"]
   },
   "next": {
+    "google-ai-cloud-billing-refund": [
+      "google-ai-claim-cloud-credits",
+      "google-ai-pro-change-credit-billing-account",
+      "google-payments-cloud-prepay-closed-account"
+    ],
+    "google-ai-flow-retry-credit-history": [
+      "google-ai-ultra-flow-two-generations-one-4k-upscale",
+      "google-ai-pro-flow-daily-monthly-credit-refresh",
+      "google-ai-pro-flow-colab-clip-budget"
+    ],
     "gemini-video-check-five-hour-usage": [
       "google-ai-pro-gemini-antigravity-usage",
       "google-ai-pro-flow-colab-clip-budget",
