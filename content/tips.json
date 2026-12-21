@@ -1,6 +1,139 @@
 {
   "articles": [
     {
+      "slug": "antigravity-select-plan-account-country",
+      "source": "https://x.com/i/article/2134881731752988672",
+      "sourceAuthor": "@peijiancc",
+      "sourceTitle": "IP 在新加坡，为什么 Antigravity 还提示地区不可用？",
+      "sourcePublishedAt": "2026-12-21T05:33:28Z",
+      "publishedAt": "2026-12-21T08:41:34Z",
+      "modifiedAt": "2026-12-21T08:41:34Z",
+      "heading": {
+        "zh": "Antigravity 卡在 Select plan，怎么查 Google 账号关联的地区？",
+        "en": "Antigravity stuck on Select plan? Check the country linked to your Google Account"
+      },
+      "summary": {
+        "zh": "浏览器已经完成授权，选套餐时却提示所在地区不可用。用刚才授权的账号打开 Google 服务条款，核对页面顶部的国家或地区。",
+        "en": "If Google sign-in succeeds but Antigravity reports a location error at plan selection, open the Google Terms of Service with the account you just used. Check the country or region at the top."
+      },
+      "experience": {
+        "zh": "原文作者 @peijiancc 在同一台电脑上打开 Google 服务条款。退出登录时页面显示新加坡，用 Antigravity 的账号登录后显示中国。作者向 Google 提交更正申请，收到关联地区已改为新加坡的确认邮件，重新登录后看到了新对话页面。",
+        "en": "On the same computer, @peijiancc saw Singapore on the Google Terms of Service page while signed out and China after signing in with the account used for Antigravity. The author requested a correction. After Google confirmed the change to Singapore by email, the author signed in again and reached the new conversation screen."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "在浏览器打开 Google 服务条款，点右上角头像，确认当前账号与登录 Antigravity 的个人账号一致。查看页首的「国家/地区版本」，记下登录后显示的地区。",
+            "en": "Open the Google Terms of Service in a browser. Use the profile icon to check that you are signed in with the same personal account you used in Antigravity. Note the country shown next to Country version."
+          },
+          "link": {
+            "href": {
+              "zh": "https://policies.google.com/terms?hl=zh-CN",
+              "en": "https://policies.google.com/terms?hl=en"
+            },
+            "label": {
+              "zh": "查看 Google 服务条款",
+              "en": "Open the Google Terms of Service"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "在 Antigravity 的可用地区列表中查找刚才记下的地区。浏览器退出登录时显示的地区，可能和账号关联的地区不同。",
+            "en": "Look for that country in Antigravity’s availability list. The country shown while signed out can differ from the one linked to your account."
+          },
+          "link": {
+            "href": "https://antigravity.google/docs/faq/#what-is-google-antigravitys-geographical-availability",
+            "label": {
+              "zh": "查看 Antigravity 支持的地区",
+              "en": "Check Antigravity availability"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "如果账号关联地区与实际居住地不符，用同一账号打开 Google 更正表单，按真实居住情况提交。收到更正确认后，先回到条款页核实，再重新登录 Antigravity。",
+            "en": "If the country on the account is incorrect, open Google’s request form with that account and provide your actual place of residence. Once Google confirms a correction, check the Terms page again and sign back in to Antigravity."
+          },
+          "link": {
+            "href": "https://policies.google.com/country-association-form",
+            "label": {
+              "zh": "申请更正关联地区",
+              "en": "Request a country correction"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "antigravity-phone-account-device-switch",
+      "source": "https://x.com/i/article/2132002609137606656",
+      "sourceAuthor": "@cheery9998",
+      "sourceTitle": "Antigravity 解锁新玩法：手机互联，多端实时同步！",
+      "sourcePublishedAt": "2026-12-13T06:50:11Z",
+      "publishedAt": "2026-12-21T08:41:34Z",
+      "modifiedAt": "2026-12-21T08:41:34Z",
+      "heading": {
+        "zh": "同一账号登录两台电脑，手机上怎么切换 Antigravity 会话？",
+        "en": "How to switch between two Antigravity computers on one Google Account"
+      },
+      "summary": {
+        "zh": "在手机上找不到电脑里的对话时，先核对登录的 Google 账号，再切到当时运行任务的那台电脑。",
+        "en": "After signing in on your phone, open the device list. To pick up a desktop task, choose the computer where you started it."
+      },
+      "experience": {
+        "zh": "原文作者 @cheery9998 在 iPhone 上给第一台电脑发了一条测试消息，看到电脑同步显示回复。切到第二台再发一条，第二台也收到了。电脑断网后，设备名前的绿点变灰，手机上就选不了这台电脑了。",
+        "en": "From an iPhone, @cheery9998 sent a test message and saw the reply on the first computer. After switching devices, the author sent another message and saw it on the second computer. When a computer went offline, its green dot turned gray and the author could no longer select it."
+      },
+      "steps": [
+        {
+          "text": {
+            "zh": "在两台自己的电脑上分别打开 Antigravity，进入 Settings → Application，开启 Enable Remote Control。把 Device Name 设成两个容易分辨的名字，如「书房」和「笔记本」。",
+            "en": "On each of your computers, open Antigravity and go to Settings → Application. Turn on Enable Remote Control. Set a distinct Device Name for each, such as Study and Laptop."
+          },
+          "link": {
+            "href": "https://antigravity.google/docs/remote-control/",
+            "label": {
+              "zh": "查看远程控制设置",
+              "en": "Open Remote Control instructions"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "用手机扫描自己电脑上显示的二维码，或在浏览器打开 Antigravity 网页版。用和电脑端相同的 Google 账号登录，在顶部设备菜单选中电脑名，打开原来的会话。",
+            "en": "Scan the QR code on your own computer with your phone, or open the Antigravity web app. Sign in with the same Google Account as on the desktop. Select the computer in the device menu at the top and open the conversation."
+          },
+          "link": {
+            "href": "https://antigravity.google.com/",
+            "label": {
+              "zh": "在浏览器打开 Antigravity",
+              "en": "Open Antigravity in a browser"
+            }
+          }
+        },
+        {
+          "text": {
+            "zh": "先发一句问候，确认目标电脑上也出现了回复。再从设备菜单切到另一台电脑试一次。用 iPhone 时，可以从浏览器的分享菜单选择「添加到主屏幕」，下次直接打开设备列表。",
+            "en": "Send a greeting and check that the reply appears on the intended computer. Switch to the other computer and repeat the test. On an iPhone, choose Add to Home Screen from the browser’s Share menu to reopen the device list later."
+          }
+        },
+        {
+          "text": {
+            "zh": "如果设备变灰或从列表消失，检查电脑是否联网、保持唤醒并运行着 Antigravity。确认远程控制仍然开启，再核对手机浏览器当前登录的账号。",
+            "en": "If the device is grayed out or missing, make sure the computer is online, awake and running Antigravity. Check that Remote Control is still enabled and verify which account is signed in on the phone."
+          },
+          "link": {
+            "href": "https://antigravity.google/docs/learn/working-remotely/",
+            "label": {
+              "zh": "核对设备连接条件",
+              "en": "Check connection requirements"
+            }
+          }
+        }
+      ]
+    },
+    {
       "slug": "google-ai-cloud-billing-refund",
       "source": "https://x.com/i/article/2134288215440035840",
       "sourceAuthor": "@voidJan",
@@ -3721,6 +3854,8 @@
     }
   ],
   "vendors": {
+    "antigravity-select-plan-account-country": ["antigravity"],
+    "antigravity-phone-account-device-switch": ["antigravity"],
     "google-ai-cloud-billing-refund": ["antigravity"],
     "google-ai-flow-retry-credit-history": ["antigravity"],
     "gemini-video-check-five-hour-usage": ["antigravity"],
@@ -3782,6 +3917,16 @@
     "android-subscriptions-google-play": ["claude", "codex"]
   },
   "next": {
+    "antigravity-select-plan-account-country": [
+      "antigravity-first-install-google-ai-pro",
+      "antigravity-paid-plan-starter-quota",
+      "google-ai-pro-gemini-antigravity-usage"
+    ],
+    "antigravity-phone-account-device-switch": [
+      "antigravity-first-install-google-ai-pro",
+      "antigravity-model-group-weekly-usage",
+      "antigravity-disable-ai-credit-overages"
+    ],
     "google-ai-cloud-billing-refund": [
       "google-ai-claim-cloud-credits",
       "google-ai-pro-change-credit-billing-account",
