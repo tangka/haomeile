@@ -6,7 +6,7 @@
 
 网站已上线：<https://haomeile.rip>。应用运行在新加坡服务器，域名 `haomeile.rip` 在 Porkbun 管理；生产部署见 [DEPLOY-SERVER.md](DEPLOY-SERVER.md)。Cloudflare 提供免费正式 Turnstile，原 Workers 部署方案保留在 [DEPLOY.md](DEPLOY.md)。本地开发与测试命令不发布生产服务。
 
-搜索、AI 引用、访问统计及 AdSense 的上线记录与协作入口见 [SEO/GEO 交接](docs/SEO-GEO-HANDOFF.md)。
+**AI 协作者先读 [AGENTS.md](AGENTS.md)**，里面是当前策略和每天该做什么。搜索、AI 引用、访问统计及 AdSense 的上线记录见 [SEO/GEO 交接](docs/SEO-GEO-HANDOFF.md)。
 
 ## 本地运行
 

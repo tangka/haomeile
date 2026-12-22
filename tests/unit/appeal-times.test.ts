@@ -47,16 +47,27 @@ describe('appeal wait data', () => {
     }
   });
 
-  it('counts what it claims', () => {
-    expect(APPEAL_STATS).toMatchObject({
-      form: 14,
-      formWithin4: 13,
-      staff: 5,
-      clYes: 9,
-      clYesWithinDay: 9,
-      cxRefused: 5,
-      cxRefusedWithinDay: 5,
-    });
+  // The page says these things in words. If one fails after new rows are
+  // added, rewrite the sentence in APPEAL_ANSWERS or APPEAL_PAGE to match.
+  it('still supports the sentences around the numbers', () => {
+    const hours = (vendor: string, outcome: string) =>
+      APPEAL_ROWS.filter(
+        (row) => row.vendor === vendor && row.outcome === outcome && !row.staff,
+      ).map((row) => row.hours);
+    // 最长 5 天多
+    expect(Math.floor(Math.max(...hours('antigravity', 'restored')) / 24)).toBe(5);
+    // 其中两条分别等了 22 天和约 1 个月
+    expect(
+      APPEAL_ROWS.filter((row) => row.staff && row.hours >= 7 * 24).length,
+    ).toBe(2);
+    // Claude：恢复记录全部在 1 天内，最快约 3 小时；等了 13 到 29 天
+    expect(APPEAL_STATS.clYesWithinDay).toBe(APPEAL_STATS.clYes);
+    expect(Math.min(...hours('claude', 'restored'))).toBe(3);
+    expect(Math.min(...hours('claude', 'waiting'))).toBe(13 * 24);
+    expect(Math.max(...hours('claude', 'waiting'))).toBe(29 * 24);
+    // Codex：被拒都在 1 天内；两条恢复记录约 7 天和将近 1 个月
+    expect(APPEAL_STATS.cxRefusedWithinDay).toBe(APPEAL_STATS.cxRefused);
+    expect(hours('codex', 'restored')).toEqual([7 * 24, 30 * 24]);
     expect(APPEAL_STATS.total).toBe(APPEAL_ROWS.length);
     expect(APPEAL_STATS.agWaiting7).toBe(
       APPEAL_ROWS.filter(
