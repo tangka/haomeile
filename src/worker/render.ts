@@ -21,6 +21,7 @@ import { DEFAULT_SITE_ORIGIN, siteOrigin } from '../shared/site';
 import { tombPresentation } from '../shared/tomb-presentation';
 import { VENDOR_ANSWERS } from '../shared/vendor-answers';
 import { isIndexedTomb } from '../shared/community';
+import { isIndexedPath } from '../shared/indexing';
 import { DEFAULT_TIP_CATALOG } from '../shared/tips';
 import { renderTipDetail, renderTipsDirectory } from './tips-page';
 import { renderVendorAnswer } from './vendor-answer';
@@ -423,6 +424,7 @@ export async function servePage(
       '/about',
       '/terms',
       '/guides',
+      '/appeal-times',
       '/admin',
     ].includes(path) ||
     /^\/guides\/[a-z0-9-]+$/.test(path)
@@ -459,7 +461,7 @@ export async function servePage(
       page.title,
       page.description,
       localePath(path, locale),
-      undefined,
+      isIndexedPath(path) ? undefined : 'noindex,follow',
       page.jsonLd,
       site,
     );
@@ -1086,7 +1088,7 @@ export async function servePage(
     url.origin === DEFAULT_SITE_ORIGIN &&
     site === DEFAULT_SITE_ORIGIN &&
     ((path === '/radar' && radarAccessible) ||
-      /^\/(?:appeal|privacy|about|terms|tips|guides)?$/.test(path) ||
+      /^\/(?:appeal|appeal-times|privacy|about|terms|tips|guides)?$/.test(path) ||
       /^\/(?:v|t|tips|report|guides)\/[^/]+$/.test(path));
   const analyticsToken = publicAnalyticsPage
     ? c.env.CLOUDFLARE_WEB_ANALYTICS_TOKEN?.trim()

@@ -1,9 +1,15 @@
 ---
+import { APPEAL_TEASER } from '../../shared/appeal-times';
 import { GUIDES } from '../../shared/guides';
 ---
 
 <section class="guide-hub wrap" aria-labelledby="guide-hub-title">
   <h2 id="guide-hub-title">先看这几篇</h2>
+  <a class="guide-lead" href="/appeal-times">
+    <strong>{APPEAL_TEASER.heading.zh}</strong>
+    <span>{APPEAL_TEASER.line.zh}</span>
+    <span class="guide-more">{APPEAL_TEASER.more.zh}</span>
+  </a>
   <p>本站按官方说明写的账号手册，遇到报错、扣费或停用时照着做。</p>
   <ul>
     {GUIDES.map((guide) => (
@@ -46,6 +52,20 @@ import { GUIDES } from '../../shared/guides';
     border: 2px solid var(--ink);
     background: var(--paper);
     text-decoration: none;
+  }
+  .guide-lead {
+    display: grid;
+    gap: 6px;
+    height: auto;
+    margin-block: 10px 16px;
+    border-width: 4px;
+  }
+  .guide-lead strong {
+    font: 900 var(--fs-l) / 1.3 var(--font-carve);
+  }
+  .guide-more {
+    text-decoration: underline;
+    font-size: var(--fs-s);
   }
   a:hover,
   a:focus-visible {

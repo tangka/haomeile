@@ -54,7 +54,7 @@ export function renderVendorAnswer(
       : '';
   const timeline =
     answer.timeline && rows.length
-      ? `<h2 id="wait">${e(answer.timeline.title[locale])}</h2><p>${e(answer.timeline.intro[locale])}</p>${tally}<div class="answer-table"><table><thead><tr><th scope="col">${text('停用', 'Disabled')}</th><th scope="col">${text('申诉', 'Appealed')}</th><th scope="col">${text('最后可见', 'Last seen')}</th><th scope="col">${text('状态', 'Status')}</th><th scope="col">${text('出处', 'Source')}</th></tr></thead><tbody>${rows
+      ? `<h2 id="wait">${e(answer.timeline.title[locale])}</h2><p>${e(answer.timeline.intro[locale])}</p>${tally}<p><a href="${e(localePath('/appeal-times', locale))}">${text('看全部等待记录和分布图', 'See every dated case and the chart')}</a></p><div class="answer-table"><table><thead><tr><th scope="col">${text('停用', 'Disabled')}</th><th scope="col">${text('申诉', 'Appealed')}</th><th scope="col">${text('最后可见', 'Last seen')}</th><th scope="col">${text('状态', 'Status')}</th><th scope="col">${text('出处', 'Source')}</th></tr></thead><tbody>${rows
           .map(
             (row) =>
               `<tr><td>${date(row.suspended)}</td><td>${date(row.appealed)}</td><td>${date(row.seen)}</td><td>${e(row.status[locale])}</td><td><a href="${e(localePath('/t/' + recordIds.get(row.source)!, locale))}">${text('记录', 'Record')}</a> <a href="${e(row.source)}" target="_blank" rel="noopener noreferrer nofollow">${text('原帖', 'Post')}</a></td></tr>`,

@@ -8,12 +8,14 @@ import {
 import { createCredentials } from '../../src/worker/lib/crypto';
 import { publicRoutes } from '../../src/worker/routes/public';
 import type { Bindings, TombStatus } from '../../src/worker/types';
-import { TIP_ARTICLES, TIP_PATHS } from '../../src/shared/tips';
+import { INDEXED_TIPS } from '../../src/shared/indexing';
+import { TIP_ARTICLES } from '../../src/shared/tips';
 import { GUIDE_PATHS } from '../../src/shared/guides';
 
 const deployedAt = '2026-11-19T12:34:56.000Z';
 const updatedAt = '2026-11-20T01:02:03.000Z';
-const staticUrls = (9 + GUIDE_PATHS.length + TIP_PATHS.length) * 2;
+const indexedTips = TIP_ARTICLES.filter((tip) => INDEXED_TIPS.has(tip.slug));
+const staticUrls = (10 + GUIDE_PATHS.length + INDEXED_TIPS.size) * 2;
 function expectLanguagePair(xml: string, path: string): void {
   const zh = `https://haomeile.rip${path}`;
   const en = `https://haomeile.rip/en${path}`;
@@ -104,7 +106,8 @@ describe('dynamic sitemap', () => {
       '/terms',
       '/guides',
       ...GUIDE_PATHS,
-      ...TIP_PATHS,
+      '/appeal-times',
+      ...indexedTips.map((tip) => '/tips/' + tip.slug),
     ])
       expectLanguagePair(xml, path);
     expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
@@ -117,8 +120,11 @@ describe('dynamic sitemap', () => {
           'g',
         ),
       ),
-    ).toHaveLength(16);
+    ).toHaveLength(18);
     for (const tip of TIP_ARTICLES)
+      if (!INDEXED_TIPS.has(tip.slug))
+        expect(xml).not.toContain(`/tips/${tip.slug}<`);
+    for (const tip of indexedTips)
       expect(xml).toContain(
         `<loc>https://haomeile.rip/en/tips/${tip.slug}</loc><lastmod>${tip.modifiedAt}</lastmod>`,
       );

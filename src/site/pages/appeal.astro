@@ -1,4 +1,5 @@
 ---
+import { APPEAL_TEASER } from '../../shared/appeal-times';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { siteOrigin } from '../../shared/site';
 
@@ -153,6 +154,10 @@ const jsonLd = [
         <p>
           汇总 Claude、Codex 与 Antigravity 的官方申诉渠道、常见报错区分和排查入口。所有链接均指向对应厂商官网或官方表单。
         </p>
+        <p>
+          <a href="/appeal-times">{APPEAL_TEASER.heading.zh}</a>
+        </p>
+        <p>{APPEAL_TEASER.line.zh}</p>
       </div>
 
       <div class="vendor-list">

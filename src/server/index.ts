@@ -1,10 +1,19 @@
-import { mkdir, readFile, readdir, stat, unlink } from 'node:fs/promises';
+import {
+  mkdir,
+  readFile,
+  readdir,
+  stat,
+  unlink,
+  writeFile,
+} from 'node:fs/promises';
 import { isAbsolute, join, resolve } from 'node:path';
 import { serve } from 'bun';
 import { createApp } from '../worker';
 import type { Bindings } from '../worker/types';
 import { cleanup } from '../worker/cleanup';
 import { requirePepper } from '../worker/lib/crypto';
+import { GUIDE_PATHS } from '../shared/guides';
+import { isIndexedPath } from '../shared/indexing';
 import { siteOrigin } from '../shared/site';
 import { createAssets } from './assets';
 import { openDatabase } from './database';
@@ -18,6 +27,7 @@ import { createRadarOverview } from './radar';
 import { createRadarEmail } from './radar-email';
 import {
   createRadarPushTracker,
+  changedPages,
   notifySearchEngines,
   shouldNotifyRadar,
 } from './search-push';
@@ -165,25 +175,57 @@ async function main() {
     try {
       if (command === 'notify-search') {
         const extra = process.argv.slice(3);
+        if (extra.length) {
+          console.log(
+            JSON.stringify(
+              await notifySearchEngines(extra.filter(isIndexedPath), pushOptions),
+            ),
+          );
+          return;
+        }
         const reportPaths = (await listReportMonths(env.DB)).map(
           ({ month }) => `/report/${month}`,
         );
-        const targetPaths = extra.length
-          ? extra
-          : [
-              '/',
-              '/radar',
-              '/appeal',
-              '/tips',
-              '/v/claude',
-              '/v/codex',
-              '/v/antigravity',
-              ...reportPaths,
-              '/llms.txt',
-              '/llms-full.txt',
-              ...env.TIPS.articles.map(({ slug }) => '/tips/' + slug),
-            ];
-        const summary = await notifySearchEngines(targetPaths, pushOptions);
+        const targetPaths = [
+          '/',
+          '/radar',
+          '/appeal',
+          '/appeal-times',
+          '/tips',
+          '/guides',
+          ...GUIDE_PATHS,
+          '/v/claude',
+          '/v/codex',
+          '/v/antigravity',
+          ...reportPaths,
+          '/llms.txt',
+          '/llms-full.txt',
+          ...env.TIPS.articles
+            .map(({ slug }) => '/tips/' + slug)
+            .filter(isIndexedPath),
+        ];
+        const stateFile = join(config.data, 'search-push.json');
+        const previous = await readFile(stateFile, 'utf8')
+          .then((value) => JSON.parse(value) as Record<string, string>)
+          .catch(() => ({}));
+        const { changed, fingerprints } = await changedPages(
+          targetPaths,
+          async (path) => {
+            const response = await app.fetch(
+              new Request(config.origin + path),
+              env,
+            );
+            return response.ok ? await response.text() : null;
+          },
+          previous,
+        );
+        const summary = await notifySearchEngines(changed, pushOptions);
+        if (summary.indexNow?.ok)
+          await writeFile(
+            stateFile,
+            JSON.stringify({ ...previous, ...fingerprints }),
+            { mode: 0o600 },
+          );
         console.log(JSON.stringify(summary));
         return;
       }

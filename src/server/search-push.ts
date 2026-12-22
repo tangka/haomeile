@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import {
   BAIDU_PUSH_ENDPOINT,
   INDEXNOW_ENDPOINT,
@@ -152,4 +153,36 @@ export async function notifySearchEngines(
   }
 
   return result;
+}
+
+/** What a reader sees: markup, scripts and asset names do not count as change. */
+export function pageFingerprint(body: string): string {
+  const main = /<main\b[^]*?<\/main>/i.exec(body)?.[0] ?? body;
+  const text = main
+    .replace(/<(script|style)\b[^]*?<\/\1\s*>/gi, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return createHash('sha256').update(text).digest('hex').slice(0, 24);
+}
+
+/**
+ * Every release used to push every address, changed or not, several times a
+ * day. IndexNow is for changed pages, so compare each page with what was last
+ * pushed. `read` returns null for a page that cannot be rendered.
+ */
+export async function changedPages(
+  paths: readonly string[],
+  read: (path: string) => Promise<string | null>,
+  previous: Readonly<Record<string, string>>,
+): Promise<{ changed: string[]; fingerprints: Record<string, string> }> {
+  const changed: string[] = [];
+  const fingerprints: Record<string, string> = {};
+  for (const path of paths) {
+    const body = await read(path);
+    if (body === null) continue;
+    fingerprints[path] = pageFingerprint(body);
+    if (fingerprints[path] !== previous[path]) changed.push(path);
+  }
+  return { changed, fingerprints };
 }

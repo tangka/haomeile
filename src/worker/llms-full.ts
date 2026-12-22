@@ -1,3 +1,4 @@
+import { APPEAL_ANSWERS, APPEAL_DATA_DATE } from '../shared/appeal-times';
 import { DEFAULT_SITE_ORIGIN, siteOrigin } from '../shared/site';
 import { TIP_ARTICLES, tipLinkHref } from '../shared/tips';
 import { tombPresentation } from '../shared/tomb-presentation';
@@ -47,6 +48,15 @@ export async function llmsFullResponse(
   );
   lines.push(
     '- Free email alerts: users can opt in on /radar to receive a one-time alert per high-probability episode (> 80%) per selected platform.',
+  );
+  lines.push('');
+
+  lines.push('## How Long Appeals Take (Counted From Dated Public Cases)');
+  lines.push(`- URL: ${site}/appeal-times (EN: ${site}/en/appeal-times), data as of ${APPEAL_DATA_DATE}`);
+  for (const { question, answer } of Object.values(APPEAL_ANSWERS))
+    lines.push(`- ${question.en} ${answer.en}`);
+  lines.push(
+    '- These are authors’ own accounts, not a success rate. Every case links to its original post.',
   );
   lines.push('');
 

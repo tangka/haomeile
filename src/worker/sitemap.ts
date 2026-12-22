@@ -2,6 +2,7 @@ import { GUIDES } from '../shared/guides';
 import { VENDORS } from './types';
 import { SUPPORTED_VENDOR_FILTER } from './lib/store';
 import { localePath } from '../shared/i18n';
+import { isIndexedTip } from '../shared/indexing';
 import { TIP_ARTICLES } from '../shared/tips';
 import { isValidReportMonth, REPORT_MIN_RECORDS } from './report';
 
@@ -19,6 +20,7 @@ const STATIC_PATHS = [
   '/about',
   '/terms',
   '/guides',
+  '/appeal-times',
 ];
 interface SitemapEntry {
   path: string;
@@ -125,7 +127,7 @@ export async function sitemapResponse(
       modified: guide.modifiedAt,
     })),
     { path: '/tips' },
-    ...articles.map((tip) => ({
+    ...articles.filter((tip) => isIndexedTip(tip.slug)).map((tip) => ({
       path: '/tips/' + tip.slug,
       modified: tip.modifiedAt,
     })),

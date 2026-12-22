@@ -1,0 +1,146 @@
+---
+import { APPEAL_PAGE as t, rowsFor } from '../../shared/appeal-times';
+
+// One square per case, stacked on the day they were restored (up) or had
+// already waited when they last posted (down).
+const CELL = 12;
+const DAYS = 31;
+const day = (hours: number) => Math.min(DAYS - 1, Math.floor(hours / 24));
+const stack = <T extends { hours: number }>(rows: T[]) => {
+  const height = Array.from({ length: DAYS }, () => 0);
+  return rows.map((row) => ({ row, x: day(row.hours), y: height[day(row.hours)]++ }));
+};
+const restored = stack(
+  rowsFor('antigravity', 'restored').sort((a, z) => Number(!!a.staff) - Number(!!z.staff)),
+);
+const waiting = stack(rowsFor('antigravity', 'waiting'));
+const up = Math.max(...restored.map((item) => item.y)) + 1;
+const down = Math.max(...waiting.map((item) => item.y)) + 1;
+const top = 22 + up * CELL;
+const bottom = top + 22;
+const width = DAYS * CELL;
+const right = 10; // room for the last tick label
+const height = bottom + down * CELL + 4;
+const ticks = [0, 3, 7, 14, 21, 30];
+---
+
+<figure class="appeal-chart">
+  <figcaption>{t.chartTitle.zh}</figcaption>
+  <ul class="appeal-legend">
+    <li><span class="sq form"></span><span>{t.legendForm.zh}</span></li>
+    <li><span class="sq staff"></span><span>{t.legendStaff.zh}</span></li>
+    <li><span class="sq wait"></span><span>{t.legendWaiting.zh}</span></li>
+  </ul>
+  <svg viewBox={`0 0 ${width + right} ${height}`} role="img" aria-label={t.chartAlt.zh}>
+    <rect class="band" x={CELL} y="0" width={CELL * 2} height={height}></rect>
+    <text class="label" x={CELL * 3 + 6} y="12">{t.chartOfficial.zh}</text>
+    <text class="label strong" x={width} y="12" text-anchor="end">{t.chartRestored.zh}</text>
+    <text class="label strong" x={width} y={height - 6} text-anchor="end">{t.chartWaiting.zh}</text>
+    {restored.map(({ row, x, y }) => (
+      <rect
+        class={row.staff ? 'staff' : 'form'}
+        x={x * CELL + (row.staff ? 2 : 1)}
+        y={top - (y + 1) * CELL + (row.staff ? 2 : 1)}
+        width={row.staff ? CELL - 4 : CELL - 2}
+        height={row.staff ? CELL - 4 : CELL - 2}
+      ><title>{row.label.zh}</title></rect>
+    ))}
+    <line x1="0" x2={width} y1={top + 1} y2={top + 1}></line>
+    {ticks.map((tick) => (
+      <text class="tick" x={tick * CELL + CELL / 2} y={top + 15} text-anchor="middle">{tick === 30 ? '30+' : tick}</text>
+    ))}
+    {waiting.map(({ row, x, y }) => (
+      <rect class="wait" x={x * CELL + 1} y={bottom + y * CELL + 1} width={CELL - 2} height={CELL - 2}><title>{row.label.zh}</title></rect>
+    ))}
+  </svg>
+  <p class="appeal-axis">{t.chartAxis.zh}</p>
+</figure>
+
+<style>
+  .appeal-chart {
+    --ok: #3f7434;
+    --wait: #6b7480;
+    margin: 18px 0;
+    padding: 14px 12px 10px;
+    border: 2px solid var(--ink);
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .appeal-chart {
+      --ok: #6fb45c;
+      --wait: #8d95a3;
+    }
+  }
+  :global(:root[data-theme='dark']) .appeal-chart {
+    --ok: #6fb45c;
+    --wait: #8d95a3;
+  }
+  figcaption {
+    font-weight: 700;
+  }
+  .appeal-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 6px 0 10px;
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-xs);
+  }
+  .appeal-legend li {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin: 0;
+    font-size: inherit;
+  }
+  .sq {
+    width: 11px;
+    height: 11px;
+  }
+  .sq.form {
+    background: var(--ok);
+  }
+  .sq.staff {
+    border: 2px solid var(--ok);
+  }
+  .sq.wait {
+    background: var(--wait);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+    shape-rendering: crispEdges;
+  }
+  .form {
+    fill: var(--ok);
+  }
+  rect.staff {
+    fill: none;
+    stroke: var(--ok);
+    stroke-width: 2;
+  }
+  .wait {
+    fill: var(--wait);
+  }
+  .band {
+    fill: var(--ink);
+    opacity: 0.09;
+  }
+  line {
+    stroke: var(--ink);
+    stroke-width: 1;
+  }
+  text {
+    fill: var(--ink);
+    font-size: 11px;
+  }
+  .strong {
+    font-weight: 700;
+  }
+  .appeal-axis {
+    margin: 4px 0 0;
+    font-size: var(--fs-xs);
+  }
+</style>

@@ -2,9 +2,9 @@ import {
   basePath,
   localePath,
   routeLocale,
-  tr,
   type Locale,
 } from '../shared/i18n';
+import { trTemplate as tr } from './template-messages';
 import {
   DEFAULT_SITE_ORIGIN,
   siteOrigin,

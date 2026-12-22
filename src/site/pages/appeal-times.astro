@@ -1,0 +1,264 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import AppealChart from '../components/AppealChart.astro';
+import cases from '../../../docs/research/community-cases.json';
+import {
+  APPEAL_ANSWERS,
+  APPEAL_DATA_DATE,
+  APPEAL_PAGE as t,
+  APPEAL_ROWS,
+  SUSPENDED_AGAIN,
+  type AppealVendor,
+} from '../../shared/appeal-times';
+import { siteOrigin } from '../../shared/site';
+import { contactEmail } from '../contact';
+
+const SITE = siteOrigin(import.meta.env.PUBLIC_SITE_ORIGIN);
+const path = '/appeal-times';
+const posts = new Map(cases.map((item) => [item.key, item]));
+const post = (key: string) => {
+  const item = posts.get(key);
+  if (!item) throw new Error(`Unknown case ${key}`);
+  return {
+    href: item.source_url,
+    platform: item.source_platform,
+    seen: ('status_as_of' in item && item.status_as_of) || item.source_published_at,
+  };
+};
+const outcome = (row: (typeof APPEAL_ROWS)[number]) =>
+  row.staff ? t.legendStaff.zh : t[row.outcome].zh;
+const names: Record<AppealVendor, string> = {
+  antigravity: 'Antigravity',
+  claude: 'Claude',
+  codex: 'Codex',
+};
+const vendors = Object.keys(names) as AppealVendor[];
+const table = (vendor: AppealVendor) =>
+  APPEAL_ROWS.filter((row) => row.vendor === vendor).map((row) => ({
+    ...row,
+    ...post(row.key),
+    result: outcome(row),
+  }));
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: t.heading.zh,
+    description: t.description.zh,
+    url: SITE + path,
+    mainEntityOfPage: SITE + path,
+    inLanguage: 'zh-CN',
+    datePublished: APPEAL_DATA_DATE,
+    dateModified: APPEAL_DATA_DATE,
+    author: { '@id': SITE + '/#org' },
+    publisher: { '@id': SITE + '/#org' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: 'zh-CN',
+    mainEntity: vendors.map((vendor) => ({
+      '@type': 'Question',
+      name: APPEAL_ANSWERS[vendor].question.zh,
+      acceptedAnswer: { '@type': 'Answer', text: APPEAL_ANSWERS[vendor].answer.zh },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '纪念墙', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: t.crumb.zh },
+    ],
+  },
+];
+---
+
+<SiteLayout
+  title={t.title.zh}
+  description={t.description.zh}
+  path={path}
+  current={path}
+  ogType="article"
+  publishedTime={APPEAL_DATA_DATE}
+  modifiedTime={APPEAL_DATA_DATE}
+  jsonLd={jsonLd}
+>
+  <main class="page">
+    <div class="wrap">
+      <article class="doc appeal-times" id="appeal-times">
+        <div class="page-head">
+          <h1>{t.heading.zh}</h1>
+          <p class="updated">
+            <span>{t.asOf.zh}</span>
+            <time datetime={APPEAL_DATA_DATE}>{APPEAL_DATA_DATE}</time>
+          </p>
+        </div>
+        <p>{t.lead.zh}</p>
+
+        <section aria-labelledby="antigravity">
+          <h2 id="antigravity">{APPEAL_ANSWERS.antigravity.question.zh}</h2>
+          <p class="appeal-answer">{APPEAL_ANSWERS.antigravity.answer.zh}</p>
+          <AppealChart />
+          <h3>{t.readTitle.zh}</h3>
+          <ul>
+            <li>{t.readCluster.zh}</li>
+            <li>{t.readStaff.zh}</li>
+            <li>{t.readSilent.zh}</li>
+            <li>{t.readBias.zh}</li>
+          </ul>
+          <h3>{t.stepsTitle.zh}</h3>
+          <ol>
+            <li>{t.step1.zh}</li>
+            <li>{t.step2.zh}</li>
+            <li>{t.step3.zh}</li>
+          </ol>
+          <ul class="appeal-links">
+            <li><a href="https://antigravity.google.com/appeal" target="_blank" rel="noopener">{t.officialAppeal.zh}</a></li>
+            <li><a href="/guides/cancel-and-refund">{t.cancelGuide.zh}</a></li>
+            <li><a href="/v/antigravity#answer">{t.agMore.zh}</a></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="claude">
+          <h2 id="claude">{APPEAL_ANSWERS.claude.question.zh}</h2>
+          <p class="appeal-answer">{APPEAL_ANSWERS.claude.answer.zh}</p>
+          <ul>
+            <li>{t.clEstimate.zh}</li>
+            <li>{t.clBack.zh}</li>
+            <li>{t.clPlan.zh}</li>
+          </ul>
+          <ul class="appeal-links">
+            <li><a href="/v/claude#answer">{t.clMore.zh}</a></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="codex">
+          <h2 id="codex">{APPEAL_ANSWERS.codex.question.zh}</h2>
+          <p class="appeal-answer">{APPEAL_ANSWERS.codex.answer.zh}</p>
+          <ul class="appeal-links">
+            <li><a href="/v/codex#answer">{t.cxMore.zh}</a></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="again">
+          <h2 id="again">{t.againTitle.zh}</h2>
+          <p>{t.againIntro.zh}</p>
+          <div class="appeal-table" role="region" tabindex="0" aria-label={t.againTitle.zh}>
+            <table>
+              <thead><tr><th scope="col">{t.againWhen.zh}</th><th scope="col">{t.colSource.zh}</th></tr></thead>
+              <tbody>
+                {SUSPENDED_AGAIN.map(({ key, label }) => (
+                  <tr>
+                    <td>{label.zh}</td>
+                    <td><a href={post(key).href} target="_blank" rel="noopener nofollow">{post(key).platform}</a></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="method">
+          <h2 id="method">{t.methodTitle.zh}</h2>
+          <ul>
+            <li>{t.method1.zh}</li>
+            <li>{t.method2.zh}</li>
+            <li>{t.method3.zh}</li>
+          </ul>
+          {contactEmail && (
+            <p>
+              {t.method4.zh}
+              <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+            </p>
+          )}
+        </section>
+
+        <section aria-labelledby="records">
+          <h2 id="records">{t.recordsTitle.zh}</h2>
+          <p>{t.recordsIntro.zh}</p>
+          {vendors.map((vendor) => {
+            const rows = table(vendor);
+            return (
+              <details>
+                <summary>{names[vendor]} ({rows.length})</summary>
+                <div class="appeal-table" role="region" tabindex="0" aria-label={names[vendor]}>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">{t.colWait.zh}</th>
+                        <th scope="col">{t.colOutcome.zh}</th>
+                        <th scope="col">{t.colSeen.zh}</th>
+                        <th scope="col">{t.colSource.zh}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {rows.map((row) => (
+                        <tr>
+                          <td>{row.label.zh}</td>
+                          <td>{row.result}</td>
+                          <td><time datetime={row.seen}>{row.seen}</time></td>
+                          <td><a href={row.href} target="_blank" rel="noopener nofollow">{row.platform}</a></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+            );
+          })}
+        </section>
+      </article>
+    </div>
+  </main>
+</SiteLayout>
+
+<style>
+  .appeal-times {
+    max-width: 44em;
+    margin-inline: auto;
+  }
+  .updated time {
+    margin-left: 0.35em;
+  }
+  h3 {
+    margin: 20px 0 6px;
+    font-size: var(--fs-m);
+  }
+  .appeal-answer {
+    font-weight: 700;
+  }
+  .appeal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    padding: 0;
+    list-style: none;
+  }
+  .appeal-table {
+    overflow-x: auto;
+    margin: 10px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--fs-s);
+  }
+  th,
+  td {
+    padding: 6px 10px 6px 0;
+    border-bottom: 1px solid var(--stone-shade);
+    text-align: left;
+    vertical-align: top;
+  }
+  details {
+    margin: 8px 0;
+    padding: 8px 12px;
+    border: 2px solid var(--ink);
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+</style>

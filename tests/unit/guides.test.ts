@@ -6,7 +6,7 @@ import {
   isGuideLink,
   type Bi,
 } from '../../src/shared/guides';
-import { tr } from '../../src/shared/i18n';
+import { trTemplate as tr } from '../../src/worker/template-messages';
 
 const texts = (guide: (typeof GUIDES)[number]): Bi[] => [
   guide.title,

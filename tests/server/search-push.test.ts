@@ -5,7 +5,9 @@ import {
 } from '../../src/shared/indexnow';
 import {
   createRadarPushTracker,
+  changedPages,
   notifySearchEngines,
+  pageFingerprint,
   shouldNotifyRadar,
 } from '../../src/server/search-push';
 import type { RadarOverview } from '../../src/shared/radar';
@@ -140,5 +142,28 @@ describe('multi-engine search and AI discovery push', () => {
       encodeURIComponent('https://haomeile.rip/en/feed.xml'),
     );
     expect(calls[3]!.url).toContain('data.zz.baidu.com/urls');
+  });
+
+  test('pushes only pages whose text changed since the last push', async () => {
+    const page = (text: string, asset = 'a1') =>
+      `<head><link href="/_astro/${asset}.css"></head><main><p>${text}</p></main>`;
+    expect(pageFingerprint(page('same', 'a1'))).toBe(
+      pageFingerprint(page('same', 'b2')),
+    );
+    const pages: Record<string, string | null> = {
+      '/': page('one'),
+      '/appeal': page('two'),
+      '/gone': null,
+    };
+    const read = async (path: string) => pages[path] ?? null;
+    const first = await changedPages(Object.keys(pages), read, {});
+    expect(first.changed).toEqual(['/', '/appeal']);
+    pages['/appeal'] = page('two, updated');
+    const second = await changedPages(
+      Object.keys(pages),
+      read,
+      first.fingerprints,
+    );
+    expect(second.changed).toEqual(['/appeal']);
   });
 });
