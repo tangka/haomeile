@@ -21,7 +21,7 @@ export interface AppealRow {
   staff?: true;
 }
 
-export const APPEAL_DATA_DATE = '2026-12-21';
+export const APPEAL_DATA_DATE = '2026-12-22';
 
 const b = (zh: string, en: string): Bi => ({ zh, en });
 const DAY = 24;
@@ -204,6 +204,14 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('google-216598', '2026-12-17', '2026-12-21'),
   agWait('google-216619', 3),
   agWait('google-216652', '2026-12-04', '2026-12-21'),
+  agWait('google-216752', 30),
+  agWait('google-216759', 3),
+  agWait('google-216795', '2026-12-19', '2026-12-21'),
+  agWait('google-216806', 14),
+  agWait('google-216887', 3),
+  agWait('google-216927', '2026-12-21', '2026-12-22'),
+  agWait('google-216929', 11),
+  agWait('google-216930', 17),
   // Claude
   cl('x-2126796766767104043', 3, about(3, 'h')),
   cl('x-2132378073756791067', 3.5, b('3 个多小时', 'Over 3 hours')),
@@ -233,6 +241,7 @@ export const APPEAL_ROWS: AppealRow[] = [
   cxNo('x-2131056731329626309', 1, about(1, 'h')),
   cxNo('reddit-1ykyscz', 2, about(2, 'h')),
   cxNo('reddit-1xkjr9k', DAY, about(1, 'd')),
+  waiting('codex', 'openai-community-1383773', 7),
 ];
 
 /** Restored on appeal, then suspended again. */
