@@ -248,6 +248,7 @@ export const APPEAL_ROWS: AppealRow[] = [
   // Codex / ChatGPT
   cx('openai-community-1384852', 7 * DAY, about(7, 'd')),
   cx('x-2130088077523907022', 30 * DAY, b('将近 1 个月', 'Nearly a month')),
+  cxNo('reddit-1y35dit', 0.01, b('33 秒', '33 seconds')),
   cxNo('x-2124925156493787292', 0.02, b('同一分钟', 'Within the same minute')),
   cxNo('reddit-1y5zob5', 0.17, b('约 10 分钟', 'About 10 minutes')),
   cxNo('x-2131056731329626309', 1, about(1, 'h')),
@@ -362,8 +363,8 @@ export const APPEAL_ANSWERS: Record<AppealVendor, { question: Bi; answer: Bi }> 
       'How long does a Codex or ChatGPT appeal take?',
     ),
     answer: b(
-      `拒绝来得快，恢复来得慢。${s.cxRefused} 条被拒记录都在 1 天内收到答复，最快的在同一分钟；${s.cxYes} 条恢复记录分别等了约 7 天和将近 1 个月。样本很少，只能当参考。`,
-      `Refusals are fast and restorations are slow. All ${s.cxRefused} refusals came within a day, one within the same minute. The ${s.cxYes} restorations took about 7 days and nearly a month. The sample is small, so treat it as a rough guide.`,
+      `拒绝来得快，恢复来得慢。${s.cxRefused} 条被拒记录都在 1 天内收到答复，最快的只用了 33 秒；${s.cxYes} 条恢复记录分别等了约 7 天和将近 1 个月。样本很少，只能当参考。`,
+      `Refusals are fast and restorations are slow. All ${s.cxRefused} refusals came within a day, the fastest in 33 seconds. The ${s.cxYes} restorations took about 7 days and nearly a month. The sample is small, so treat it as a rough guide.`,
     ),
   },
 };

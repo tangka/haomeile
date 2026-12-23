@@ -1,7 +1,8 @@
 /**
  * Original guides written by this site. Every statement comes from an official
  * help page listed in `sources`, or from counts over the community records in
- * docs/research/community-cases.json on the date given.
+ * docs/research/community-cases.json on the date given. Topic counts match the
+ * Chinese story: 第三方|网关|代理 (not 子代理), 身份|证件, 退款.
  */
 export interface Bi {
   zh: string;
@@ -108,9 +109,14 @@ const SRC = {
     'Antigravity: plans and quotas',
   ),
   agAppeal: link(
+    'https://antigravity.google.com/appeal',
+    'Antigravity：官方申诉页（需登录）',
+    'Antigravity: official appeal page (sign-in required)',
+  ),
+  agForm: link(
     'https://forms.gle/hGzM9MEUv2azZsrb9',
-    'Antigravity：服务条款停用申诉表',
-    'Antigravity: terms-of-service suspension appeal form',
+    'Antigravity：旧申诉表单',
+    'Antigravity: older appeal form',
   ),
   googleOneCancel: link(
     'https://support.google.com/googleone/answer/9056360',
@@ -149,7 +155,7 @@ const SRC = {
   ),
 };
 
-const STATS_DATE = '2026-12-08';
+const STATS_DATE = '2026-12-23';
 
 export const GUIDES: Guide[] = [
   {
@@ -171,7 +177,7 @@ export const GUIDES: Guide[] = [
       'Do not file an appeal the moment you see an error. Many messages only mean a limit was reached, a credential expired or a region is not supported, and waiting or changing a setting fixes them. Only a real suspension needs the official appeal. Below, common messages are sorted into four groups based on official help pages.',
     ),
     publishedAt: '2026-12-09',
-    modifiedAt: '2026-12-09',
+    modifiedAt: '2026-12-23',
     sections: [
       {
         id: 'groups',
@@ -236,8 +242,8 @@ export const GUIDES: Guide[] = [
                   'Antigravity is suspended for this account. The official FAQ says such a suspension does not affect the wider Google Account.',
                 ),
                 b(
-                  '用受影响的账号提交官方申诉表。表单写明，恢复后再次违规会永久停用。',
-                  'Submit the official appeal form from the affected account. The form states that repeat violations after reinstatement lead to a permanent suspension.',
+                  '用受影响的账号打开官方申诉页 antigravity.google.com/appeal，显示停用就按提示提交一次。旧申诉表写明，恢复后再次违规会永久停用。',
+                  'Open the official appeal page, antigravity.google.com/appeal, with the affected account and submit once if it shows a suspension. The older form states that repeat violations after reinstatement lead to a permanent suspension.',
                 ),
               ],
               [
@@ -266,8 +272,8 @@ export const GUIDES: Guide[] = [
               [
                 b('额度用完、429', 'Quota used up, 429'),
                 b(
-                  '官方套餐页说，免费版和 AI Plus 的额度每周刷新，AI Pro 每五小时刷新，另有每周上限。',
-                  'The official plans page says Free and AI Plus quotas refresh weekly, AI Pro every five hours, with weekly caps on top.',
+                  '官方套餐页说，免费版和 AI Plus 的额度每周刷新，AI Pro 和 Ultra 每五小时刷新，另有每周上限。',
+                  'The official plans page says Free and AI Plus quotas refresh weekly, AI Pro and Ultra every five hours, with weekly caps on top.',
                 ),
                 b('等刷新，或在设置里决定是否用 AI Credits 超额。', 'Wait for the refresh, or decide in settings whether to use AI credits for overages.'),
               ],
@@ -276,8 +282,8 @@ export const GUIDES: Guide[] = [
           {
             kind: 'p',
             text: b(
-              '官方常见问题写明：不能把 Antigravity 的登录凭据（比如 OAuth 令牌）直接放进第三方软件里用；想在第三方工具里调用 Gemini，应改用 Google AI Studio 的 API Key。原样运行官方命令行的无界面模式（agy -p）是允许的。',
-              'The official FAQ states that Antigravity entitlements or credentials, such as OAuth tokens, may not be used directly inside third-party software. To use Gemini from third-party tools, use a Google AI Studio API key instead. Running the unmodified CLI in headless mode (agy -p) is permitted.',
+              '官方常见问题写明：不能把 Antigravity 的登录凭据（比如 OAuth 令牌）直接放进第三方软件里用。想在第三方工具里调用 Gemini，可以用 Google AI Studio 的 API Key；Google AI Ultra 会员也可以在官方列出的参与应用里用 Google 登录。原样运行官方程序是允许的，包括套第三方界面（比如通过 ACP）和命令行的无界面模式（agy -p）；不允许把它当成模型代理，或者多人共用一份权益。',
+              'The official FAQ states that Antigravity entitlements or credentials, such as OAuth tokens, may not be used directly inside third-party software. To use Gemini from third-party tools, use a Google AI Studio API key; Google AI Ultra members can also sign in with Google in participating apps. Running the unmodified official program is permitted, including behind a third-party UI (for example over ACP) or in headless mode (agy -p). Using it as a raw model proxy, or sharing one entitlement among several people, is not.',
             ),
           },
         ],
@@ -332,18 +338,21 @@ export const GUIDES: Guide[] = [
               [
                 b('API 429、529', 'API 429, 529'),
                 b(
-                  '429 是组织触发了速率限制或花费上限；529 是 API 暂时过载。',
-                  '429 means the organization hit a rate limit or spend cap. 529 means the API is temporarily overloaded.',
+                  '429 是组织触发了速率限制，或到了当前等级的每月花费上限；529 是 API 暂时过载。',
+                  '429 means the organization hit a rate limit or its usage tier’s monthly spend cap. 529 means the API is temporarily overloaded.',
                 ),
-                b('稍后重试；花费上限触发的 429 需要调整上限。', 'Retry later. A 429 from a spend cap needs the cap changed.'),
+                b(
+                  '限速和过载稍后重试。花费上限触发的 429，官方说明在访问恢复前会一直失败，重试没用。',
+                  'For rate limits and overload, retry later. A spend-cap 429 keeps failing until access resumes, so retrying does not help.',
+                ),
               ],
             ],
           },
           {
             kind: 'p',
             text: b(
-              '被停用的 Free、Pro、Max、Ultra 用户仍然可以登录导出或删除自己的数据，不用联系 Anthropic。官方页面也提醒，目前申诉回复比平时慢。',
-              'Banned Free, Pro, Max and Ultra users can still sign in to export or delete their data without contacting Anthropic. The official page also notes that appeal responses are currently slower than normal.',
+              '被停用的 Free、Pro、Max、Ultra 用户仍然可以登录导出或删除自己的数据，不用联系 Anthropic；能导出多少，可能因违规类型受限。官方页面也提醒，目前申诉回复比平时慢。',
+              'Banned Free, Pro, Max and Ultra users can still sign in to export or delete their data without contacting Anthropic, though what can be exported may be restricted depending on the violation. The official page also notes that appeal responses are currently slower than normal.',
             ),
           },
         ],
@@ -363,8 +372,8 @@ export const GUIDES: Guide[] = [
               [
                 b('账号已停用（deactivated）', 'Account deactivated'),
                 b(
-                  '官方说明：等 30 天不会让被停用的账号自动恢复。',
-                  'Officially, waiting 30 days does not reactivate a deactivated account.',
+                  '可能是临时停用，也可能是永久关闭，以通知邮件为准。官方说明里，只有部分涉及暴力或儿童安全的停用写明是 24 或 48 小时。',
+                  'It may be a temporary suspension or a permanent closure; the notice says which. Officially, only certain suspensions related to violence or child safety last 24 or 48 hours.',
                 ),
                 b(
                   '用停用通知邮件里的申诉链接；没有邮件时用官方申诉表；收不到任何通知就通过帮助中心联系支持。',
@@ -405,20 +414,20 @@ export const GUIDES: Guide[] = [
           {
             kind: 'p',
             text: b(
-              `截至 ${STATS_DATE}，本站整理了 296 条公开的账号停用自述：Antigravity 169 条，Claude 113 条，Codex 14 条。绝大多数是停用，少数是身份验证、地区或扣费问题。`,
-              `As of ${STATS_DATE}, this site has summarized 296 public first-person reports: 169 about Antigravity, 113 about Claude and 14 about Codex. Most describe suspensions; a few are about identity checks, regions or billing.`,
+              `截至 ${STATS_DATE}，本站整理了 603 条公开的账号停用自述：Antigravity 384 条，Claude 201 条，Codex 18 条。绝大多数是停用，少数是身份验证、地区或扣费问题。`,
+              `As of ${STATS_DATE}, this site has summarized 603 public first-person reports: 384 about Antigravity, 201 about Claude and 18 about Codex. Most describe suspensions; a few are about identity checks, regions or billing.`,
             ),
           },
           {
             kind: 'list',
             items: [
               b(
-                'Antigravity 的 169 条里，有 87 条的摘要提到第三方工具、网关或代理，其中也包括作者说自己没用过的情况。',
-                'Of the 169 Antigravity reports, 87 summaries mention third-party tools, gateways or proxies, including authors who say they never used one.',
+                'Antigravity 的 384 条里，有 131 条的摘要提到第三方工具、网关或代理，其中也包括作者说自己没用过的情况。',
+                'Of the 384 Antigravity reports, 131 summaries mention third-party tools, gateways or proxies, including authors who say they never used one.',
               ),
               b(
-                'Claude 的 113 条里，有 27 条提到身份验证或证件。',
-                'Of the 113 Claude reports, 27 mention identity verification or documents.',
+                'Claude 的 201 条里，有 37 条提到身份验证或证件。',
+                'Of the 201 Claude reports, 37 mention identity verification or documents.',
               ),
               b(
                 '这些都是作者自述，不代表厂商认定的原因，也不能当成停用概率。',
@@ -442,6 +451,7 @@ export const GUIDES: Guide[] = [
       SRC.agFaq,
       SRC.agPlans,
       SRC.agAppeal,
+      SRC.agForm,
       SRC.claudeAppeal,
       SRC.claudeKey,
       SRC.claudeErrors,
@@ -468,7 +478,7 @@ export const GUIDES: Guide[] = [
       'Two mistakes are common: thinking that deleting the app cancels the plan, and thinking that cancelling refunds it. Cancelling only stops the next renewal; a refund is a separate request. And you cancel and request refunds where you paid.',
     ),
     publishedAt: '2026-12-09',
-    modifiedAt: '2026-12-09',
+    modifiedAt: '2026-12-23',
     sections: [
       {
         id: 'rules',
@@ -569,8 +579,8 @@ export const GUIDES: Guide[] = [
               [
                 b('ChatGPT 网页', 'ChatGPT on the web'),
                 b(
-                  '一般不退款；个人订阅在扣费后 7 天内、且没用过时，可以酌情退款，超过 7 天不按比例退。欧盟、英国、土耳其 14 天内可按比例退，韩国 7 天内没用过可全额退。',
-                  'Generally non-refundable. An unused individual subscription may be refunded at OpenAI’s discretion within seven days of the charge, with no prorated refund after that. The EU, UK and Turkey allow prorated refunds within 14 days; Korea allows a full refund within 7 days if unused.',
+                  '一般不退款；个人订阅在扣费后 7 天内、且没用过时，可以酌情退款，超过 7 天不按比例退。欧盟、英国、土耳其 14 天内可按比例退；韩国 7 天内没用过可全额退，其他情况按剩余时间退；巴西另有规则，首次退款在扣费后 7 天内可全额退。',
+                  'Generally non-refundable. An unused individual subscription may be refunded at OpenAI’s discretion within seven days of the charge, with no prorated refund after that. The EU, UK and Turkey allow prorated refunds within 14 days; Korea allows a full refund within 7 days if unused, otherwise a prorated one. Brazil has its own rules, with a full first refund within 7 days of the charge.',
                 ),
                 b(
                   '登录扣费的账号，在帮助中心对话里申请，一般 5 到 7 个工作日处理。',
@@ -580,8 +590,8 @@ export const GUIDES: Guide[] = [
               [
                 b('Google One / Google AI', 'Google One / Google AI'),
                 b(
-                  '大多数国家和地区不退款；欧洲经济区、英国和瑞士 14 天内可以撤回，韩国 7 天内没用过可以退。',
-                  'Non-refundable in most countries. The EEA, UK and Switzerland allow withdrawal within 14 days; Korea within 7 days if unused.',
+                  '大多数国家和地区不退款；欧洲经济区、英国和瑞士 14 天内可以撤回，韩国 7 天内没用过可以退，以色列可以申请按剩余天数退一部分。',
+                  'Non-refundable in most countries. The EEA, UK and Switzerland allow withdrawal within 14 days; Korea within 7 days if unused. Israel may allow a partial refund for the days left.',
                 ),
                 b('按 Google One 退款政策页的入口申请。', 'Use the route on the Google One refund policy page.'),
               ],
@@ -634,13 +644,17 @@ export const GUIDES: Guide[] = [
                 '先取消续费，再申请退款。在苹果申请退款不会顺带取消订阅。',
                 'Cancel the renewal first, then ask for a refund. An Apple refund request does not cancel the subscription.',
               ),
+              b(
+                '向银行提出扣款争议前想清楚。Claude 和 OpenAI 都写明，争议处理期间客服无法另外退款。',
+                'Think before disputing the charge with your bank. Claude and OpenAI both say support cannot issue a refund while a dispute is open.',
+              ),
             ],
           },
           {
             kind: 'p',
             text: b(
-              `账号被停用后要退款的人不少：截至 ${STATS_DATE}，本站整理的 113 条 Claude 停用自述里，有 36 条提到退款，结果有批准也有被拒。具体看各渠道的规则和个案。`,
-              `Many people ask for refunds after a suspension. As of ${STATS_DATE}, 36 of the 113 Claude reports on this site mention refunds, some approved and some refused. Outcomes depend on the channel’s rules and the case.`,
+              `账号被停用后要退款的人不少：截至 ${STATS_DATE}，本站整理的 201 条 Claude 停用自述里，有 54 条提到退款，结果有批准也有被拒。具体看各渠道的规则和个案。`,
+              `Many people ask for refunds after a suspension. As of ${STATS_DATE}, 54 of the 201 Claude reports on this site mention refunds, some approved and some refused. Outcomes depend on the channel’s rules and the case.`,
             ),
           },
           {
@@ -686,7 +700,7 @@ export const GUIDES: Guide[] = [
       'Suspensions often come without warning. This checklist has two parts, what to do now and what to do after a suspension, and every step follows an official help page.',
     ),
     publishedAt: '2026-12-09',
-    modifiedAt: '2026-12-09',
+    modifiedAt: '2026-12-23',
     sections: [
       {
         id: 'export',
@@ -702,7 +716,7 @@ export const GUIDES: Guide[] = [
             rows: [
               [
                 b('Claude', 'Claude'),
-                b('网页版：设置 → Privacy → Export data。手机 App 里不能导出。', 'Web: Settings → Privacy → Export data. Not available in the mobile apps.'),
+                b('网页版或桌面版：设置 → Privacy → Export data。手机 App 里不能导出。', 'Web or desktop app: Settings → Privacy → Export data. Not available in the mobile apps.'),
                 b(
                   '下载链接发到账号邮箱，24 小时后失效，可能只能用一次。上传过的原始文件不在导出里。',
                   'The link goes to your account email, expires after 24 hours and may work only once. Original uploaded files are not included.',
@@ -729,8 +743,8 @@ export const GUIDES: Guide[] = [
           {
             kind: 'p',
             text: b(
-              'Claude 的官方说明还写到：被停用的 Free、Pro、Max、Ultra 用户仍可登录导出或删除数据。所以就算已经被停用，也先试着登录导出。',
-              'Claude’s help page also says banned Free, Pro, Max and Ultra users can still sign in to export or delete their data. Even after a ban, try signing in to export first.',
+              'Claude 的官方说明还写到：被停用的 Free、Pro、Max、Ultra 用户仍可登录导出或删除数据。所以就算已经被停用，也先试着登录导出；能导出的内容可能因违规类型受限。',
+              'Claude’s help page also says banned Free, Pro, Max and Ultra users can still sign in to export or delete their data. Even after a ban, try signing in to export first; what you can export may be restricted depending on the violation.',
             ),
           },
         ],
@@ -767,8 +781,8 @@ export const GUIDES: Guide[] = [
                 'Use the error guide to confirm it is really a suspension. Limits, logins and regions do not need an appeal.',
               ),
               b(
-                '用受影响的账号，在官方入口提交一次：Claude 在 claude.ai/restricted；OpenAI 用停用邮件里的链接或官方申诉表；Antigravity 用官方申诉表。',
-                'Appeal once from the affected account through the official route: Claude at claude.ai/restricted; OpenAI through the link in the notice email or the official form; Antigravity through its official form.',
+                '用受影响的账号，在官方入口提交一次：Claude 在 claude.ai/restricted；OpenAI 用停用邮件里的链接或官方申诉表；Antigravity 用官方申诉页 antigravity.google.com/appeal。',
+                'Appeal once from the affected account through the official route: Claude at claude.ai/restricted; OpenAI through the link in the notice email or the official form; Antigravity at antigravity.google.com/appeal.',
               ),
               b(
                 '在申诉里写清楚用途、用的客户端，以及为什么认为是误判。',
@@ -779,8 +793,8 @@ export const GUIDES: Guide[] = [
                 'Stop the renewal so you are not charged while suspended.',
               ),
               b(
-                'Antigravity 恢复后，到 Google 账号的第三方授权页删掉不用的授权。申诉表写明，恢复后再次违规会永久停用。',
-                'After Antigravity is restored, remove unused third-party access in your Google Account. The appeal form states that repeat violations after reinstatement are permanent.',
+                'Antigravity 恢复后，到 Google 账号的第三方授权页删掉不用的授权。旧申诉表写明，恢复后再次违规会永久停用。',
+                'After Antigravity is restored, remove unused third-party access in your Google Account. The older appeal form states that repeat violations after reinstatement are permanent.',
               ),
             ],
           },
@@ -793,8 +807,8 @@ export const GUIDES: Guide[] = [
           {
             kind: 'p',
             text: b(
-              '三家官方都没有给出固定的申诉回复时间。下面是本站整理的公开自述里，作者最后一次更新时的状态。',
-              'None of the three vendors gives a fixed appeal response time. Below is the last status the authors reported in the public accounts this site has summarized.',
+              'Claude 和 OpenAI 的说明页没有写申诉多久会有答复。Antigravity 申诉页提交后会显示预计 24 到 72 小时，本站也有很多等得更久的记录。下面是本站整理的公开自述里，作者最后一次更新时的状态。',
+              'The Claude and OpenAI help pages do not say how long an appeal takes. The Antigravity appeal page shows an estimate of 24 to 72 hours after you submit, and many cases on this site waited longer. Below is the last status the authors reported in the public accounts this site has summarized.',
             ),
           },
           {
@@ -808,16 +822,16 @@ export const GUIDES: Guide[] = [
               b('没提申诉', 'No appeal stated'),
             ],
             rows: [
-              [b('Antigravity', 'Antigravity'), b('169', '169'), b('15', '15'), b('6', '6'), b('104', '104'), b('44', '44')],
-              [b('Claude', 'Claude'), b('113', '113'), b('18', '18'), b('44', '44'), b('19', '19'), b('32', '32')],
-              [b('Codex', 'Codex'), b('14', '14'), b('1', '1'), b('5', '5'), b('5', '5'), b('3', '3')],
+              [b('Antigravity', 'Antigravity'), b('384', '384'), b('30', '30'), b('10', '10'), b('266', '266'), b('78', '78')],
+              [b('Claude', 'Claude'), b('201', '201'), b('28', '28'), b('74', '74'), b('26', '26'), b('73', '73')],
+              [b('Codex', 'Codex'), b('18', '18'), b('2', '2'), b('9', '9'), b('5', '5'), b('2', '2')],
             ],
           },
           {
             kind: 'p',
             text: b(
-              `统计日期 ${STATS_DATE}。“还在等”是作者发帖或最后更新时的状态，不代表现在；这些是作者自述，不能当成恢复率。每个产品带日期的等待时间表，在对应的产品页里。`,
-              `Counted on ${STATS_DATE}. “Still waiting” is the status when the author posted or last updated, not today. These are the authors’ own accounts and are not a restoration rate. Dated wait-time tables are on each product page.`,
+              `统计日期 ${STATS_DATE}。“还在等”是作者发帖或最后更新时的状态，不代表现在；这些是作者自述，不能当成恢复率。写清楚等了几天的记录，单独统计在「申诉要等多久」页。`,
+              `Counted on ${STATS_DATE}. “Still waiting” is the status when the author posted or last updated, not today. These are the authors’ own accounts and are not a restoration rate. Cases with a stated wait are counted separately on the appeal wait times page.`,
             ),
           },
           {
@@ -825,7 +839,7 @@ export const GUIDES: Guide[] = [
             items: [
               link('/guides/error-messages', 'Claude、Codex、Antigravity 报错速查', 'Claude, Codex and Antigravity error messages explained'),
               link('/guides/cancel-and-refund', 'AI 会员取消与退款对照', 'Cancelling and refunding AI plans'),
-              link('/v/antigravity#wait', 'Antigravity 申诉等待时间', 'Antigravity appeal wait times'),
+              link('/appeal-times', '申诉要等多久', 'How long do appeals take?'),
               link('/v/claude', 'Claude 停用记录与处理步骤', 'Claude suspensions and what to do'),
               link('/appeal', '三家官方申诉入口', 'Official appeal forms for all three'),
             ],
@@ -840,6 +854,7 @@ export const GUIDES: Guide[] = [
       SRC.openaiAppeal,
       SRC.takeout,
       SRC.agAppeal,
+      SRC.agForm,
       SRC.agFaq,
     ],
   },
