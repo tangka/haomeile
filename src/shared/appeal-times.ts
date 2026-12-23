@@ -21,7 +21,7 @@ export interface AppealRow {
   staff?: true;
 }
 
-export const APPEAL_DATA_DATE = '2026-12-22';
+export const APPEAL_DATA_DATE = '2026-12-23';
 
 const b = (zh: string, en: string): Bi => ({ zh, en });
 const DAY = 24;
@@ -62,6 +62,7 @@ const waiting = (
 };
 
 const ag = settled('antigravity', 'restored');
+const agNo = settled('antigravity', 'refused');
 const agWait = (key: string, from: string | number, seen?: string) =>
   waiting('antigravity', key, from, seen);
 const cl = settled('claude', 'restored');
@@ -91,6 +92,7 @@ export const APPEAL_ROWS: AppealRow[] = [
   ag('x-2128349653909541276', DAY, about(1, 'd'), true),
   ag('google-210107', 22 * DAY, about(22, 'd'), true),
   ag('x-2125869674395009032', 30 * DAY, b('约 1 个月', 'About a month'), true),
+  agNo('google-217217', 7 * DAY, b('7 天', '7 days')),
   // Antigravity: still suspended when the author last posted.
   agWait('forum-195031', '2026-10-21', '2026-10-29'),
   agWait('forum-203618', '2026-11-18', '2026-11-22'),
@@ -206,12 +208,21 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('google-216652', '2026-12-04', '2026-12-21'),
   agWait('google-216752', 30),
   agWait('google-216759', 3),
-  agWait('google-216795', '2026-12-19', '2026-12-21'),
+  agWait('google-216795', 3),
   agWait('google-216806', 14),
   agWait('google-216887', 3),
   agWait('google-216927', '2026-12-21', '2026-12-22'),
   agWait('google-216929', 11),
   agWait('google-216930', 17),
+  agWait('x-2129721690158772583', 9),
+  agWait('google-216584', 14),
+  agWait('google-214343', '2026-12-05', '2026-12-23'),
+  agWait('google-215991', '2026-12-03', '2026-12-19'),
+  agWait('google-216995', '2026-12-19', '2026-12-22'),
+  agWait('google-217074', 12),
+  agWait('google-217090', 24),
+  agWait('google-217115', 7),
+  agWait('google-217224', 3),
   // Claude
   cl('x-2126796766767104043', 3, about(3, 'h')),
   cl('x-2132378073756791067', 3.5, b('3 个多小时', 'Over 3 hours')),
@@ -233,6 +244,7 @@ export const APPEAL_ROWS: AppealRow[] = [
   waiting('claude', 'reddit-1xyzkh4', '2026-11-05', '2026-11-18'),
   waiting('claude', 'reddit-1yfmdvk', '2026-11-16', '2026-12-08'),
   waiting('claude', 'github-111884', '2026-10-25', '2026-11-23'),
+  waiting('claude', 'github-113950', '2026-11-18', '2026-12-04'),
   // Codex / ChatGPT
   cx('openai-community-1384852', 7 * DAY, about(7, 'd')),
   cx('x-2130088077523907022', 30 * DAY, b('将近 1 个月', 'Nearly a month')),
@@ -253,6 +265,10 @@ export const SUSPENDED_AGAIN: { key: string; label: Bi }[] = [
   { key: 'antigravity-google-206372', label: b('3 天后', '3 days later') },
   { key: 'antigravity-google-205388', label: b('6 天后', '6 days later') },
   { key: 'antigravity-google-204538', label: b('两周内', 'Within two weeks') },
+  {
+    key: 'antigravity-google-217054',
+    label: b('只测试了一次，下次登录时发现', 'On returning after one test chat'),
+  },
   { key: 'antigravity-forum-204089', label: b('再次使用前', 'Before using it again') },
 ];
 
@@ -263,6 +279,8 @@ export const PAGE_SAYS_FINE = [
   'antigravity-google-209194',
   'antigravity-google-213890',
   'antigravity-google-215497',
+  'antigravity-google-210837',
+  'antigravity-google-215815',
 ];
 
 /** Banned Claude accounts whose owners found access back without a new decision. */
@@ -304,6 +322,7 @@ export const APPEAL_STATS = {
   formWithin4: within(form, 4),
   formMedianHours: Math.round(median(form)),
   staff: staff.length,
+  agRefused: rowsFor('antigravity', 'refused').length,
   agWaiting: agWaiting.length,
   agWaiting7: beyond(agWaiting, 7),
   agWaiting14: beyond(agWaiting, 14),
@@ -368,8 +387,8 @@ export const APPEAL_PAGE = {
   ),
   asOf: b('数据截至', 'Data as of'),
   chartTitle: b(
-    'Antigravity：每个方块是一条记录',
-    'Antigravity: each square is one case',
+    'Antigravity 恢复和等待分布，每个方块代表一条记录',
+    'Antigravity restorations and pending appeals, one square per case',
   ),
   chartAlt: b(
     `Antigravity 申诉等待天数分布。${s.form} 条申诉恢复记录集中在前 4 天；${s.staff} 条在联系上工作人员后恢复；${s.agWaiting} 条最后更新时仍在等，其中 ${s.agWaiting7} 条已等了 7 天以上。`,
@@ -390,8 +409,8 @@ export const APPEAL_PAGE = {
   legendWaiting: b('还在等', 'Still waiting'),
   readTitle: b('这张图说明什么', 'What the chart shows'),
   readCluster: b(
-    `恢复集中在前 4 天。超过 4 天、又没提到联系过工作人员的恢复记录，只有 ${formLate} 条。`,
-    `Restorations cluster in the first 4 days. Only ${formLate} came later than that without the author mentioning staff.`,
+    `恢复集中在前 4 天。超过 4 天、又没提到联系过工作人员的恢复记录，只有 ${formLate} 条。另有 ${s.agRefused} 条被拒记录，等待时间列在下方明细中。`,
+    `Restorations cluster in the first 4 days. Only ${formLate} came later than that without the author mentioning staff. The table below also lists wait times for declined appeals (${s.agRefused}).`,
   ),
   readStaff: b(
     `拖得久还能恢复的，多半联系上了人。${s.staff} 条恢复记录的作者提到 Google 工作人员联系过或帮过忙，其中两条分别等了 22 天和约 1 个月。`,
@@ -411,8 +430,8 @@ export const APPEAL_PAGE = {
     'Days 0 to 3: wait. Support replies on the forum say resubmitting does not speed things up. Sign out and back in once a day to check.',
   ),
   step2: b(
-    `第 4 到 7 天：打开官方申诉页看状态。有 ${PAGE_SAYS_FINE.length} 条记录是页面显示正常、应用仍报 403，作者重新授权也没解决。遇到这种情况，在应用里提交反馈日志，并留好截图。`,
-    `Days 4 to 7: check the status on the official appeal page. In ${PAGE_SAYS_FINE.length} cases the page said access was fine while the app still returned a 403, and signing in again did not fix it. If that happens, send feedback logs from the app and keep screenshots.`,
+    `第 4 到 7 天：打开官方申诉页看状态。有 ${PAGE_SAYS_FINE.length} 条记录的申诉页显示权限正常，应用却仍提示停用。遇到这种情况，在应用里提交反馈日志，并留好截图。`,
+    `Days 4 to 7: check the status on the official appeal page. In ${PAGE_SAYS_FINE.length} cases the page showed active access while the app still reported a suspension. If that happens, send feedback logs from the app and keep screenshots.`,
   ),
   step3: b(
     '超过 7 天：先处理扣费。多条记录写到，Google One 客服看不到申诉进度，只能处理账单。决定不续费的话，在下个扣费日前取消。',
