@@ -21,7 +21,7 @@ export interface AppealRow {
   staff?: true;
 }
 
-export const APPEAL_DATA_DATE = '2026-12-23';
+export const APPEAL_DATA_DATE = '2026-12-24';
 
 const b = (zh: string, en: string): Bi => ({ zh, en });
 const DAY = 24;
@@ -142,7 +142,7 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('x-2129437213989769495', '2026-12-04', '2026-12-06'),
   agWait('google-209928', 3),
   agWait('reddit-1yemcro', 15),
-  agWait('google-210906', '2026-12-02', '2026-12-08'),
+  agWait('google-210906', '2026-12-02', '2026-12-18'),
   agWait('google-210914', '2026-12-04', '2026-12-08'),
   agWait('x-2130342284289859747', 3),
   agWait('x-2130447254959829081', 14),
@@ -185,7 +185,7 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('google-215497', '2026-12-12', '2026-12-17'),
   agWait('google-215567', '2026-12-03', '2026-12-18'),
   agWait('x-2130197605707874324', '2026-12-01', '2026-12-11'),
-  agWait('google-212488', '2026-12-08', '2026-12-19'),
+  agWait('google-212488', '2026-12-08', '2026-12-22'),
   agWait('google-214331', '2026-12-04', '2026-12-18'),
   agWait('google-215596', '2026-12-02', '2026-12-18'),
   agWait('google-215604', '2026-12-17', '2026-12-18'),
@@ -205,7 +205,7 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('google-216468', 30),
   agWait('google-216598', '2026-12-17', '2026-12-21'),
   agWait('google-216619', 3),
-  agWait('google-216652', '2026-12-04', '2026-12-21'),
+  agWait('google-216652', '2026-12-04', '2026-12-23'),
   agWait('google-216752', 30),
   agWait('google-216759', 3),
   agWait('google-216795', 3),
@@ -215,7 +215,7 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('google-216929', 11),
   agWait('google-216930', 17),
   agWait('x-2129721690158772583', 9),
-  agWait('google-216584', 14),
+  agWait('google-216584', 20),
   agWait('google-214343', '2026-12-05', '2026-12-23'),
   agWait('google-215991', '2026-12-03', '2026-12-19'),
   agWait('google-216995', '2026-12-19', '2026-12-22'),
@@ -223,6 +223,23 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('google-217090', 24),
   agWait('google-217115', 7),
   agWait('google-217224', 3),
+  {
+    key: 'antigravity-x-2126486588989530611',
+    vendor: 'antigravity',
+    outcome: 'waiting',
+    hours: 20,
+    label: b('至少 20 小时', 'At least 20 hours'),
+  },
+  agWait('x-2130562035171905848', 12),
+  agWait('google-216600', 3),
+  agWait('google-217264', '2026-12-21', '2026-12-23'),
+  agWait('google-217285', 3),
+  agWait('google-217336', '2026-12-15', '2026-12-23'),
+  // 217411 reports 42 days since the first filing, beyond the 31-day limit.
+  agWait('google-217425', 19),
+  agWait('google-217470', '2026-12-23', '2026-12-24'),
+  agWait('google-217473', 7),
+  agWait('google-217534', '2026-12-17', '2026-12-24'),
   // Claude
   cl('x-2126796766767104043', 3, about(3, 'h')),
   cl('x-2132378073756791067', 3.5, b('3 个多小时', 'Over 3 hours')),
@@ -263,12 +280,17 @@ export const SUSPENDED_AGAIN: { key: string; label: Bi }[] = [
   { key: 'antigravity-google-201493', label: b('几小时后', 'Hours later') },
   { key: 'antigravity-forum-202911', label: b('第二天', 'The next day') },
   { key: 'antigravity-google-213876', label: b('第二天', 'The next day') },
+  { key: 'antigravity-google-217426', label: b('约 36 小时后', 'About 36 hours later') },
   { key: 'antigravity-google-206372', label: b('3 天后', '3 days later') },
   { key: 'antigravity-google-205388', label: b('6 天后', '6 days later') },
   { key: 'antigravity-google-204538', label: b('两周内', 'Within two weeks') },
   {
     key: 'antigravity-google-217054',
     label: b('只测试了一次，下次登录时发现', 'On returning after one test chat'),
+  },
+  {
+    key: 'antigravity-google-217271',
+    label: b('同步云端文件时，间隔未说明', 'During a Drive sync, interval unspecified'),
   },
   { key: 'antigravity-forum-204089', label: b('再次使用前', 'Before using it again') },
 ];
@@ -278,6 +300,7 @@ export const PAGE_SAYS_FINE = [
   'antigravity-google-205018',
   'antigravity-google-207710',
   'antigravity-google-209194',
+  'antigravity-google-212838',
   'antigravity-google-213890',
   'antigravity-google-215497',
   'antigravity-google-210837',
