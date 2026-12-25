@@ -6,6 +6,7 @@ import {
   APPEAL_ANSWERS,
   APPEAL_DATA_DATE,
   APPEAL_PAGE as t,
+  APPEAL_PUBLISHED_DATE,
   APPEAL_ROWS,
   SUSPENDED_AGAIN,
   type AppealVendor,
@@ -49,7 +50,7 @@ const jsonLd = [
     url: SITE + path,
     mainEntityOfPage: SITE + path,
     inLanguage: 'zh-CN',
-    datePublished: APPEAL_DATA_DATE,
+    datePublished: APPEAL_PUBLISHED_DATE,
     dateModified: APPEAL_DATA_DATE,
     author: { '@id': SITE + '/#org' },
     publisher: { '@id': SITE + '/#org' },
@@ -81,7 +82,7 @@ const jsonLd = [
   path={path}
   current={path}
   ogType="article"
-  publishedTime={APPEAL_DATA_DATE}
+  publishedTime={APPEAL_PUBLISHED_DATE}
   modifiedTime={APPEAL_DATA_DATE}
   jsonLd={jsonLd}
 >

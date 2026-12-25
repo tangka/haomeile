@@ -21,6 +21,8 @@ export interface AppealRow {
   staff?: true;
 }
 
+/** The day /appeal-times went live. It stays put when the data is refreshed. */
+export const APPEAL_PUBLISHED_DATE = '2026-12-21';
 export const APPEAL_DATA_DATE = '2026-12-24';
 
 const b = (zh: string, en: string): Bi => ({ zh, en });

@@ -4,6 +4,7 @@ import {
   APPEAL_ANSWERS,
   APPEAL_DATA_DATE,
   APPEAL_PAGE,
+  APPEAL_PUBLISHED_DATE,
   APPEAL_ROWS,
   APPEAL_STATS,
   APPEAL_TEASER,
@@ -33,6 +34,11 @@ describe('appeal wait data', () => {
       ...QUIETLY_BACK,
     ])
       expect(byKey.has(key), key).toBe(true);
+  });
+
+  it('keeps the first publication date when the data is refreshed', () => {
+    expect(APPEAL_PUBLISHED_DATE).toBe('2026-12-21');
+    expect(APPEAL_DATA_DATE >= APPEAL_PUBLISHED_DATE).toBe(true);
   });
 
   it('agrees with the reviewed outcome of every case', () => {
