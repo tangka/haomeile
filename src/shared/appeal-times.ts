@@ -23,7 +23,7 @@ export interface AppealRow {
 
 /** The day /appeal-times went live. It stays put when the data is refreshed. */
 export const APPEAL_PUBLISHED_DATE = '2026-12-21';
-export const APPEAL_DATA_DATE = '2026-12-24';
+export const APPEAL_DATA_DATE = '2026-12-27';
 
 const b = (zh: string, en: string): Bi => ({ zh, en });
 const DAY = 24;
@@ -210,11 +210,9 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('google-216652', '2026-12-04', '2026-12-23'),
   agWait('google-216752', 30),
   agWait('google-216759', 3),
-  agWait('google-216795', 3),
+  agWait('google-216795', 7),
   agWait('google-216806', 14),
-  agWait('google-216887', 3),
   agWait('google-216927', '2026-12-21', '2026-12-22'),
-  agWait('google-216929', 11),
   agWait('google-216930', 17),
   agWait('x-2129721690158772583', 9),
   agWait('google-216584', 20),
@@ -238,10 +236,27 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('google-217285', 3),
   agWait('google-217336', '2026-12-15', '2026-12-23'),
   // 217411 reports 42 days since the first filing, beyond the 31-day limit.
-  agWait('google-217425', 19),
+  agWait('google-217425', '2026-12-04', '2026-12-25'),
   agWait('google-217470', '2026-12-23', '2026-12-24'),
   agWait('google-217473', 7),
   agWait('google-217534', '2026-12-17', '2026-12-24'),
+  agWait('google-217587', '2026-12-16', '2026-12-24'),
+  agWait('google-217593', 23),
+  agWait('google-217695', 1),
+  agWait('google-217740', '2026-11-29', '2026-12-25'),
+  agWait('google-217769', '2026-12-24', '2026-12-25'),
+  agWait('google-217918', 3),
+  agWait('google-218045', '2026-12-24', '2026-12-26'),
+  {
+    key: 'antigravity-google-218075',
+    vendor: 'antigravity',
+    outcome: 'waiting',
+    hours: 165 + 44 / 60,
+    label: b('至少 165 小时 44 分', 'At least 165 hours 44 minutes'),
+  },
+  agWait('google-218092', 2),
+  agWait('google-218143', '2026-12-23', '2026-12-26'),
+  agWait('google-218349', '2026-12-25', '2026-12-27'),
   // Claude
   cl('x-2126796766767104043', 3, about(3, 'h')),
   cl('x-2132378073756791067', 3.5, b('3 个多小时', 'Over 3 hours')),
@@ -252,6 +267,7 @@ export const APPEAL_ROWS: AppealRow[] = [
   cl('github-110572', DAY, b('1 天内', 'Within a day')),
   cl('x-2122863073694523573', DAY, about(1, 'd')),
   cl('x-2126117310863949824', DAY, about(1, 'd')),
+  clNo('reddit-1ysiuds', 0.5, b('30 分钟', '30 minutes')),
   clNo('reddit-1ylcwph', 2, b('不到 2 小时', 'Under 2 hours')),
   clNo('x-2131472142781079746', 2, b('2 小时内', 'Within 2 hours')),
   clNo('x-2131077286325870797', 2, about(2, 'h')),
@@ -283,6 +299,8 @@ export const SUSPENDED_AGAIN: { key: string; label: Bi }[] = [
   { key: 'antigravity-forum-202911', label: b('第二天', 'The next day') },
   { key: 'antigravity-google-213876', label: b('第二天', 'The next day') },
   { key: 'antigravity-google-217426', label: b('约 36 小时后', 'About 36 hours later') },
+  { key: 'antigravity-google-217571', label: b('2 天后', '2 days later') },
+  { key: 'antigravity-google-216929', label: b('3 天后', '3 days later') },
   { key: 'antigravity-google-206372', label: b('3 天后', '3 days later') },
   { key: 'antigravity-google-205388', label: b('6 天后', '6 days later') },
   { key: 'antigravity-google-204538', label: b('两周内', 'Within two weeks') },
@@ -307,6 +325,7 @@ export const PAGE_SAYS_FINE = [
   'antigravity-google-215497',
   'antigravity-google-210837',
   'antigravity-google-215815',
+  'antigravity-google-218340',
 ];
 
 /** Banned Claude accounts whose owners found access back without a new decision. */
@@ -316,6 +335,7 @@ export const QUIETLY_BACK = [
   'claude-x-2126241722527318148',
   'claude-x-2126699868307816653',
   'claude-x-2130494887481229504',
+  'claude-x-2136368650336481547',
 ];
 
 export const rowsFor = (vendor: AppealVendor, outcome: AppealOutcome) =>
@@ -471,8 +491,8 @@ export const APPEAL_PAGE = {
     'The page may show a longer estimate. Three authors were quoted about 10 days.',
   ),
   clBack: b(
-    `以前被封过的老号，先重新登录一次。有 ${QUIETLY_BACK.length} 条记录的作者没提到新的批准通知，登录时才发现账号已经能用，其中 4 条集中在 11 月 26 日到 28 日。`,
-    `If an old account was banned, try signing in again. In ${QUIETLY_BACK.length} cases the author mentioned no new decision and simply found the account working, 4 of them between November 26 and 28.`,
+    `以前被封过的老号，先重新登录一次。有 ${QUIETLY_BACK.length} 条记录的作者发现账号已经恢复，没提到新的批准通知。其中 4 条集中在 11 月 26 日到 28 日。`,
+    `If an old account was banned, try signing in again. In ${QUIETLY_BACK.length} cases the authors found they had access again without mentioning a new approval notice. Four of those reports came between November 26 and 28.`,
   ),
   clPlan: b(
     '恢复后常常变成免费版。停用期间被取消的付费套餐，需要自己重新订阅。',
