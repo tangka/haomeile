@@ -23,7 +23,7 @@ export interface AppealRow {
 
 /** The day /appeal-times went live. It stays put when the data is refreshed. */
 export const APPEAL_PUBLISHED_DATE = '2026-12-21';
-export const APPEAL_DATA_DATE = '2026-12-27';
+export const APPEAL_DATA_DATE = '2026-12-28';
 
 const b = (zh: string, en: string): Bi => ({ zh, en });
 const DAY = 24;
@@ -92,6 +92,14 @@ export const APPEAL_ROWS: AppealRow[] = [
   ag('x-2130788395710562415', 1, about(1, 'h'), true),
   ag('x-2127628097457373326', 10, b('不到 1 天', 'Under a day'), true),
   ag('x-2128349653909541276', DAY, about(1, 'd'), true),
+  // This wait is for a second suspension. The author contacted staff
+  // but could not say which channel resolved it.
+  ag(
+    'google-217271',
+    8 * DAY,
+    b('再次停用后约 8 天', 'About 8 days after a second suspension'),
+    true,
+  ),
   ag('google-210107', 22 * DAY, about(22, 'd'), true),
   ag('x-2125869674395009032', 30 * DAY, b('约 1 个月', 'About a month'), true),
   agNo('google-217217', 7 * DAY, b('7 天', '7 days')),
@@ -201,7 +209,6 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('x-2133469259103662123', '2026-12-17', '2026-12-18'),
   agWait('reddit-1yo4p6b', '2026-12-06', '2026-12-16'),
   agWait('google-216302', '2026-12-04', '2026-12-20'),
-  agWait('google-216422', '2026-12-17', '2026-12-21'),
   agWait('google-216425', '2026-12-13', '2026-12-21'),
   agWait('google-216427', '2026-12-04', '2026-12-21'),
   agWait('google-216468', 30),
@@ -257,6 +264,20 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('google-218092', 2),
   agWait('google-218143', '2026-12-23', '2026-12-26'),
   agWait('google-218349', '2026-12-25', '2026-12-27'),
+  agWait('google-218174', 15),
+  {
+    key: 'antigravity-google-218311',
+    vendor: 'antigravity',
+    outcome: 'waiting',
+    hours: 82,
+    label: b('至少 82 小时', 'At least 82 hours'),
+  },
+  agWait('google-218379', 3),
+  // 218417 says over a month, without an exact day count for this chart.
+  agWait('google-218469', 7),
+  agWait('google-218620', 23),
+  agWait('google-218700', '2026-12-24', '2026-12-28'),
+  agWait('google-218722', '2026-12-25', '2026-12-28'),
   // Claude
   cl('x-2126796766767104043', 3, about(3, 'h')),
   cl('x-2132378073756791067', 3.5, b('3 个多小时', 'Over 3 hours')),
@@ -368,6 +389,7 @@ export const APPEAL_STATS = {
   formWithin4: within(form, 4),
   formMedianHours: Math.round(median(form)),
   staff: staff.length,
+  staffAfterWeek: beyond(staff, 7),
   agRefused: rowsFor('antigravity', 'refused').length,
   agWaiting: agWaiting.length,
   agWaiting7: beyond(agWaiting, 7),
@@ -459,8 +481,8 @@ export const APPEAL_PAGE = {
     `Restorations cluster in the first 4 days. Only ${formLate} came later than that without the author mentioning staff. The table below also lists wait times for declined appeals (${s.agRefused}).`,
   ),
   readStaff: b(
-    `拖得久还能恢复的，多半联系上了人。${s.staff} 条恢复记录的作者提到 Google 工作人员联系过或帮过忙，其中两条分别等了 22 天和约 1 个月。`,
-    `Late restorations mostly involved a person. In ${s.staff} cases the author mentioned contact or help from Google staff; two of those took 22 days and about a month.`,
+    `有 ${s.staff} 条恢复记录提到联系过 Google 工作人员，其中 ${s.staffAfterWeek} 条等了至少 7 天。有的作者同时走了几个申诉渠道，自己也不确定哪个起了作用。`,
+    `In ${s.staff} cases the authors reported contact with Google staff before access returned. In ${s.staffAfterWeek} of those cases they waited at least 7 days. Some tried several channels and could not tell which one worked.`,
   ),
   readSilent: b(
     '恢复时不一定有邮件。多位作者是退出再登录，才发现已经能用了。',

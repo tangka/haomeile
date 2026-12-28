@@ -62,10 +62,18 @@ describe('appeal wait data', () => {
       ).map((row) => row.hours);
     // 最长 5 天多
     expect(Math.floor(Math.max(...hours('antigravity', 'restored')) / 24)).toBe(5);
-    // 其中两条分别等了 22 天和约 1 个月
-    expect(
-      APPEAL_ROWS.filter((row) => row.staff && row.hours >= 7 * 24).length,
-    ).toBe(2);
+    // 联系工作人员后恢复、等了至少一周的记录
+    const longStaffWaits = APPEAL_ROWS.filter(
+      (row) =>
+        row.vendor === 'antigravity' &&
+        row.outcome === 'restored' &&
+        row.staff &&
+        row.hours >= 7 * 24,
+    );
+    expect(APPEAL_STATS.staffAfterWeek).toBe(longStaffWaits.length);
+    expect(longStaffWaits.map((row) => row.hours / 24)).toEqual(
+      expect.arrayContaining([8, 22, 30]),
+    );
     // Claude：恢复记录全部在 1 天内，最快约 3 小时；等了 13 到 29 天
     expect(APPEAL_STATS.clYesWithinDay).toBe(APPEAL_STATS.clYes);
     expect(Math.min(...hours('claude', 'restored'))).toBe(3);
