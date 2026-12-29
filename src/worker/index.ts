@@ -18,6 +18,7 @@ export interface AppOptions {
   verifyAdministrator?: typeof verifyAccess;
   basicChallenge?: boolean;
   readRadarOverview?: ReadRadarOverview;
+  onRadarRead?: (request: Request) => Promise<void>;
   radarEmailRoutes?: Hono<AppEnv>;
   radarEmailReady?: boolean;
   readRadarEmailCapacity?: () => Promise<RadarCapacityReport>;
@@ -147,7 +148,12 @@ export function createApp(options: AppOptions = {}) {
     ),
   );
   app.get('*', (c) =>
-    servePage(c, options.readRadarOverview, options.radarEmailReady),
+    servePage(
+      c,
+      options.readRadarOverview,
+      options.radarEmailReady,
+      options.onRadarRead,
+    ),
   );
   return app;
 }

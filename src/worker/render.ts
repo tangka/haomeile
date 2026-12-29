@@ -379,6 +379,7 @@ export async function servePage(
   c: Context<AppEnv>,
   readRadarOverview?: ReadRadarOverview,
   radarEmailReady = false,
+  onRadarRead?: (request: Request) => Promise<void>,
 ): Promise<Response> {
   const url = new URL(c.req.url);
   const site = siteOrigin(c.env.SITE_ORIGIN);
@@ -411,6 +412,7 @@ export async function servePage(
     });
   let assetPath = requestedPath;
   let radarAccessible = false;
+  let hasForecast = false;
   // Fetch directory assets internally so their canonical redirects cannot drop form query parameters.
   if (
     [
@@ -478,6 +480,7 @@ export async function servePage(
       });
     const overview = radarAccessible ? readRadarOverview?.() : null;
     if (overview) {
+      hasForecast = true;
       const ageMinutes = Math.max(
         0,
         Math.floor((Date.now() - Date.parse(overview.generatedAt)) / 60_000),
@@ -1162,7 +1165,22 @@ export async function servePage(
     response.headers.delete('ETag');
     response.headers.delete('Last-Modified');
   }
-  if (path === '/radar') response.headers.append('Vary', 'Cookie');
+  if (path === '/radar') {
+    response.headers.append('Vary', 'Cookie');
+    if (
+      hasForecast &&
+      status === 200 &&
+      c.req.method === 'GET' &&
+      onRadarRead
+    ) {
+      try {
+        await onRadarRead(c.req.raw);
+      } catch {
+        // Observing traffic must never block access or log request details.
+        console.warn('Radar observation unavailable');
+      }
+    }
+  }
   if (path === '/radar/email') {
     response.headers.set('Cache-Control', 'private, no-store');
     response.headers.set('Referrer-Policy', 'no-referrer');

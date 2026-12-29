@@ -6,6 +6,7 @@ import { runInNewContext } from 'node:vm';
 import { openRuntime } from '../../src/server';
 import { createRadarEmail } from '../../src/server/radar-email';
 import { createRadarEmailStore } from '../../src/server/radar-email-store';
+import { startRadarObservation } from '../../src/server/radar-observation';
 import { hashSecret } from '../../src/worker/lib/crypto';
 import { decodeHtml } from '../../src/worker/localize';
 import type { TombstoneRow } from '../../src/worker/types';
@@ -134,6 +135,10 @@ const stored = (runtime: Runtime, id: string) =>
   runtime.env.DB.prepare('SELECT * FROM tombstones WHERE id=?')
     .bind(id)
     .first<TombstoneRow>();
+const radarReads = (runtime: Runtime) =>
+  runtime.env.DB.prepare(
+    "SELECT COALESCE(SUM(count),0) AS n FROM rate_limits WHERE key GLOB 'radar_watch:*'",
+  ).first<number>('n');
 
 describe('production Bun runtime with real assets, HTMLRewriter and SQLite', () => {
   test('sticks to the signup provider after enabling new senders or removing the original one', async () => {
@@ -585,6 +590,7 @@ describe('production Bun runtime with real assets, HTMLRewriter and SQLite', () 
       MEASUREMENT_ID,
       key,
     );
+    await startRadarObservation(opened.env.DB);
     expect(opened.radar!.read()).toBeNull();
     opened.radar!.start();
     opened.radar!.start();
@@ -660,6 +666,7 @@ describe('production Bun runtime with real assets, HTMLRewriter and SQLite', () 
     const otherNetworkHtml = await otherNetwork.text();
     expect(otherNetworkHtml).toContain('data-radar-verify');
     expect(otherNetworkHtml).not.toMatch(/reset-radar-qr|<strong>18%/);
+    expect(await radarReads(opened)).toBe(0);
     const [zh, en] = await Promise.all([
       request(opened, '/radar', undefined, headers),
       request(opened, '/en/radar/index.html', undefined, headers),
@@ -683,6 +690,7 @@ describe('production Bun runtime with real assets, HTMLRewriter and SQLite', () 
     }
 
     const { opened: noRadar } = await runtime();
+    await startRadarObservation(noRadar.env.DB);
     const lockedBeforeData = await request(noRadar, '/radar');
     const lockedBeforeDataHtml = await lockedBeforeData.text();
     expect(lockedBeforeDataHtml).toContain('data-radar-verify');
@@ -700,6 +708,7 @@ describe('production Bun runtime with real assets, HTMLRewriter and SQLite', () 
     expect(openWithoutDataHtml).not.toContain('reset-radar-qr.jpg');
     expect(openWithoutDataHtml).toContain('暂未获取到额度重置预测。');
     expect(openWithoutDataHtml).not.toContain('data-radar-verify');
+    expect(await radarReads(noRadar)).toBe(0);
 
     expect(
       fetchMock.mock.calls.filter(([target]) =>
@@ -799,12 +808,27 @@ describe('production Bun runtime with real assets, HTMLRewriter and SQLite', () 
       key,
       'false',
     );
+    await startRadarObservation(opened.env.DB);
+    expect((await request(opened, '/radar')).status).toBe(200);
+    expect(await radarReads(opened)).toBe(0);
     opened.radar!.start();
     await Bun.sleep(0);
 
-    for (const path of ['/radar', '/en/radar/index.html']) {
+    const head = await opened.app.fetch(
+      new Request(SITE + '/radar', {
+        method: 'HEAD',
+        headers: { 'CF-Connecting-IP': '203.0.113.17' },
+      }),
+      opened.env,
+    );
+    expect(head.status).toBe(200);
+    expect((await request(opened, '/en/radar/email')).status).toBe(200);
+    expect(await radarReads(opened)).toBe(0);
+
+    for (const [index, path] of ['/radar', '/en/radar/index.html'].entries()) {
       const response = await request(opened, path);
       expect(response.status).toBe(200);
+      expect(await radarReads(opened)).toBe(index + 1);
       expect(response.headers.get('cache-control')).toBe('private, no-store');
       expect(response.headers.has('set-cookie')).toBe(false);
       const html = await response.text();
@@ -863,6 +887,7 @@ describe('production Bun runtime with real assets, HTMLRewriter and SQLite', () 
     expect(verify.status).toBe(404);
     expect(verify.headers.has('set-cookie')).toBe(false);
     expect((await request(opened, '/api/radar')).status).toBe(404);
+    expect(await radarReads(opened)).toBe(2);
     const submission = await request(opened, '/api/tombstones', input);
     expect(submission.status).toBe(400);
     expect(await submission.json()).toMatchObject({

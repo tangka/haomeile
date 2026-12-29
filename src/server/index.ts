@@ -24,6 +24,7 @@ import {
 } from './community';
 import { correctCommunitySources } from './community-corrections';
 import { createRadarOverview } from './radar';
+import { observeRadarRead, startRadarObservation } from './radar-observation';
 import { createRadarEmail } from './radar-email';
 import {
   createRadarPushTracker,
@@ -122,6 +123,7 @@ export async function openRuntime(
       readRadarEmailCapacity: async () =>
         radarCapacityReport(await radarEmail.capacity.snapshot()),
       readRadarOverview: radar?.read,
+      onRadarRead: (request) => observeRadarRead(env, request),
       onPublishPaths: (paths) => {
         void notifySearchEngines(paths, pushOptions).catch(() => {});
       },
@@ -163,6 +165,7 @@ async function main() {
       'update-community',
       'correct-community-source',
       'notify-search',
+      'observe-radar',
     ].includes(command)
   )
     throw new Error('Unknown server command');
@@ -173,6 +176,10 @@ async function main() {
     runtime;
   if (command !== 'serve') {
     try {
+      if (command === 'observe-radar') {
+        console.log(JSON.stringify(await startRadarObservation(env.DB)));
+        return;
+      }
       if (command === 'notify-search') {
         const extra = process.argv.slice(3);
         if (extra.length) {

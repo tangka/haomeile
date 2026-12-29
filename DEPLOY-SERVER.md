@@ -94,6 +94,24 @@ node scripts/auto-release.mjs --publish-tips
 
 在 `/etc/haomeile/haomeile.env` 将 `RADAR_HUMAN_CHECK` 设为 `false` 并重启应用，可暂时开放雷达。开放期间，直接进入预测页的访问纳入现有统计。把配置设为 `true` 或移除这一项，再重启即可恢复雷达验证。这个开关仅适用于雷达页面。
 
+### 临时观察雷达页访问
+
+以 `haomeile` 服务用户在现有服务环境运行 `/opt/haomeile/current/haomeile-server observe-radar`。命令返回 UTC 起止时间。24 小时内重复执行沿用原窗口，应用重启也不延长。默认不采集，到期自动停止，无需重启。它不更改人机验证、限流或邮件订阅。
+
+仅统计实际提供预测数据的中英文雷达页 GET。服务端按分钟、粗略客户端类别和每日更换的网络标识汇总，使用北京时间划分日期。计数不含原始 IP、完整请求头、查询参数、邮件或预测值。记录用已有 `rate_limits` 短期清理机制，独立于验证和访问限额。用只读连接按窗口查汇总，参数为命令返回的 `start` 换算成的 Unix 毫秒数。
+
+```sql
+WITH matched AS (
+  SELECT window_start, count, substr(key, length('radar_watch:' || ?1 || ':') + 1) AS tail
+  FROM rate_limits WHERE key GLOB 'radar_watch:' || ?1 || ':*'
+)
+SELECT window_start, substr(tail, 1, instr(tail, ':') - 1) AS category, sum(count) AS requests
+FROM matched
+GROUP BY window_start, category ORDER BY window_start;
+```
+
+排查规律访问时，在服务器内按同一窗口的完整键分组，比较活跃分钟数、跨度和间隔。跨午夜不关联网络。排除站点自检、预取、分享预览和正常索引。客户端类别来自请求头，仅作线索。共享网络的访问量或单次高峰不足以判定有人持续抓取。
+
 ## 社区资料导入
 
 首批经复核的公开来源摘要位于 `docs/research/community-cases.json`，来源和证据边界见同目录 README。它们不是原作者向本站提交的投稿，按 `origin=community` 单独计数，不进入自愿上报及曲线。用户投稿仍不接受来源链接或自行提供的翻译字段。
