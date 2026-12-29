@@ -23,7 +23,7 @@ export interface AppealRow {
 
 /** The day /appeal-times went live. It stays put when the data is refreshed. */
 export const APPEAL_PUBLISHED_DATE = '2026-12-21';
-export const APPEAL_DATA_DATE = '2026-12-28';
+export const APPEAL_DATA_DATE = '2026-12-29';
 
 const b = (zh: string, en: string): Bi => ({ zh, en });
 const DAY = 24;
@@ -131,7 +131,7 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('google-206539', 14),
   agWait('google-206658', 5),
   agWait('google-203447', 7),
-  agWait('google-206685', '2026-11-26', '2026-12-07'),
+  agWait('google-206685', 4),
   agWait('google-206731', '2026-11-17', '2026-11-29'),
   agWait('google-206829', '2026-11-26', '2026-11-29'),
   agWait('x-2126956292761887163', 17),
@@ -262,7 +262,7 @@ export const APPEAL_ROWS: AppealRow[] = [
     label: b('至少 165 小时 44 分', 'At least 165 hours 44 minutes'),
   },
   agWait('google-218092', 2),
-  agWait('google-218143', '2026-12-23', '2026-12-26'),
+  agWait('google-218143', 5),
   agWait('google-218349', '2026-12-25', '2026-12-27'),
   agWait('google-218174', 15),
   {
@@ -278,6 +278,16 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('google-218620', 23),
   agWait('google-218700', '2026-12-24', '2026-12-28'),
   agWait('google-218722', '2026-12-25', '2026-12-28'),
+  // 218340: the same author documented a Nov 17 appeal in 210240.
+  // Still blocked on Dec 29, beyond the 31-day limit.
+  agWait('google-218922', '2026-12-22', '2026-12-28'),
+  agWait('google-218936', 3),
+  agWait('google-219046', '2026-12-20', '2026-12-28'),
+  agWait('google-219095', 7),
+  agWait('google-219198', 3),
+  agWait('google-219237', '2026-12-03', '2026-12-29'),
+  agWait('google-219258', 3),
+  agWait('google-219281', 25),
   // Claude
   cl('x-2126796766767104043', 3, about(3, 'h')),
   cl('x-2132378073756791067', 3.5, b('3 个多小时', 'Over 3 hours')),
@@ -316,6 +326,10 @@ export const APPEAL_ROWS: AppealRow[] = [
 /** Restored on appeal, then suspended again. */
 export const SUSPENDED_AGAIN: { key: string; label: Bi }[] = [
   { key: 'antigravity-google-215155', label: b('当天下午', 'The same afternoon') },
+  {
+    key: 'antigravity-google-219289',
+    label: b('发现恢复的当天下午', 'The afternoon they found access was back'),
+  },
   { key: 'antigravity-google-201493', label: b('几小时后', 'Hours later') },
   { key: 'antigravity-forum-202911', label: b('第二天', 'The next day') },
   { key: 'antigravity-google-213876', label: b('第二天', 'The next day') },
@@ -326,6 +340,11 @@ export const SUSPENDED_AGAIN: { key: string; label: Bi }[] = [
   { key: 'antigravity-google-205388', label: b('6 天后', '6 days later') },
   { key: 'antigravity-google-204538', label: b('两周内', 'Within two weeks') },
   {
+    key: 'antigravity-google-218942',
+    label: b('第二次恢复后的第二周', 'In the second week after the second restoration'),
+  },
+  { key: 'antigravity-google-212406', label: b('发出第一条消息后', 'After the first message') },
+  {
     key: 'antigravity-google-217054',
     label: b('只测试了一次，下次登录时发现', 'On returning after one test chat'),
   },
@@ -334,6 +353,12 @@ export const SUSPENDED_AGAIN: { key: string; label: Bi }[] = [
     label: b('同步云端文件时，间隔未说明', 'During a Drive sync, interval unspecified'),
   },
   { key: 'antigravity-forum-204089', label: b('再次使用前', 'Before using it again') },
+  {
+    key: 'antigravity-google-211334',
+    label: b('加入 Ultra 家庭组时', 'On joining an Ultra family group'),
+  },
+  { key: 'antigravity-google-206435', label: b('间隔未说明', 'Interval not stated') },
+  { key: 'antigravity-google-207052', label: b('间隔未说明', 'Interval not stated') },
 ];
 
 /** The appeal page said access was fine while the app still returned the error. */
@@ -347,6 +372,10 @@ export const PAGE_SAYS_FINE = [
   'antigravity-google-210837',
   'antigravity-google-215815',
   'antigravity-google-218340',
+  'antigravity-google-206685',
+  'antigravity-x-2130814864994238946',
+  'antigravity-google-212354',
+  'antigravity-google-214782',
 ];
 
 /** Banned Claude accounts whose owners found access back without a new decision. */
