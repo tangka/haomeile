@@ -23,7 +23,7 @@ export interface AppealRow {
 
 /** The day /appeal-times went live. It stays put when the data is refreshed. */
 export const APPEAL_PUBLISHED_DATE = '2026-12-21';
-export const APPEAL_DATA_DATE = '2026-12-29';
+export const APPEAL_DATA_DATE = '2026-12-30';
 
 const b = (zh: string, en: string): Bi => ({ zh, en });
 const DAY = 24;
@@ -263,7 +263,7 @@ export const APPEAL_ROWS: AppealRow[] = [
   },
   agWait('google-218092', 2),
   agWait('google-218143', 5),
-  agWait('google-218349', '2026-12-25', '2026-12-27'),
+  agWait('google-218349', '2026-12-25', '2026-12-29'),
   agWait('google-218174', 15),
   {
     key: 'antigravity-google-218311',
@@ -279,7 +279,7 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('google-218700', '2026-12-24', '2026-12-28'),
   agWait('google-218722', '2026-12-25', '2026-12-28'),
   // 218340: the same author documented a Nov 17 appeal in 210240.
-  // Still blocked on Dec 29, beyond the 31-day limit.
+  // Still blocked on Dec 30, beyond the 31-day limit.
   agWait('google-218922', '2026-12-22', '2026-12-28'),
   agWait('google-218936', 3),
   agWait('google-219046', '2026-12-20', '2026-12-28'),
@@ -288,6 +288,13 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('google-219237', '2026-12-03', '2026-12-29'),
   agWait('google-219258', 3),
   agWait('google-219281', 25),
+  agWait('google-219487', 15),
+  agWait('google-219521', '2026-12-27', '2026-12-29'),
+  agWait('google-219620', 3),
+  agWait('google-219630', '2026-12-25', '2026-12-30'),
+  agWait('google-219632', 3),
+  agWait('google-219666', 7),
+  agWait('google-219701', '2026-12-24', '2026-12-30'),
   // Claude
   cl('x-2126796766767104043', 3, about(3, 'h')),
   cl('x-2132378073756791067', 3.5, b('3 个多小时', 'Over 3 hours')),
@@ -317,6 +324,7 @@ export const APPEAL_ROWS: AppealRow[] = [
   cxNo('reddit-1y35dit', 0.01, b('33 秒', '33 seconds')),
   cxNo('x-2124925156493787292', 0.02, b('同一分钟', 'Within the same minute')),
   cxNo('reddit-1y5zob5', 0.17, b('约 10 分钟', 'About 10 minutes')),
+  cxNo('openai-community-1451273', 52 / 60, b('52 分钟', '52 minutes')),
   cxNo('x-2131056731329626309', 1, about(1, 'h')),
   cxNo('reddit-1ykyscz', 2, about(2, 'h')),
   cxNo('reddit-1xkjr9k', DAY, about(1, 'd')),
@@ -442,8 +450,8 @@ export const APPEAL_ANSWERS: Record<AppealVendor, { question: Bi; answer: Bi }> 
       'How long does an Antigravity appeal take?',
     ),
     answer: b(
-      `申诉页给的预计是 24 到 72 小时。我们能算出时长的 ${s.form} 条恢复记录里，${s.formWithin4} 条在 4 天内回来，最长 5 天多，中位数约 ${s.formMedianHours} 小时。另有 ${s.agWaiting7} 条记录等到第 7 天仍没恢复。`,
-      `The appeal page estimates 24 to 72 hours. Of the ${s.form} restorations we could time, ${s.formWithin4} came within 4 days, the longest took just over 5, and the median was about ${s.formMedianHours} hours. In another ${s.agWaiting7} cases the author was still locked out after 7 days or more.`,
+      `申诉页给的预计是 24 到 72 小时。在未提到联系工作人员的 ${s.form} 条恢复记录里，${s.formWithin4} 条在 4 天内恢复，最长等了 5 天多，中位数约 ${s.formMedianHours} 小时。另有 ${s.agWaiting7} 条记录等到第 7 天仍没恢复。`,
+      `The appeal page estimates 24 to 72 hours. Of the ${s.form} timed restorations with no mention of staff contact, ${s.formWithin4} came within 4 days, the longest took just over 5, and the median was about ${s.formMedianHours} hours. In another ${s.agWaiting7} cases the author was still locked out after 7 days or more.`,
     ),
   },
   claude: {
@@ -567,8 +575,8 @@ export const APPEAL_PAGE = {
     '“Still waiting” is the time already waited at the author’s last update, so the real wait is longer. We do not know whether access came back later.',
   ),
   method3: b(
-    '都是作者自述，本站没有核实厂商的内部记录。同一账号申诉多次的，只算第一次。',
-    'These are the authors’ own accounts; we have not seen the companies’ records. Where one account appealed several times, only the first appeal counts.',
+    '每个账号按作者自述只计一次。若统计的是再次停用后的等待时间，明细中会标明。',
+    'We count each account once, based on the author’s report. The table identifies waits after a second suspension.',
   ),
   method4: b('发现哪条不对，请写信告诉我们：', 'If a case is wrong, write to us:'),
   recordsTitle: b('全部记录', 'All cases'),
@@ -587,8 +595,8 @@ export const APPEAL_PAGE = {
 export const APPEAL_TEASER = {
   heading: b('申诉到底要等多久', 'How long appeals really take'),
   line: b(
-    `Antigravity：${s.form} 条恢复记录里 ${s.formWithin4} 条在 4 天内；${s.agWaiting7} 条过了 7 天还在等。`,
-    `Antigravity: ${s.formWithin4} of ${s.form} timed restorations came within 4 days; ${s.agWaiting7} cases were still waiting after 7.`,
+    `Antigravity 有 ${s.form} 条恢复记录没提到联系工作人员，其中 ${s.formWithin4} 条在 4 天内恢复。另有 ${s.agWaiting7} 条等了至少 7 天仍未恢复。`,
+    `Of ${s.form} Antigravity restorations with no mention of staff contact, ${s.formWithin4} came within 4 days. Another ${s.agWaiting7} were still waiting after 7 days.`,
   ),
   more: b(
     `看 ${s.total} 条等待记录和分布图`,
