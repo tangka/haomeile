@@ -23,7 +23,7 @@ export interface AppealRow {
 
 /** The day /appeal-times went live. It stays put when the data is refreshed. */
 export const APPEAL_PUBLISHED_DATE = '2026-12-21';
-export const APPEAL_DATA_DATE = '2026-12-30';
+export const APPEAL_DATA_DATE = '2026-12-31';
 
 const b = (zh: string, en: string): Bi => ({ zh, en });
 const DAY = 24;
@@ -269,8 +269,8 @@ export const APPEAL_ROWS: AppealRow[] = [
     key: 'antigravity-google-218311',
     vendor: 'antigravity',
     outcome: 'waiting',
-    hours: 82,
-    label: b('至少 82 小时', 'At least 82 hours'),
+    hours: 180 + 22 / 60,
+    label: b('至少 180 小时 22 分', 'At least 180 hours 22 minutes'),
   },
   agWait('google-218379', 3),
   // 218417 says over a month, without an exact day count for this chart.
@@ -295,6 +295,11 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('google-219632', 3),
   agWait('google-219666', 7),
   agWait('google-219701', '2026-12-24', '2026-12-30'),
+  agWait('google-219912', 3),
+  agWait('google-219920', 5),
+  agWait('google-219921', '2026-12-25', '2026-12-31'),
+  agWait('google-219989', '2026-12-22', '2026-12-31'),
+  agWait('google-219995', 7),
   // Claude
   cl('x-2126796766767104043', 3, about(3, 'h')),
   cl('x-2132378073756791067', 3.5, b('3 个多小时', 'Over 3 hours')),
