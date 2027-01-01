@@ -23,7 +23,7 @@ export interface AppealRow {
 
 /** The day /appeal-times went live. It stays put when the data is refreshed. */
 export const APPEAL_PUBLISHED_DATE = '2026-12-21';
-export const APPEAL_DATA_DATE = '2026-12-31';
+export const APPEAL_DATA_DATE = '2027-01-01';
 
 const b = (zh: string, en: string): Bi => ({ zh, en });
 const DAY = 24;
@@ -253,7 +253,7 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('google-217740', '2026-11-29', '2026-12-25'),
   agWait('google-217769', '2026-12-24', '2026-12-25'),
   agWait('google-217918', 3),
-  agWait('google-218045', '2026-12-24', '2026-12-26'),
+  agWait('google-218045', '2026-12-24', '2027-01-01'),
   {
     key: 'antigravity-google-218075',
     vendor: 'antigravity',
@@ -300,6 +300,11 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('google-219921', '2026-12-25', '2026-12-31'),
   agWait('google-219989', '2026-12-22', '2026-12-31'),
   agWait('google-219995', 7),
+  agWait('google-220002', '2026-12-25', '2026-12-31'),
+  agWait('google-220015', 30),
+  agWait('google-220057', 7),
+  agWait('google-220077', 5),
+  agWait('google-220129', 14),
   // Claude
   cl('x-2126796766767104043', 3, about(3, 'h')),
   cl('x-2132378073756791067', 3.5, b('3 个多小时', 'Over 3 hours')),
