@@ -60,8 +60,12 @@ describe('appeal wait data', () => {
       APPEAL_ROWS.filter(
         (row) => row.vendor === vendor && row.outcome === outcome && !row.staff,
       ).map((row) => row.hours);
-    // 最长 5 天多
-    expect(Math.floor(Math.max(...hours('antigravity', 'restored')) / 24)).toBe(5);
+    // 首次申诉恢复后再次停用，仍计入首轮恢复时长。
+    const longest = Math.max(...hours('antigravity', 'restored'));
+    expect(longest).toBe(13 * 24);
+    expect(APPEAL_STATS.formLongestDays).toBe(longest / 24);
+    expect(APPEAL_ANSWERS.antigravity.answer.zh).toContain('最长约 13 天');
+    expect(APPEAL_ANSWERS.antigravity.answer.en).toContain('about 13 days');
     // 联系工作人员后恢复、等了至少一周的记录
     const longStaffWaits = APPEAL_ROWS.filter(
       (row) =>

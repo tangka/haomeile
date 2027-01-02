@@ -23,7 +23,7 @@ export interface AppealRow {
 
 /** The day /appeal-times went live. It stays put when the data is refreshed. */
 export const APPEAL_PUBLISHED_DATE = '2026-12-21';
-export const APPEAL_DATA_DATE = '2027-01-01';
+export const APPEAL_DATA_DATE = '2027-01-02';
 
 const b = (zh: string, en: string): Bi => ({ zh, en });
 const DAY = 24;
@@ -86,8 +86,10 @@ export const APPEAL_ROWS: AppealRow[] = [
   ag('x-2126118817172791452', 60, about(60, 'h')),
   ag('google-202508', 66, about(66, 'h')),
   ag('google-201493', 3 * DAY, about(3, 'd')),
+  ag('google-220422', 3 * DAY, b('3 天', '3 days')),
   ag('x-2127989271781167220', 80, b('3 天多', 'Over 3 days')),
   ag('x-2129818560474263792', 130, b('5 天多', 'Over 5 days')),
+  ag('google-216929', 13 * DAY, b('13 天', '13 days')),
   // Antigravity: restored after reaching someone at Google.
   ag('x-2130788395710562415', 1, about(1, 'h'), true),
   ag('x-2127628097457373326', 10, b('不到 1 天', 'Under a day'), true),
@@ -199,6 +201,7 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('google-214331', '2026-12-04', '2026-12-18'),
   agWait('google-215596', '2026-12-02', '2026-12-18'),
   agWait('google-215604', '2026-12-17', '2026-12-18'),
+  agWait('google-215648', 14),
   agWait('google-215734', 2),
   agWait('google-215857', '2026-12-15', '2026-12-19'),
   agWait('google-216019', '2026-12-15', '2026-12-19'),
@@ -248,7 +251,7 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('google-217473', 7),
   agWait('google-217534', '2026-12-17', '2026-12-24'),
   agWait('google-217587', '2026-12-16', '2026-12-24'),
-  agWait('google-217593', 23),
+  agWait('google-217593', '2026-12-04', '2027-01-02'),
   agWait('google-217695', 1),
   agWait('google-217740', '2026-11-29', '2026-12-25'),
   agWait('google-217769', '2026-12-24', '2026-12-25'),
@@ -300,11 +303,20 @@ export const APPEAL_ROWS: AppealRow[] = [
   agWait('google-219921', '2026-12-25', '2026-12-31'),
   agWait('google-219989', '2026-12-22', '2026-12-31'),
   agWait('google-219995', 7),
-  agWait('google-220002', '2026-12-25', '2026-12-31'),
+  agWait('google-220002', '2026-12-25', '2027-01-01'),
   agWait('google-220015', 30),
   agWait('google-220057', 7),
   agWait('google-220077', 5),
   agWait('google-220129', 14),
+  agWait('google-220290', 4),
+  agWait('google-220299', 14),
+  agWait('google-220301', 4),
+  agWait('google-220433', 3),
+  {
+    ...agWait('google-220458', 2),
+    label: b('再次停用后申诉，至少 2 天', 'At least 2 days on appeal after a second suspension'),
+  },
+  agWait('google-220465', '2026-12-28', '2027-01-02'),
   // Claude
   cl('x-2126796766767104043', 3, about(3, 'h')),
   cl('x-2132378073756791067', 3.5, b('3 个多小时', 'Over 3 hours')),
@@ -341,7 +353,7 @@ export const APPEAL_ROWS: AppealRow[] = [
   waiting('codex', 'openai-community-1383773', 7),
 ];
 
-/** Restored on appeal, then suspended again. */
+/** Access restored, then suspended again. */
 export const SUSPENDED_AGAIN: { key: string; label: Bi }[] = [
   { key: 'antigravity-google-215155', label: b('当天下午', 'The same afternoon') },
   {
@@ -357,6 +369,17 @@ export const SUSPENDED_AGAIN: { key: string; label: Bi }[] = [
   { key: 'antigravity-google-206372', label: b('3 天后', '3 days later') },
   { key: 'antigravity-google-205388', label: b('6 天后', '6 days later') },
   { key: 'antigravity-google-204538', label: b('两周内', 'Within two weeks') },
+  {
+    key: 'antigravity-google-220422',
+    label: b(
+      '11 月底首次停用，圣诞节前后再次停用',
+      'First suspended in late November, then again around Christmas',
+    ),
+  },
+  {
+    key: 'antigravity-google-220458',
+    label: b('恢复后首次登录时', 'On the first sign-in after restoration'),
+  },
   {
     key: 'antigravity-google-218942',
     label: b('第二次恢复后的第二周', 'In the second week after the second restoration'),
@@ -435,6 +458,7 @@ export const APPEAL_STATS = {
   form: form.length,
   formWithin4: within(form, 4),
   formMedianHours: Math.round(median(form)),
+  formLongestDays: Math.round(Math.max(...form.map((row) => row.hours)) / DAY),
   staff: staff.length,
   staffAfterWeek: beyond(staff, 7),
   agRefused: rowsFor('antigravity', 'refused').length,
@@ -460,8 +484,8 @@ export const APPEAL_ANSWERS: Record<AppealVendor, { question: Bi; answer: Bi }> 
       'How long does an Antigravity appeal take?',
     ),
     answer: b(
-      `申诉页给的预计是 24 到 72 小时。在未提到联系工作人员的 ${s.form} 条恢复记录里，${s.formWithin4} 条在 4 天内恢复，最长等了 5 天多，中位数约 ${s.formMedianHours} 小时。另有 ${s.agWaiting7} 条记录等到第 7 天仍没恢复。`,
-      `The appeal page estimates 24 to 72 hours. Of the ${s.form} timed restorations with no mention of staff contact, ${s.formWithin4} came within 4 days, the longest took just over 5, and the median was about ${s.formMedianHours} hours. In another ${s.agWaiting7} cases the author was still locked out after 7 days or more.`,
+      `申诉页给的预计是 24 到 72 小时。在未提到联系工作人员的 ${s.form} 条恢复记录里，${s.formWithin4} 条在 4 天内恢复，最长约 ${s.formLongestDays} 天，中位数约 ${s.formMedianHours} 小时。另有 ${s.agWaiting7} 条记录等到第 7 天仍没恢复。`,
+      `The appeal page estimates 24 to 72 hours. Of the ${s.form} timed restorations with no mention of staff contact, ${s.formWithin4} came within 4 days. The longest wait was about ${s.formLongestDays} days and the median was about ${s.formMedianHours} hours. In another ${s.agWaiting7} cases the author was still locked out after 7 days or more.`,
     ),
   },
   claude: {
@@ -571,8 +595,8 @@ export const APPEAL_PAGE = {
   cxMore: b('Codex 停用的完整处理步骤', 'Full steps for a Codex deactivation'),
   againTitle: b('恢复以后，又被停的有多快', 'Restored, then suspended again: how soon'),
   againIntro: b(
-    `有 ${SUSPENDED_AGAIN.length} 个 Antigravity 账号申诉成功后又被停用。官方写明，恢复后再次违规会永久停用，所以重新使用前，先到 Google 账号的第三方授权页删掉不用的授权，关掉还在后台运行的第三方工具。`,
-    `${SUSPENDED_AGAIN.length} Antigravity accounts were suspended again after a successful appeal. Google states that a repeat violation is permanent, so before using it again, remove unused third-party access in your Google Account and stop third-party tools still running in the background.`,
+    `有 ${SUSPENDED_AGAIN.length} 个 Antigravity 账号恢复后又被停用。官方写明，恢复后再次违规会永久停用，所以重新使用前，先到 Google 账号的第三方授权页删掉不用的授权，关掉还在后台运行的第三方工具。`,
+    `${SUSPENDED_AGAIN.length} Antigravity accounts were suspended again after regaining access. Google states that a repeat violation is permanent, so before using it again, remove unused third-party access in your Google Account and stop third-party tools still running in the background.`,
   ),
   againWhen: b('再次停用的时间', 'Suspended again'),
   methodTitle: b('这些数字怎么来的', 'How these figures were made'),
